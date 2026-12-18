@@ -1,6 +1,6 @@
 # What is left after we erase the clock?
 
-[Watch from 02:50](https://tomdif.github.io/the-clock-with-one-button/#t=170.917) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Lean file](Chain.lean) · [48 axiom reports](replay.txt) · [Additional research](research/)
+[Watch from 02:50](https://tomdif.github.io/the-clock-with-one-button/#t=170.917) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Lean file](Chain.lean) · [57 axiom reports](replay.txt) · [Additional research](research/)
 
 Start with one dot for every button that works continuously in either order with doubling. **Keep a link between two distinct dots when their buttons give the same answer at exactly one input.** Throw away the buttons, the clockwise arrow and every label. How much can you still tell?
 
@@ -23,6 +23,38 @@ A machine can take any slide as input and return a slide. Require that applying 
 * A doubling machine gives twice the input slide whichever direction we decide to call forward.
 
 Combining the outputs of the two-step and three-step machines gives five steps. Feeding one into the other gives six. This is the ring of endomorphisms of the translation group. The [formal construction](Chain.lean#L821) recovers that group using only the chain's intrinsic comparisons. To put numbers on the **dots themselves**, choose an ordered neighboring pair. The [numbering](Chain.lean#L185) and arithmetic are then fixed.
+
+## One mark or two
+
+[Try the mirror experiment](https://tomdif.github.io/the-clock-with-one-button/mirror.html) · [The exact theorem](Chain.lean#L1649) · [What the film says at 03:27](https://tomdif.github.io/the-clock-with-one-button/#t=207.542)
+
+Start with any infinite connected simple undirected graph where every vertex has exactly two neighbours. The only initial data are points and links. No labels need ever have been present. The proof uses ordinary integers to identify what these assumptions determine.
+
+**A reflection uses three beads and no labels.** Pick outer beads $x,z$. There is a unique symmetry other than the identity that swaps them, even when $x=z$. If the two beads coincide, the symmetry flips the chain about that bead. Apply the symmetry to any third bead $y$. In either direction of counting and with any choice of origin the result has coordinate $x-y+z$. The *point* it identifies is independent of the numbering.
+
+[All symmetries](Chain.lean#L1529) · [Unique reflection](Chain.lean#L1607) · [Three-point formula](Chain.lean#L1616)
+
+**To add, mark zero.** Fold the chain so $x$ and $z$ meet. The bead opposite zero in that fold is $x+z$. This construction needs no choice of a positive direction. A symmetry can move any proposed origin. After an origin is marked, reflection in that bead still exchanges its two neighbours and moves every other bead.
+
+[Addition by reflection](Chain.lean#L1628) · [No preferred zero](Chain.lean#L1677) · [No preferred one](Chain.lean#L1688)
+
+**To multiply, specify how moves combine.** Each bead points to one neighbour. Exactly one endpoint of every link points across that link. Call the resulting step $s$. For operations on the beads, take the following four [successor rules](Chain.lean#L259).
+
+$$
+a+0=a,\qquad a+s(b)=s(a+b),\qquad
+a\cdot 0=0,\qquad a\cdot s(b)=(a\cdot b)+a.
+$$
+
+These are assumptions on compatible arithmetic. With only zero marked, there is exactly one possible addition and exactly two possible multiplications across all such directions. Choosing $s(0)$ fixes the direction everywhere and fixes both operations. The two tables are isomorphic by reflection. This conclusion concerns operations obeying the displayed rules.
+
+| Same physical inputs | Names of the inputs | Sum lands | Product lands |
+|---|---|---|---|
+| One is on the right | $2,3$ | Five steps right | Six steps right |
+| One is on the left | $-2,-3$ | Five steps right | Six steps left |
+
+The example keeps the two input beads fixed, two and three steps to the right of zero. The film’s ring of operations on slides is independent of these choices. Its multiplicative unit is the rule that returns each slide unchanged.
+
+[Direction from one edge](Chain.lean#L1476) · [Operations from one edge](Chain.lean#L1510) · [Complete classification with zero marked](Chain.lean#L1649) · [Arithmetic on slides](Chain.lean#L1317)
 
 ## How a prime appears
 

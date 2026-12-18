@@ -87,7 +87,7 @@ def validate(modules):
                 hits = [line for line, d in decl if d == short]
                 check(len(hits) == 1, f"Ambiguous theorem link for {full}")
                 audited.append((hits[0], full))
-            check(len(audited) == 48, "Missing chain reports")
+            check(len(audited) == 57, "Missing chain reports")
             decl = audited
         else:
             check(decl and [d for _,d in decl] == [n.removeprefix(ns+".") for n in printed],

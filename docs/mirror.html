@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which bead is one? · The Geometry Behind Numbers</title>
+  <meta name="description" content="Mark zero on a chain. Reflect two beads to find their sum. Change the direction of counting and see which answer moves.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="mirror.css">
+  <script defer src="mirror.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Project">
+    <a href="./#t=207.542">← Film at 03:27</a>
+    <a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/chain/README.md#one-mark-or-two">Read the proof ↗</a>
+  </nav>
+  <header>
+    <div class="eyebrow">The Geometry Behind Numbers &nbsp; / &nbsp; An experiment</div>
+    <h1>Which bead is one?</h1>
+    <p>We’ve marked zero on an endless chain. Keep the same two beads, A and B. Choose which neighbour of zero gets the name <strong>one</strong>. Watch where the sum and the product land.</p>
+  </header>
+  <noscript><p>To move the beads, enable JavaScript. The explanation below works on its own.</p></noscript>
+  <section id="lab" aria-label="Bead experiment" hidden>
+    <div class="controls">
+      <fieldset>
+        <legend>Where does one go?</legend>
+        <div class="switch">
+          <button type="button" id="left" aria-pressed="false">← Left</button>
+          <button type="button" id="right" aria-pressed="true">Right →</button>
+        </div>
+      </fieldset>
+      <div class="slider">
+        <label for="a"><span class="a">A</span> <output for="a" id="posA"></output></label>
+        <input id="a" type="range" min="-3" max="3" value="2" step="1">
+      </div>
+      <div class="slider">
+        <label for="b"><span class="b">B</span> <output for="b" id="posB"></output></label>
+        <input id="b" type="range" min="-3" max="3" value="3" step="1">
+      </div>
+      <button id="reset" type="button">Reset example</button>
+    </div>
+    <div class="display">
+      <div class="view" role="group" aria-labelledby="addTitle">
+        <h2 id="addTitle">Addition <span id="sum"></span></h2>
+        <svg id="top" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reflection of zero in the midpoint of the chosen beads"></svg>
+        <p id="explain"></p>
+      </div>
+      <div class="view" role="group" aria-labelledby="multTitle">
+        <h2 id="multTitle">Multiplication <span id="product"></span></h2>
+        <svg id="bottom" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Position of the product"></svg>
+        <p id="compare"></p>
+      </div>
+    </div>
+    <p class="sr" id="announce" aria-live="polite" aria-atomic="true"></p>
+  </section>
+  <section class="paper" aria-label="How the experiment works">
+    <h2>What did choosing zero buy us?</h2>
+    <p>Imagine folding the chain so A and B coincide. The fold can lie on a bead or halfway along a link. See which bead touches zero. That bead is the sum. If A and B are the same bead, fold through it.</p>
+    <p>Start with A two steps to the right and B three steps to the right. Counting to the right gives 2 + 3 = 5. Counting to the left calls those same beads −2 and −3, with sum −5. The answer still sits five steps to the right. Multiplication gives 6 in either numbering, so its bead changes sides.</p>
+    <h2>What are we assuming?</h2>
+    <p>The chain is infinite and connected, with exactly two distinct neighbours per bead, no loops and undirected links. This screen shows a finite window. A consistent direction chooses a next bead at every point and directs each link exactly one way.</p>
+    <p>We use four familiar rules. Adding zero leaves a bead in place. Advancing the second input one step advances the sum one step. Multiplying by zero gives zero. Advancing the second input one step adds the first input to the product.</p>
+    <p>Under those rules, marking zero determines one addition and allows exactly two multiplication tables. Mark a neighbour as one and the table is fixed. The film also describes arithmetic <em>on rules for moving the chain</em>. That construction needs no marked bead.</p>
+    <div class="links"><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/chain/Chain.lean#L1649">See the Lean statement ↗</a><a href="prime-dials.html">Try the prime dials →</a></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1453,3 +1453,261 @@ end ButtonLine
 #print axioms ButtonLine.neighbors_iff
 #print axioms ButtonLine.arithmetic_of_meetings
 end
+
+-- What labels contribute
+section
+noncomputable section
+open IntegerLine
+namespace BeadChain
+
+variable {S : Type*} {G : S → S → Prop} {o u v : S}
+
+/-- Every point chooses one neighbour. On each edge exactly one end points
+to the other. Neither a numbering nor a distinguished edge is supplied. -/
+def Direction (G : S → S → Prop) (f : S → S) : Prop :=
+  ∀ x, G x (f x) ∧ ∀ y, G x y → (f y = x ↔ f x ≠ y)
+
+/-- The successor rules of arithmetic with a specified zero and some
+consistent direction. All the operations in this predicate act on points. -/
+def Compatible (G : S → S → Prop) (o : S) (plus times : S → S → S) : Prop :=
+  ∃ f, Direction G f ∧ Laws f o plus times
+
+/-- Agreement at one point propagates to both neighbours, hence everywhere. -/
+theorem directionRigid (h : Chain G) {f g : S → S}
+    (hf : Direction G f) (hg : Direction G g) (atO : f o = g o) : f = g := by
+  have all : {x | f x = g x} = Set.univ := by
+    apply h.connected _ ⟨o, atO⟩
+    intro x hx y xy
+    change f x = g x at hx
+    change f y = g y
+    have test : f y = x ↔ g y = x := by rw [(hf x).2 y xy, (hg x).2 y xy, hx]
+    by_cases fy : f y = x
+    · exact fy.trans (test.mp fy).symm
+    · have choices := h.covers (hf y).1 (h.symm xy) fy (g y)
+      exact ((choices.mp (hg y).1).resolve_right (mt test.mpr fy)).symm
+  funext x
+  exact (show x ∈ {x | f x = g x} from all.symm ▸ Set.mem_univ x)
+
+private theorem directionOf (A : Chart G o u) : Direction G A.next := by
+  intro x
+  obtain ⟨a,rfl⟩ := A.point.surjective x
+  constructor
+  · simp only [Chart.next, Equiv.symm_apply_apply, A.edge]
+    exact .inr rfl
+  · intro y xy
+    obtain ⟨b,rfl⟩ := A.point.surjective y
+    rw [A.edge] at xy
+    simp only [Chart.next, Equiv.symm_apply_apply, A.point.injective.eq_iff, ne_eq]
+    unfold Adj at xy
+    omega
+
+private theorem startsAt (A : Chart G o u) : A.next o = u := by
+  have hz : A.point.symm o = 0 := A.point.symm_apply_eq.mpr A.zero.symm
+  simp [Chart.next, hz, A.one]
+
+/-- An ordered edge fixes both the direction and all point operations
+satisfying the successor rules. -/
+theorem operationsFromEdge (h : Chain G) (A : Chart G o u)
+    {f : S → S} (hf : Direction G f) (first : f o = u)
+    {plus times : S → S → S} (lawsF : Laws f o plus times) :
+    plus = A.add ∧ times = A.mul := by
+  rw [directionRigid h hf (directionOf A) (first.trans (startsAt A).symm)] at lawsF
+  exact uniqueLaws A lawsF
+
+/-- A symmetry preserves all links in both directions. -/
+def Symmetry (G : S → S → Prop) (f : Equiv.Perm S) : Prop :=
+  ∀ x y, G (f x) (f y) ↔ G x y
+
+/-- When the two inputs coincide, the nonidentity condition is essential. -/
+def Mirror (G : S → S → Prop) (x z : S) (f : Equiv.Perm S) : Prop :=
+  Symmetry G f ∧ f x = z ∧ f z = x ∧ f ≠ 1
+
+/-- The point obtained by exchanging the outer points and tracking the middle one. -/
+def ReflectsTo (G : S → S → Prop) (x y z w : S) : Prop :=
+  ∃ f, Mirror G x z f ∧ f y = w
+
+theorem symmetryForms (A : Chart G o u) {f : Equiv.Perm S} (hf : Symmetry G f) :
+    (∃ k : ℤ, ∀ i, f (A.point i) = A.point (i + k)) ∨
+    (∃ k : ℤ, ∀ i, f (A.point i) = A.point (k - i)) := by
+  let g := (A.point.trans f).trans A.point.symm
+  have eq (i : ℤ) : A.point (g i) = f (A.point i) := by simp [g]
+  have step (i : ℤ) : Adj (g i) (g (i+1)) := by
+    rw [← A.edge, eq, eq, hf, A.edge]
+    exact .inr rfl
+  have dist := Incidence.diffInvariant g g.injective step
+  have dir := step 0
+  rw [zero_add] at dir
+  rcases dir with neg | pos
+  · right
+    refine ⟨g 0, fun i => ?_⟩
+    rw [← eq, A.point.injective.eq_iff]
+    have d := dist 0 i
+    have e := dist 1 i
+    omega
+  · left
+    refine ⟨g 0, fun i => ?_⟩
+    rw [← eq, A.point.injective.eq_iff]
+    have d := dist 0 i
+    have e := dist 1 i
+    omega
+
+private def reflect (e : ℤ ≃ S) (k : ℤ) : Equiv.Perm S where
+  toFun x := e (k - e.symm x)
+  invFun x := e (k - e.symm x)
+  left_inv x := by simp
+  right_inv x := by simp
+
+private theorem reflectAt (e : ℤ ≃ S) (k i : ℤ) :
+    reflect e k (e i) = e (k-i) := by simp [reflect]
+
+private theorem mirrorFormula (A : Chart G o u) (a b : ℤ) (f : Equiv.Perm S) :
+    Mirror G (A.point a) (A.point b) f ↔ f = reflect A.point (a+b) := by
+  constructor
+  · rintro ⟨hf, swap, back, ne⟩
+    rcases symmetryForms A hf with ⟨k, move⟩ | ⟨k, move⟩
+    · rw [move, A.point.injective.eq_iff] at swap back
+      have hk : k = 0 := by omega
+      exfalso
+      apply ne
+      ext x
+      obtain ⟨i,rfl⟩ := A.point.surjective x
+      rw [move, hk, add_zero]
+      rfl
+    · rw [move, A.point.injective.eq_iff] at swap
+      ext x
+      obtain ⟨i,rfl⟩ := A.point.surjective x
+      rw [move, reflectAt, A.point.injective.eq_iff]
+      omega
+  · rintro rfl
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro x y
+      obtain ⟨i,rfl⟩ := A.point.surjective x
+      obtain ⟨j,rfl⟩ := A.point.surjective y
+      rw [reflectAt, reflectAt, A.edge, A.edge]
+      unfold Adj
+      omega
+    · rw [reflectAt, add_sub_cancel_left]
+    · rw [reflectAt, add_sub_cancel_right]
+    · intro h
+      have fixed (i : ℤ) : a+b-i = i := by
+        apply A.point.injective
+        rw [← reflectAt, h]
+        rfl
+      have s := fixed 0
+      have t := fixed 1
+      omega
+
+private theorem startingChart [Infinite S] (h : Chain G) (x : S) :
+    ∃ y, Nonempty (Chart G x y) := by
+  obtain ⟨y,_,_,edges⟩ := h.two x
+  exact ⟨y,coordinate h ((edges y).mpr (.inl rfl))⟩
+
+/-- No origin is required to define the unique nonidentity mirror exchanging
+any two points, even when their midpoint falls in an edge. -/
+theorem uniqueMirror [Infinite S] (h : Chain G) (x z : S) :
+    ∃! f, Mirror G x z f := by
+  obtain ⟨_,⟨A⟩⟩ := startingChart h x
+  obtain ⟨a,ha⟩ := A.point.surjective x
+  obtain ⟨b,hb⟩ := A.point.surjective z
+  rw [← ha, ← hb]
+  exact ⟨_, (mirrorFormula A a b _).mpr rfl, fun f hf => (mirrorFormula A a b f).mp hf⟩
+
+/-- In any numbering along the chain, the mirror acts by x - y + z. -/
+theorem ternaryFormula (A : Chart G o u) (x y z w : S) :
+    ReflectsTo G x y z w ↔
+      w = A.point (A.point.symm x - A.point.symm y + A.point.symm z) := by
+  obtain ⟨a,rfl⟩ := A.point.surjective x
+  obtain ⟨b,rfl⟩ := A.point.surjective z
+  obtain ⟨i,rfl⟩ := A.point.surjective y
+  simp only [ReflectsTo, mirrorFormula A, exists_eq_left, reflectAt, Equiv.symm_apply_apply]
+  have eq : a + b - i = a - i + b := by omega
+  rw [eq, eq_comm]
+
+/-- The mirror construction with the origin as middle point is addition
+in either numbering. -/
+theorem additionByReflection (A : Chart G o u) (x z w : S) :
+    ReflectsTo G x o z w ↔ w = A.add x z := by
+  have hz : A.point.symm o = 0 := A.point.symm_apply_eq.mpr A.zero.symm
+  rw [ternaryFormula A, hz, sub_zero, Chart.add]
+
+private theorem samePlus (A : Chart G o u) (B : Chart G o v) :
+    A.add = B.add := by
+  funext x z
+  exact (additionByReflection B _ _ _).mp ((additionByReflection A _ _ _).mpr rfl)
+
+private theorem mulUnit (A : Chart G o u) (x : S) :
+    A.mul u x = x ∧ A.mul x u = x := by
+  have hu : A.point.symm u = 1 := A.point.symm_apply_eq.mpr A.one.symm
+  simp [Chart.mul,hu]
+
+private theorem fitsChart (A : Chart G o u) : Compatible G o A.add A.mul :=
+  ⟨A.next, directionOf A, laws A⟩
+
+/-- Among the point operations satisfying the four recursion rules, one
+marked point determines exactly one addition and exactly two multiplications.
+The assertion mentions neither coordinates nor the circle nor prime tests. -/
+theorem oneMark [Infinite S] (h : Chain G) (o : S) :
+    ∃ plus m n : S → S → S, m ≠ n ∧
+      (∀ x z w, ReflectsTo G x o z w ↔ w = plus x z) ∧
+      ∀ add mul, Compatible G o add mul ↔ add = plus ∧ (mul = m ∨ mul = n) := by
+  obtain ⟨x,y,xy,neigh⟩ := h.two o
+  obtain ⟨A⟩ := coordinate h ((neigh x).mpr (.inl rfl))
+  obtain ⟨B⟩ := coordinate h ((neigh y).mpr (.inr rfl))
+  have eq := samePlus A B
+  refine ⟨A.add, A.mul, B.mul, ?_, additionByReflection A, ?_⟩
+  · intro prod
+    have left := (mulUnit A y).1
+    rw [prod, (mulUnit B x).2] at left
+    exact xy left
+  · intro add mul
+    constructor
+    · rintro ⟨f,hf,law⟩
+      rcases (neigh (f o)).mp (hf o).1 with hx | hy
+      · obtain ⟨ha,hm⟩ := operationsFromEdge h A hf hx law
+        exact ⟨ha, .inl hm⟩
+      · obtain ⟨ha,hm⟩ := operationsFromEdge h B hf hy law
+        exact ⟨ha.trans eq.symm, .inr hm⟩
+    · rintro ⟨rfl, hmul | hmul⟩
+      · rw [hmul]
+        exact fitsChart A
+      · rw [hmul,eq]
+        exact fitsChart B
+
+/-- No bead is distinguished by adjacency alone. -/
+theorem noPreferredOrigin [Infinite S] (h : Chain G) (x : S) :
+    ∃ f, Symmetry G f ∧ f x ≠ x := by
+  obtain ⟨y,_,_,edges⟩ := h.two x
+  obtain ⟨g,⟨hg,xg,_,_⟩,_⟩ := uniqueMirror h x y
+  refine ⟨g,hg,?_⟩
+  intro eq
+  have edge : G x y := (edges y).mpr (.inl rfl)
+  exact h.simple x ((xg.symm.trans eq) ▸ edge)
+
+/-- Even after fixing an origin, one symmetry moves every other point.
+In particular neither neighbour is a preferred multiplicative unit. -/
+theorem noPreferredUnit [Infinite S] (h : Chain G) (o : S) :
+    ∃ f, Symmetry G f ∧ f o = o ∧ ∀ x, x ≠ o → f x ≠ x := by
+  obtain ⟨_,⟨A⟩⟩ := startingChart h o
+  obtain ⟨f,hw,_⟩ := uniqueMirror h o o
+  refine ⟨f,hw.1,hw.2.1,?_⟩
+  intro x ne fixed
+  have eq := (ternaryFormula A o x o x).mp ⟨f,hw,fixed⟩
+  have hz : A.point.symm o = 0 := A.point.symm_apply_eq.mpr A.zero.symm
+  have i := congrArg A.point.symm eq
+  rw [Equiv.symm_apply_apply,hz] at i
+  apply ne
+  apply A.point.symm.injective
+  omega
+
+end BeadChain
+#print axioms BeadChain.directionRigid
+#print axioms BeadChain.operationsFromEdge
+#print axioms BeadChain.symmetryForms
+#print axioms BeadChain.uniqueMirror
+#print axioms BeadChain.ternaryFormula
+#print axioms BeadChain.additionByReflection
+#print axioms BeadChain.oneMark
+#print axioms BeadChain.noPreferredOrigin
+#print axioms BeadChain.noPreferredUnit
+end
+end

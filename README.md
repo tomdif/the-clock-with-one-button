@@ -6,11 +6,25 @@
 
 **[Watch the film · 9:36](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Read the transcript](docs/media/geometry/Transcript.txt) · [Download HD](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers.mp4) · [Always-visible captions](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers_Captioned.mp4)
 
-[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 circle modules](proofs/) · [4 companion modules](companion/) · [Chain proof](chain/) · [320 axiom reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
+[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 circle modules](proofs/) · [4 companion modules](companion/) · [Chain proof](chain/) · [329 axiom reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
 
 **Two ways into the story.** [Start with a circle](https://tomdif.github.io/the-clock-with-one-button/#t=30.667) and ask when two lights meet. Or [start with the measurements](https://tomdif.github.io/the-clock-with-one-button/#t=410.208), leave every dial at zero and try to put a scrambled string back together. Both routes lead to the same kind of chain.
 
 [Film files and rebuilding](MEDIA.md) · [The Clock With One Button · 19:28 extended film](https://tomdif.github.io/the-clock-with-one-button/extended.html) · [Two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Research companion](https://tomdif.github.io/the-clock-with-one-button/companion.html)
+
+## Did we have to erase numbers first?
+
+**The chain can be given to us without ever having labels.** Assume an infinite connected chain of points, with undirected links, no loops and exactly two distinct neighbours at every point. This is substantial information. It already fixes the shape of the two-sided path. Nothing says which point is zero or which direction is positive.
+
+| What we mark | What follows |
+|---|---|
+| Nothing | The chain determines integer arithmetic on rules for transforming slides. Every bead can be moved by a symmetry. |
+| One bead as zero | The usual successor rules allow one addition and exactly two multiplication tables on the beads. The choice of which neighbour is one distinguishes the tables. |
+| Zero and a neighbour as one | Both operations on the beads are fixed. |
+
+**[Try the mirror experiment](https://tomdif.github.io/the-clock-with-one-button/mirror.html)** · [Read the four rules](chain/README.md#one-mark-or-two) · [Lean statement](chain/Chain.lean#L1649)
+
+The film’s reverse experiment starts elsewhere. Its instruments already use integers and primes. It proves that the links can be recovered from aligned comparisons. Whether the entire surrounding geometry is uniquely forced remains open here.
 
 ## Try this first
 
@@ -103,7 +117,7 @@ python3 scripts/verify.py
 lake build
 ~~~
 
-The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 320 stored axiom reports in the self-contained build, including 223 from the original film, 48 from the chain and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
+The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 329 stored axiom reports in the self-contained build, including 223 from the original film, 57 from the chain and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
 
 ## Read further
 

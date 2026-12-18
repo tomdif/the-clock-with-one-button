@@ -22,6 +22,10 @@ When two lights appear on nearby rings, a meeting means that their angles agree.
 
 The final grid shows the mathematically predicted ties for first place on a small window of the infinite chain. It illustrates an [exact theorem with specified inputs](chain/research/IncidenceReadout/). The drawings are schematic. Lean checks mathematical declarations. The [verification guide](VERIFY.md) distinguishes the portable replay from the research modules with additional dependencies.
 
+## After the film
+
+[Which bead is one?](https://tomdif.github.io/the-clock-with-one-button/mirror.html) extends the [chapter on slides](https://tomdif.github.io/the-clock-with-one-button/#t=207.542) with a question about arithmetic on the beads. Keep your two inputs fixed and reverse which neighbour of zero gets the name one. The coloured rings mark the physical positions of the results. The [proof and its assumptions](chain/README.md#one-mark-or-two) explain what changes. This is a separate experiment. The v3.0.0 film, captions and timings are unchanged.
+
 ## Previous editions
 
 [The Clock With One Button · 19:28](https://tomdif.github.io/the-clock-with-one-button/extended.html) is still hosted with its original chapters and transcript. It gives more time to imperfect tests, the two rulers and the metric characterisation of the circle. Use the [extended page](https://tomdif.github.io/the-clock-with-one-button/extended.html#t=486.917) for saved timestamps from that version. Times beyond the new film redirect there automatically. The [extended release](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0) and [first release](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0) remain available.
