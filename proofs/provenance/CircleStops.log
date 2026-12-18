@@ -1,0 +1,3 @@
+'Motion.circle_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_no_detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Similar.no_detour' depends on axioms: [propext, Classical.choice, Quot.sound]

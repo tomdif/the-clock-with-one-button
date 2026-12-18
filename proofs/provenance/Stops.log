@@ -1,0 +1,3 @@
+'Motion.stops_bearings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Bearings.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Bearings.together' depends on axioms: [propext, Classical.choice, Quot.sound]

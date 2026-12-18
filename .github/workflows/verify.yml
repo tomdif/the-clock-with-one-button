@@ -1,0 +1,35 @@
+name: Verify proofs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clock-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check files, theorem inventory and exact examples
+        run: python3 scripts/verify.py --audit-only
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and required Mathlib modules
+        run: python3 scripts/verify.py --cache
+      - name: Compare all Lean axiom reports in a fresh replay
+        run: python3 scripts/verify.py
+      - name: Check the original module boundaries
+        run: lake build

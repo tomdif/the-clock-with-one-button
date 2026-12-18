@@ -1,0 +1,4 @@
+'Motion.thin_of_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.compact_of_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.normalized_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.automatic_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Motion.stable_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.chain_approx' depends on axioms: [propext, Classical.choice, Quot.sound]

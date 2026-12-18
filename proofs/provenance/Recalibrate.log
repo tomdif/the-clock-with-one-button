@@ -1,0 +1,3 @@
+'Motion.adjust_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.adjusted_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.adjust_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+.lake/
+.replay/
+.venv/
+__pycache__/
+*.pyc
+*.olean
+*.olean.*
+*.ilean
+.DS_Store
+.env

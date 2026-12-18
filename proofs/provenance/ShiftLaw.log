@@ -1,0 +1,5 @@
+'Motion.shift_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.mobile_of_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.fixed_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.still_of_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]

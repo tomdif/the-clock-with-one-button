@@ -1,0 +1,4 @@
+'Motion.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.amplification_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.one_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.doubling_determines' depends on axioms: [propext, Classical.choice, Quot.sound]

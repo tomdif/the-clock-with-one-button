@@ -1,0 +1,2 @@
+'Motion.only_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.fragile_maps' depends on axioms: [propext, Classical.choice, Quot.sound]

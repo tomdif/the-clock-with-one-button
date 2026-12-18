@@ -1,0 +1,4 @@
+'Motion.warped_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.warped_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.different_rulers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.arithmetic_without_circle' depends on axioms: [propext, Classical.choice, Quot.sound]

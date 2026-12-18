@@ -1,0 +1,4 @@
+'Motion.shift_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.central_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.continuous_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.central_iff_rule' depends on axioms: [propext, Classical.choice, Quot.sound]

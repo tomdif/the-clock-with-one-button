@@ -1,0 +1,4 @@
+'Motion.circle_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_gate' depends on axioms: [propext, Classical.choice, Quot.sound]

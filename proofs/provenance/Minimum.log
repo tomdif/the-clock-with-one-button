@@ -1,0 +1,4 @@
+'Motion.end_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.two_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.minimum_forces_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.consequence_of_stops' depends on axioms: [propext, Classical.choice, Quot.sound]

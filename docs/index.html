@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Clock With One Button · From the circle to the integers</title>
+  <meta name="description" content="Erase the numbers from a clock. Can one button recover arithmetic? Watch a ten-minute illustrated film, try the experiment and inspect the Lean proofs.">
+  <link rel="canonical" href="https://tomdif.github.io/the-clock-with-one-button/">
+  <meta name="theme-color" content="#081724">
+  <meta property="og:title" content="The Clock With One Button">
+  <meta property="og:description" content="How one simple experiment on a circle recovers the integers, addition and multiplication. A short film with interactive examples and machine-checked proofs.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:url" content="https://tomdif.github.io/the-clock-with-one-button/">
+  <meta property="og:image" content="https://tomdif.github.io/the-clock-with-one-button/media/Poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="The Clock With One Button beside a luminous gold clock hand">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="film.js"></script>
+</head>
+<body>
+<a class="skip" href="#film">Skip to the film</a>
+<header class="wrap">
+  <a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">The Clock With One Button</a>
+  <nav aria-label="Project">
+    <a href="two-rulers.html">Experiment</a>
+    <a href="#proofs">Proofs</a>
+    <a href="https://github.com/tomdif/the-clock-with-one-button">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="cinema wrap" aria-labelledby="title" id="film">
+  <h1 class="sr" id="title">The Clock With One Button</h1>
+  <div class="screen" id="screen">
+    <video aria-label="The Clock With One Button, narrated in English" aria-describedby="summary" id="movie" controls playsinline preload="none" poster="media/Poster.jpg" width="1920" height="1080">
+      <source src="media/clock.mp4" type="video/mp4">
+      <track kind="captions" src="media/English.vtt" srclang="en" label="English">
+      <track kind="chapters" src="media/chapters.vtt" srclang="en" label="Chapters">
+      <a href="media/clock.mp4">Download the film</a>
+    </video>
+    <button id="play" type="button" hidden aria-label="Play film, 10 minutes 34 seconds">
+      <span class="play-label"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1l12 7-12 7z"/></svg>Play film<span>10:34</span></span>
+    </button>
+  </div>
+  <aside aria-label="Film chapters">
+    <div class="chap-head"><h2>Chapters</h2><span class="numeric" id="position">01 / 09</span></div>
+    <ol id="chapters">
+      <li><a href="media/clock.mp4#t=0" data-seek="0"><span class="ts">00:00</span><span>The clock with one button</span></a></li>
+      <li><a href="media/clock.mp4#t=21.375" data-seek="21.375"><span class="ts">00:21</span><span>A button that doubles</span></a></li>
+      <li><a href="media/clock.mp4#t=105.375" data-seek="105.375"><span class="ts">01:45</span><span>Does the order matter?</span></a></li>
+      <li><a href="media/clock.mp4#t=151.458" data-seek="151.458"><span class="ts">02:31</span><span>Why whole numbers appear</span></a></li>
+      <li><a href="media/clock.mp4#t=252.833" data-seek="252.833"><span class="ts">04:12</span><span>Building arithmetic</span></a></li>
+      <li><a href="media/clock.mp4#t=333.5" data-seek="333.5"><span class="ts">05:33</span><span>What if the test is imperfect?</span></a></li>
+      <li><a href="media/clock.mp4#t=417.75" data-seek="417.75"><span class="ts">06:57</span><span>A difference you cannot see</span></a></li>
+      <li><a href="media/clock.mp4#t=485.125" data-seek="485.125"><span class="ts">08:05</span><span>Where does the circle come from?</span></a></li>
+      <li><a href="media/clock.mp4#t=583.375" data-seek="583.375"><span class="ts">09:43</span><span>What the proof establishes</span></a></li>
+    </ol>
+  </aside>
+  <div class="tools">
+    <a href="#transcript" id="open-text"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h10"/></svg>Transcript</a>
+    <a href="https://github.com/tomdif/the-clock-with-one-button/releases/download/v1.0.0/The_Clock_With_One_Button.mp4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4"/></svg>Download HD</a>
+    <button type="button" id="share" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l2-2a5 5 0 0 1 7 7l-2 2M5 8l-2 2a5 5 0 0 0 7 7l2-2M7 13l6-6"/></svg><span aria-live="polite">Copy link</span></button>
+  </div>
+  <p id="error" role="alert" hidden>Playback unavailable. <a href="media/clock.mp4">Open the MP4 directly</a> or <a href="https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0">choose another download</a>.</p>
+</section>
+<div class="paper">
+  <div class="wrap">
+    <section class="intro" aria-labelledby="question">
+      <div>
+        <div class="kicker">The experiment</div>
+        <h2 id="question">If we erase the numbers, what’s left?</h2>
+      </div>
+      <div>
+        <p id="summary">One hand and a button that doubles its reading. Now invent a second button. If it moves continuously and the order of the two presses never matters, it has to make a whole number of turns for every lap of the input.</p>
+        <p>A backward turn gives −1. Holding the hand at home gives 0. Two ways of connecting the buttons give addition and multiplication.</p>
+        <a href="two-rulers.html" class="arrow">Try the two-ruler experiment <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <details id="transcript">
+      <summary>Read the transcript</summary>
+      <div class="speech">
+        <p class="files"><a href="media/Transcript.txt" download>Download text</a> · <a href="media/English.srt" download>English subtitles</a></p>
+        <h3><a href="media/clock.mp4#t=0" data-seek="0"><span class="ts">00:00</span> The clock with one button</a></h3>
+        <p>Picture a clock with just one hand. Take away the numbers. Take away the little marks around the edge. If I left you one button, could you get the numbers back?</p>
+        <p>You can get something much more interesting. You can get the rules of arithmetic.</p>
+        <h3><a href="media/clock.mp4#t=21.375" data-seek="21.375"><span class="ts">00:21</span> A button that doubles</a></h3>
+        <p>Let's put the minute marks back for a moment. The hand starts five minutes past the top. Press the button, and five becomes ten. It doubles the distance you've gone around the clock, starting from the top.</p>
+        <p>What if we start at forty? Twice forty is eighty. Sixty minutes takes you all the way around. That leaves twenty. So the hand lands here.</p>
+        <p>Your turn. Start at fifteen. Where will the hand be after two presses? One press takes you to thirty. Another takes you right back to the top.</p>
+        <p>Now press again. Nothing happens. This is the only spot the button leaves alone. Even if I turn the whole clock sideways, you can find that spot. That's our zero.</p>
+        <p>Here's a trick. Ask the question backwards. Which positions could have sent us to zero in a single press? Zero itself, and the point directly across from it. And which two positions could have sent us there? These two. We've just found the quarters.</p>
+        <p>Keep asking, and you get eighths. Then sixteen equal pieces. Then thirty-two. Each round fills in the gaps. We can measure a turn as precisely as we like, just by asking where the button came from.</p>
+        <h3><a href="media/clock.mp4#t=105.375" data-seek="105.375"><span class="ts">01:45</span> Does the order matter?</a></h3>
+        <p>Now imagine a second button. This one triples the reading. Let's start at five, and try both orders. Double, then triple. Ten, then thirty. Triple, then double. Fifteen, then thirty. The hands agree. And they'll agree wherever we start.</p>
+        <p>Try a different button. Move ahead five minutes. Double first, and ten plus five gives fifteen. Add five first, and doubling ten gives twenty. That button fails.</p>
+        <p>So which buttons pass? We have two rules. The order must make no difference, at every starting point. And when you move the input a tiny bit, the output can't suddenly jump. Mathematicians call that continuity.</p>
+        <h3><a href="media/clock.mp4#t=151.458" data-seek="151.458"><span class="ts">02:31</span> Why whole numbers appear</a></h3>
+        <p>Watch the left hand make one slow trip around its clock. On the right, we're tracking the answer from a mystery button. Count how many times that hand goes around. One. Two. Three.</p>
+        <p>Here's the key. The input is back where it started. So the answer has to be back where it started, too. It could make two laps, one lap backwards, or even stay still. But it can't finish halfway through a lap. Those signed counts are the integers.</p>
+        <p>There's a catch. A hand could speed up and slow down along the way. It would still get home. So let's compare it with a steady hand that makes the same number of laps. Call the gap between them the wobble.</p>
+        <p>Imagine keeping track of the whole trip on a strip of paper. Every time the input goes around, the same wobble repeats. However wild that wiggle is, it has a biggest size. Put a pencil mark there.</p>
+        <p>Now remember the test. Doubling before or after gives the same answer. The steady hand obeys that rule, too. So the gap has to double. On paper there's no hidden extra lap. The gap starts at zero and changes continuously. But doubling the biggest wobble would make a bigger one. The only wobble that works is zero.</p>
+        <p>That's why the test is so powerful. Every button that passes is a steady winding, one for each integer. Zero holds the hand at home. One follows your hand exactly. Minus one turns the other way.</p>
+        <h3><a href="media/clock.mp4#t=252.833" data-seek="252.833"><span class="ts">04:12</span> Building arithmetic</a></h3>
+        <p>How do we get addition? Give the machine two input clocks, and double both hands when you run the test. Now each input gets its own whole number of windings. The same wobble argument rules out anything left over.</p>
+        <p>Ask for one more thing. When one hand is at zero, copy the other hand. That forces the first hand to count once. And the second hand to count once. Put them together, and the only possible rule is clock addition. Forty-five plus twenty-five wraps around to ten.</p>
+        <p>Now take our double and triple buttons. Start at five minutes. Run them side by side. Ten plus fifteen makes twenty-five. That's five times our starting number. Feed one into the other instead. Five becomes ten, then thirty. That's six times our starting number.</p>
+        <p>Look what the wiring did. Adding the answers added the lap counts. Chaining the buttons multiplied them. Same two buttons. Two different ways to connect them.</p>
+        <p>And you can see prime numbers here, too. Six forward laps can be built from two, followed by three. Five forward laps can't be built by chaining two buttons that each make at least two forward laps. That's what makes five prime.</p>
+        <h3><a href="media/clock.mp4#t=333.5" data-seek="333.5"><span class="ts">05:33</span> What if the test is imperfect?</a></h3>
+        <p>How many clocks could we connect? A hundred? A million? What if the row of clocks went on forever? Continuity has a very specific meaning here.</p>
+        <p>Say you want the output to stay near home. It must be enough to keep some finite set of inputs close enough to zero. All the others can move freely. If even one of those others had a whole winding, it could pull the answer halfway around. So only finitely many clocks can count in the exact rule.</p>
+        <p>Real clocks aren't perfect. What if the two orders can disagree by one degree? That's one small tick on this circle. Suppose we know that limit holds for every possible setting. A handful of lucky tests won't do.</p>
+        <p>Then one unique whole number rule predicts the answer to within that same one degree. Even with a million clocks, the error doesn't pile up. The machine might still feel a tiny tug from the other hands. But only a finite number are needed for the prediction.</p>
+        <p>Can we promise anything better? Imagine a hand that's always one degree ahead. Double that offset, and the two orders differ by exactly one degree. At zero, every whole number rule predicts zero. This hand misses by one degree. That's as good as the guarantee can get.</p>
+        <h3><a href="media/clock.mp4#t=417.75" data-seek="417.75"><span class="ts">06:57</span> A difference you cannot see</a></h3>
+        <p>Now for a different experiment. Keep the clock. Change the ruler. Two people agree on zero, and on which points are opposite. They even agree on which stops lie along the shorter way between any two points. But their rulers stretch some parts a tiny bit differently.</p>
+        <p>They both point to this very same spot. One calls it a quarter turn. The other reads a quarter turn, plus half a millionth of a turn. You wouldn't see the difference with your eyes.</p>
+        <p>Now ask them to multiply that reading by a million. The first gets two hundred and fifty thousand complete turns. Right back to zero. The second gets all those turns, plus half a turn. The answers are as far apart as they can possibly be.</p>
+        <p>What would settle it? Agree on exactly where the doubling button sends every point. Now both rulers have to find the same halves, the same quarters, the same eighths. They can disagree on which way to call forward, but every fraction of a turn has to match.</p>
+        <h3><a href="media/clock.mp4#t=485.125" data-seek="485.125"><span class="ts">08:05</span> Where does the circle come from?</a></h3>
+        <p>There's one last question. Why start with a circle at all? Imagine a connected world with at least two places, where you can measure distances. Two rules about taking detours will tell us its entire shape.</p>
+        <p>First, every starting point needs a special destination. Call it the opposite. Pick any one stop along the way. A trip through that stop must be exactly as short as a direct trip. On a circle, you can take either side to get to the opposite point. Every stop is on one side or the other.</p>
+        <p>But a globe passes that test, too. Travel on the surface from the North Pole to the South Pole. Any single place you name is on a shortest route. So let's try three stops.</p>
+        <p>Put three flags at different places on the equator. Reaching any one from the North Pole takes a quarter turn. Getting to a second flag costs extra distance, whichever pair you pick. You can't visit two on a shortest trip to the South Pole.</p>
+        <p>Now put three flags anywhere on our circle. At least two have to fall on the same side. We can visit both, in order, with no detour. That's the second rule. For every choice of three stops, some two must fit the trip.</p>
+        <p>And here's the surprise. That second rule only needs to hold from one starting place. Together with an opposite for every start, it forces the entire connected world to be a circle. All its distances match the shorter arcs, once you choose a unit.</p>
+        <h3><a href="media/clock.mp4#t=583.375" data-seek="583.375"><span class="ts">09:43</span> What the proof establishes</a></h3>
+        <p>So the story runs all the way back. Those two rules give us a circle. On the circle, do the same rotation twice. There's our button. And the continuous rules that work with that button give us the integers.</p>
+        <p>These conclusions have mathematical proofs, checked by a computer program called Lean. They depend on the rules we chose. Other ways of describing arithmetic are still possible.</p>
+        <p>Next time you look at a clock, forget the numbers painted on the face. Watch the hand. It can stop anywhere. But if it's going to come home, it has to finish a whole number of turns.</p>
+      </div>
+    </details>
+    <section id="proofs" aria-labelledby="research">
+      <div class="kicker">Behind the film</div>
+      <h2 id="research">From the clock to the proof</h2>
+      <p>The arguments start with a continuous circle and its standard doubling rule. A separate theorem explains when distances alone force the circle. Other ways to construct arithmetic remain possible.</p>
+      <div class="paths">
+        <article><h3>Why integers?</h3><p>Unroll the clock onto a line. A repeating error has a maximum. If doubling must double the error, that maximum can only be zero.</p><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/Proof.md" class="arrow">Read the argument <span aria-hidden="true">↗</span></a></article>
+        <article><h3>What if we miss by 1°?</h3><p>If the two orders agree within one degree at every setting, one integer rule stays within that same degree. A constant offset shows the limit.</p><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/Doubling.lean#L76" class="arrow">Inspect the sharp bound <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Why a circle?</h3><p>Give every starting point an opposite. A test involving three stops at one start distinguishes the circle from a globe.</p><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/Geometry.md" class="arrow">See the distance test <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <a class="all" href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/INDEX.md">Explore all 223 Lean theorem reports <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="wrap">
+  <div><strong>The Clock With One Button</strong><p>Original animation and music · Synthetic English narration</p></div>
+  <nav aria-label="Resources"><a href="https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0">Downloads</a><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/VERIFY.md">Verification</a><a href="#film">Back to film ↑</a></nav>
+</footer>
+</body>
+</html>

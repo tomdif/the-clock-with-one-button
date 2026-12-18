@@ -1,0 +1,5 @@
+'Motion.scalar_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.stops_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.minimum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.geometry_and_integers' depends on axioms: [propext, Classical.choice, Quot.sound]

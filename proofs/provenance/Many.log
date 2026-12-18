@@ -1,0 +1,3 @@
+'Motion.unique_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.many_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.exact_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]

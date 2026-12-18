@@ -1,0 +1,3 @@
+'Motion.lift_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.box_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.finite_winding' depends on axioms: [propext, Classical.choice, Quot.sound]

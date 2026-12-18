@@ -1,0 +1,5 @@
+'Motion.isolated_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.slow_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.crowded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.local_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.budget_gate' depends on axioms: [propext, Classical.choice, Quot.sound]

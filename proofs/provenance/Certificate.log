@@ -1,0 +1,2 @@
+'Motion.sample_dial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.sample_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

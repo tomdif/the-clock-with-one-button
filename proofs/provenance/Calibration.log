@@ -1,0 +1,4 @@
+'Motion.calibrated_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.calibration_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.doubling_fixes_ruler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.antipodal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

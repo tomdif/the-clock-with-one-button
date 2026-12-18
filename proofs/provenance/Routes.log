@@ -1,0 +1,5 @@
+'Motion.open_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.via_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.other_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.other_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

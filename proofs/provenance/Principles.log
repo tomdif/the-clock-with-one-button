@@ -1,0 +1,8 @@
+'Motion.cost_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.packing_of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.least_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.minimum_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.one_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.from_distances' depends on axioms: [propext, Classical.choice, Quot.sound]

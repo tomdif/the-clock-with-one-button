@@ -1,0 +1,833 @@
+1
+00:00:00,870 --> 00:00:03,436
+Picture a clock with just one hand.
+
+2
+00:00:03,606 --> 00:00:05,383
+Take away the numbers.
+
+3
+00:00:05,523 --> 00:00:08,430
+Take away the little
+marks around the edge.
+
+4
+00:00:08,680 --> 00:00:12,227
+If I left you one button,
+could you get the numbers back?
+
+5
+00:00:14,312 --> 00:00:16,906
+You can get something
+much more interesting.
+
+6
+00:00:16,994 --> 00:00:19,475
+You can get the rules of arithmetic.
+
+7
+00:00:21,795 --> 00:00:24,417
+Let's put the minute
+marks back for a moment.
+
+8
+00:00:24,500 --> 00:00:27,198
+The hand starts five
+minutes past the top.
+
+9
+00:00:27,297 --> 00:00:30,098
+Press the button, and five becomes ten.
+
+10
+00:00:30,248 --> 00:00:34,475
+It doubles the distance you've gone
+around the clock, starting from the top.
+
+11
+00:00:35,395 --> 00:00:37,342
+What if we start at forty?
+
+12
+00:00:38,002 --> 00:00:39,705
+Twice forty is eighty.
+
+13
+00:00:39,782 --> 00:00:42,368
+Sixty minutes takes
+you all the way around.
+
+14
+00:00:42,430 --> 00:00:45,401
+That leaves twenty.
+So the hand lands here.
+
+15
+00:00:46,353 --> 00:00:48,727
+Your turn. Start at fifteen.
+
+16
+00:00:48,837 --> 00:00:51,531
+Where will the hand be after two presses?
+
+17
+00:00:52,791 --> 00:00:54,973
+One press takes you to thirty.
+
+18
+00:00:55,103 --> 00:00:57,627
+Another takes you right back to the top.
+
+19
+00:00:58,562 --> 00:01:00,125
+Now press again.
+
+20
+00:01:00,535 --> 00:01:02,081
+Nothing happens.
+
+21
+00:01:02,180 --> 00:01:05,139
+This is the only spot
+the button leaves alone.
+
+22
+00:01:05,209 --> 00:01:09,695
+Even if I turn the whole clock
+sideways, you can find that spot.
+
+23
+00:01:09,805 --> 00:01:11,277
+That's our zero.
+
+24
+00:01:12,312 --> 00:01:15,294
+Here's a trick.
+Ask the question backwards.
+
+25
+00:01:15,396 --> 00:01:19,135
+Which positions could have sent us
+to zero in a single press?
+
+26
+00:01:19,625 --> 00:01:23,194
+Zero itself,
+and the point directly across from it.
+
+27
+00:01:23,374 --> 00:01:26,089
+And which two positions
+could have sent us there?
+
+28
+00:01:26,519 --> 00:01:29,128
+These two. We've just found the quarters.
+
+29
+00:01:30,270 --> 00:01:32,570
+Keep asking, and you get eighths.
+
+30
+00:01:32,671 --> 00:01:36,219
+Then sixteen equal pieces.
+Then thirty-two.
+
+31
+00:01:36,459 --> 00:01:38,483
+Each round fills in the gaps.
+
+32
+00:01:38,567 --> 00:01:41,320
+We can measure a turn
+as precisely as we like,
+
+33
+00:01:41,367 --> 00:01:44,375
+just by asking where
+the button came from.
+
+34
+00:01:45,795 --> 00:01:49,730
+Now imagine a second button.
+This one triples the reading.
+
+35
+00:01:49,804 --> 00:01:52,690
+Let's start at five, and try both orders.
+
+36
+00:01:52,776 --> 00:01:55,875
+Double, then triple. Ten, then thirty.
+
+37
+00:01:56,005 --> 00:01:59,211
+Triple, then double.
+Fifteen, then thirty.
+
+38
+00:01:59,401 --> 00:02:02,791
+The hands agree.
+And they'll agree wherever we start.
+
+39
+00:02:03,728 --> 00:02:06,909
+Try a different button.
+Move ahead five minutes.
+
+40
+00:02:07,006 --> 00:02:10,404
+Double first,
+and ten plus five gives fifteen.
+
+41
+00:02:10,564 --> 00:02:13,855
+Add five first,
+and doubling ten gives twenty.
+
+42
+00:02:13,965 --> 00:02:15,528
+That button fails.
+
+43
+00:02:16,603 --> 00:02:18,401
+So which buttons pass?
+
+44
+00:02:18,521 --> 00:02:23,445
+We have two rules. The order must make
+no difference, at every starting point.
+
+45
+00:02:23,547 --> 00:02:28,170
+And when you move the input a tiny bit,
+the output can't suddenly jump.
+
+46
+00:02:28,265 --> 00:02:30,667
+Mathematicians call that continuity.
+
+47
+00:02:31,878 --> 00:02:35,677
+Watch the left hand make
+one slow trip around its clock.
+
+48
+00:02:35,750 --> 00:02:39,191
+On the right, we're tracking
+the answer from a mystery button.
+
+49
+00:02:39,260 --> 00:02:42,082
+Count how many times
+that hand goes around.
+
+50
+00:02:42,192 --> 00:02:43,272
+One.
+
+51
+00:02:44,670 --> 00:02:45,750
+Two.
+
+52
+00:02:47,070 --> 00:02:48,164
+Three.
+
+53
+00:02:49,562 --> 00:02:52,728
+Here's the key.
+The input is back where it started.
+
+54
+00:02:52,803 --> 00:02:55,739
+So the answer has to be
+back where it started, too.
+
+55
+00:02:55,827 --> 00:02:59,801
+It could make two laps,
+one lap backwards, or even stay still.
+
+56
+00:02:59,886 --> 00:03:02,229
+But it can't finish
+halfway through a lap.
+
+57
+00:03:02,330 --> 00:03:04,854
+Those signed counts are the integers.
+
+58
+00:03:05,937 --> 00:03:10,153
+There's a catch. A hand could speed up
+and slow down along the way.
+
+59
+00:03:10,241 --> 00:03:11,842
+It would still get home.
+
+60
+00:03:11,915 --> 00:03:16,623
+So let's compare it with a steady hand
+that makes the same number of laps.
+
+61
+00:03:16,718 --> 00:03:18,935
+Call the gap between them the wobble.
+
+62
+00:03:19,978 --> 00:03:23,842
+Imagine keeping track
+of the whole trip on a strip of paper.
+
+63
+00:03:23,938 --> 00:03:27,976
+Every time the input goes around,
+the same wobble repeats.
+
+64
+00:03:28,062 --> 00:03:31,607
+However wild that wiggle is,
+it has a biggest size.
+
+65
+00:03:31,710 --> 00:03:33,520
+Put a pencil mark there.
+
+66
+00:03:34,520 --> 00:03:39,653
+Now remember the test. Doubling
+before or after gives the same answer.
+
+67
+00:03:39,741 --> 00:03:44,322
+The steady hand obeys that rule, too.
+So the gap has to double.
+
+68
+00:03:44,417 --> 00:03:47,077
+On paper there's no hidden extra lap.
+
+69
+00:03:47,124 --> 00:03:51,061
+The gap starts at zero
+and changes continuously.
+
+70
+00:03:51,160 --> 00:03:54,494
+But doubling the biggest
+wobble would make a bigger one.
+
+71
+00:03:54,684 --> 00:03:57,229
+The only wobble that works is zero.
+
+72
+00:03:58,520 --> 00:04:00,695
+That's why the test is so powerful.
+
+73
+00:04:00,761 --> 00:04:05,387
+Every button that passes is a steady
+winding, one for each integer.
+
+74
+00:04:05,488 --> 00:04:09,843
+Zero holds the hand at home.
+One follows your hand exactly.
+
+75
+00:04:09,923 --> 00:04:12,133
+Minus one turns the other way.
+
+76
+00:04:13,253 --> 00:04:14,983
+How do we get addition?
+
+77
+00:04:15,080 --> 00:04:19,973
+Give the machine two input clocks, and
+double both hands when you run the test.
+
+78
+00:04:20,065 --> 00:04:23,719
+Now each input gets its own
+whole number of windings.
+
+79
+00:04:23,805 --> 00:04:27,800
+The same wobble argument
+rules out anything left over.
+
+80
+00:04:28,895 --> 00:04:33,528
+Ask for one more thing. When one hand is
+at zero, copy the other hand.
+
+81
+00:04:33,607 --> 00:04:36,182
+That forces the first hand to count once.
+
+82
+00:04:36,252 --> 00:04:38,380
+And the second hand to count once.
+
+83
+00:04:38,474 --> 00:04:42,607
+Put them together, and the only
+possible rule is clock addition.
+
+84
+00:04:42,702 --> 00:04:46,100
+Forty-five plus twenty-five
+wraps around to ten.
+
+85
+00:04:47,187 --> 00:04:51,296
+Now take our double and triple buttons.
+Start at five minutes.
+
+86
+00:04:51,384 --> 00:04:55,664
+Run them side by side.
+Ten plus fifteen makes twenty-five.
+
+87
+00:04:55,752 --> 00:04:58,137
+That's five times our starting number.
+
+88
+00:04:58,239 --> 00:05:02,821
+Feed one into the other instead.
+Five becomes ten, then thirty.
+
+89
+00:05:02,898 --> 00:05:05,297
+That's six times our starting number.
+
+90
+00:05:06,270 --> 00:05:08,089
+Look what the wiring did.
+
+91
+00:05:08,199 --> 00:05:10,872
+Adding the answers added the lap counts.
+
+92
+00:05:10,982 --> 00:05:13,420
+Chaining the buttons multiplied them.
+
+93
+00:05:13,540 --> 00:05:17,070
+Same two buttons.
+Two different ways to connect them.
+
+94
+00:05:18,020 --> 00:05:20,254
+And you can see prime numbers here, too.
+
+95
+00:05:20,324 --> 00:05:24,245
+Six forward laps can be built
+from two, followed by three.
+
+96
+00:05:24,347 --> 00:05:27,194
+Five forward laps can't
+be built by chaining two
+
+97
+00:05:27,241 --> 00:05:30,537
+buttons that each make
+at least two forward laps.
+
+98
+00:05:30,616 --> 00:05:32,606
+That's what makes five prime.
+
+99
+00:05:33,920 --> 00:05:37,527
+How many clocks could we connect?
+A hundred? A million?
+
+100
+00:05:37,624 --> 00:05:40,254
+What if the row
+of clocks went on forever?
+
+101
+00:05:40,404 --> 00:05:43,526
+Continuity has a very
+specific meaning here.
+
+102
+00:05:44,562 --> 00:05:47,100
+Say you want the output
+to stay near home.
+
+103
+00:05:47,190 --> 00:05:51,771
+It must be enough to keep some finite
+set of inputs close enough to zero.
+
+104
+00:05:51,866 --> 00:05:54,030
+All the others can move freely.
+
+105
+00:05:54,129 --> 00:05:56,901
+If even one of those others
+had a whole winding,
+
+106
+00:05:56,948 --> 00:05:59,683
+it could pull the answer halfway around.
+
+107
+00:05:59,776 --> 00:06:04,070
+So only finitely many clocks
+can count in the exact rule.
+
+108
+00:06:05,103 --> 00:06:10,656
+Real clocks aren't perfect. What if
+the two orders can disagree by one degree?
+
+109
+00:06:10,806 --> 00:06:13,122
+That's one small tick on this circle.
+
+110
+00:06:13,227 --> 00:06:17,186
+Suppose we know that limit holds
+for every possible setting.
+
+111
+00:06:17,291 --> 00:06:19,702
+A handful of lucky tests won't do.
+
+112
+00:06:20,728 --> 00:06:23,253
+Then one unique whole
+number rule predicts
+
+113
+00:06:23,300 --> 00:06:26,324
+the answer to within
+that same one degree.
+
+114
+00:06:26,534 --> 00:06:30,060
+Even with a million clocks,
+the error doesn't pile up.
+
+115
+00:06:30,200 --> 00:06:33,867
+The machine might still feel
+a tiny tug from the other hands.
+
+116
+00:06:33,950 --> 00:06:37,201
+But only a finite number are
+needed for the prediction.
+
+117
+00:06:38,353 --> 00:06:40,353
+Can we promise anything better?
+
+118
+00:06:40,447 --> 00:06:43,785
+Imagine a hand that's
+always one degree ahead.
+
+119
+00:06:43,884 --> 00:06:48,657
+Double that offset, and the two
+orders differ by exactly one degree.
+
+120
+00:06:48,751 --> 00:06:54,409
+At zero, every whole number rule predicts
+zero. This hand misses by one degree.
+
+121
+00:06:54,512 --> 00:06:57,018
+That's as good as the guarantee can get.
+
+122
+00:06:58,170 --> 00:07:02,646
+Now for a different experiment.
+Keep the clock. Change the ruler.
+
+123
+00:07:02,747 --> 00:07:06,661
+Two people agree on zero,
+and on which points are opposite.
+
+124
+00:07:06,760 --> 00:07:08,964
+They even agree on which stops lie along
+
+125
+00:07:09,011 --> 00:07:11,644
+the shorter way between any two points.
+
+126
+00:07:11,751 --> 00:07:15,529
+But their rulers stretch some
+parts a tiny bit differently.
+
+127
+00:07:16,520 --> 00:07:19,121
+They both point to this very same spot.
+
+128
+00:07:19,229 --> 00:07:21,168
+One calls it a quarter turn.
+
+129
+00:07:21,251 --> 00:07:25,289
+The other reads a quarter turn,
+plus half a millionth of a turn.
+
+130
+00:07:25,559 --> 00:07:27,943
+You wouldn't see the difference
+with your eyes.
+
+131
+00:07:28,978 --> 00:07:32,654
+Now ask them to multiply
+that reading by a million.
+
+132
+00:07:32,824 --> 00:07:36,606
+The first gets two hundred
+and fifty thousand complete turns.
+
+133
+00:07:36,746 --> 00:07:38,522
+Right back to zero.
+
+134
+00:07:38,662 --> 00:07:42,082
+The second gets all those turns,
+plus half a turn.
+
+135
+00:07:42,412 --> 00:07:46,130
+The answers are as far apart
+as they can possibly be.
+
+136
+00:07:47,520 --> 00:07:48,984
+What would settle it?
+
+137
+00:07:49,072 --> 00:07:53,048
+Agree on exactly where the doubling
+button sends every point.
+
+138
+00:07:53,140 --> 00:07:55,821
+Now both rulers
+have to find the same halves,
+
+139
+00:07:55,868 --> 00:07:58,469
+the same quarters, the same eighths.
+
+140
+00:07:58,571 --> 00:08:01,309
+They can disagree
+on which way to call forward,
+
+141
+00:08:01,356 --> 00:08:04,271
+but every fraction
+of a turn has to match.
+
+142
+00:08:05,545 --> 00:08:09,498
+There's one last question.
+Why start with a circle at all?
+
+143
+00:08:09,708 --> 00:08:12,028
+Imagine a connected world with at least
+
+144
+00:08:12,075 --> 00:08:15,157
+two places,
+where you can measure distances.
+
+145
+00:08:15,256 --> 00:08:19,636
+Two rules about taking detours
+will tell us its entire shape.
+
+146
+00:08:20,687 --> 00:08:26,225
+First, every starting point needs a
+special destination. Call it the opposite.
+
+147
+00:08:26,313 --> 00:08:29,264
+Pick any one stop along the way.
+A trip through
+
+148
+00:08:29,311 --> 00:08:33,035
+that stop must be exactly
+as short as a direct trip.
+
+149
+00:08:33,132 --> 00:08:37,332
+On a circle, you can take either
+side to get to the opposite point.
+
+150
+00:08:37,416 --> 00:08:40,172
+Every stop is on one side or the other.
+
+151
+00:08:41,187 --> 00:08:43,467
+But a globe passes that test, too.
+
+152
+00:08:43,551 --> 00:08:47,183
+Travel on the surface
+from the North Pole to the South Pole.
+
+153
+00:08:47,269 --> 00:08:50,665
+Any single place you name is
+on a shortest route.
+
+154
+00:08:50,768 --> 00:08:52,727
+So let's try three stops.
+
+155
+00:08:53,728 --> 00:08:57,132
+Put three flags at different
+places on the equator.
+
+156
+00:08:57,213 --> 00:09:00,824
+Reaching any one from the North
+Pole takes a quarter turn.
+
+157
+00:09:00,910 --> 00:09:05,780
+Getting to a second flag costs extra
+distance, whichever pair you pick.
+
+158
+00:09:05,890 --> 00:09:09,608
+You can't visit two
+on a shortest trip to the South Pole.
+
+159
+00:09:10,687 --> 00:09:13,423
+Now put three flags
+anywhere on our circle.
+
+160
+00:09:13,509 --> 00:09:16,191
+At least two have to fall
+on the same side.
+
+161
+00:09:16,285 --> 00:09:19,385
+We can visit both,
+in order, with no detour.
+
+162
+00:09:19,515 --> 00:09:21,896
+That's the second rule. For every choice
+
+163
+00:09:21,943 --> 00:09:24,933
+of three stops,
+some two must fit the trip.
+
+164
+00:09:26,020 --> 00:09:28,525
+And here's the surprise. That second rule
+
+165
+00:09:28,572 --> 00:09:31,638
+only needs to hold
+from one starting place.
+
+166
+00:09:31,731 --> 00:09:34,325
+Together with an opposite
+for every start,
+
+167
+00:09:34,372 --> 00:09:38,039
+it forces the entire
+connected world to be a circle.
+
+168
+00:09:38,134 --> 00:09:42,511
+All its distances match the shorter arcs,
+once you choose a unit.
+
+169
+00:09:43,645 --> 00:09:46,197
+So the story runs all the way back.
+
+170
+00:09:46,285 --> 00:09:48,602
+Those two rules give us a circle.
+
+171
+00:09:48,690 --> 00:09:52,926
+On the circle, do the same rotation twice.
+There's our button.
+
+172
+00:09:53,032 --> 00:09:57,560
+And the continuous rules that work
+with that button give us the integers.
+
+173
+00:09:58,687 --> 00:10:01,306
+These conclusions
+have mathematical proofs,
+
+174
+00:10:01,353 --> 00:10:04,371
+checked by a computer
+program called Lean.
+
+175
+00:10:04,470 --> 00:10:06,805
+They depend on the rules we chose.
+
+176
+00:10:06,904 --> 00:10:10,707
+Other ways of describing
+arithmetic are still possible.
+
+177
+00:10:11,812 --> 00:10:16,362
+Next time you look at a clock,
+forget the numbers painted on the face.
+
+178
+00:10:16,522 --> 00:10:18,000
+Watch the hand.
+
+179
+00:10:18,310 --> 00:10:20,086
+It can stop anywhere.
+
+180
+00:10:20,276 --> 00:10:24,933
+But if it's going to come home,
+it has to finish a whole number of turns.

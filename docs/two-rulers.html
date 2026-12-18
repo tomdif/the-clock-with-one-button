@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One point, two rulers</title>
+<style>
+*{box-sizing:border-box}
+:root{font:17px/1.5 system-ui;color:#15343d;background:#f7f5ef;--blue:#1459b6;--red:#ae3e16}
+body{margin:0}main{max-width:1090px;margin:auto;padding:clamp(18px,4vw,56px)}
+h1,h2,p{margin:0}h1{font:normal clamp(2.4rem,5vw,4.4rem)/1.1 Georgia;letter-spacing:-.045em;margin-bottom:12px}
+small,.cap{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;font-weight:670}
+small{display:block;margin-bottom:14px;color:#527075}
+.intro{font-size:1.05rem;max-width:760px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:30px 0}
+svg{display:block;width:100%;max-height:415px;font:600 13px system-ui}
+.panel{background:white;border:1px solid #d2dad9;border-radius:20px;padding:24px;box-shadow:0 10px 33px #193c3d08}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+b,output,input{font-variant-numeric:tabular-nums}label{font-weight:600}
+input[type=number]{border-radius:7px;font-size:1rem;min-width:0;width:9rem;text-align:right;padding:7px 8px;border:1px solid #a4b8b9;color:inherit}
+input[type=range]{accent-color:#256764;display:block;width:100%;margin:12px 0 16px}
+button{font-size:.9rem;padding:8px 11px;background:#f2f5f2;color:inherit;border:1px solid #c7d4d1;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#164c4b;color:white;border-color:#164c4b}
+#choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 19px}
+hr{border:0;border-top:1px solid #d6dfda;margin:18px 0}
+.note{font-size:.9rem;color:#486366}
+.num{font-size:1.16rem;font-weight:620;overflow-wrap:anywhere}
+.blue{color:var(--blue)}.red{color:var(--red)}
+.bottom{border-top:2px solid;margin-top:18px;padding-top:15px;display:grid;grid-template-columns:1fr 2.1fr;align-items:start;gap:18px}
+#angle{font-size:2rem;line-height:1.22}
+summary{font-weight:650;cursor:pointer}details{margin-top:18px;font-size:.94rem}details p{margin:9px 0}
+@media(max-width:720px){.layout,.bottom{grid-template-columns:1fr;gap:16px}.layout{margin:14px 0}.panel{padding:16px}svg{max-height:318px}.num{font-size:1rem}.row{flex-wrap:wrap}h1{font-size:2.35rem}}
+</style>
+<main>
+<a href="./" style="display:inline-block;color:#16665f;margin-bottom:24px">← Back to the film</a>
+<small>Circle geometry &nbsp; / &nbsp; interactive example</small>
+<h1>One point, two rulers</h1>
+<p class="intro">Start a quarter of the way around a circle. Give two observers almost identical rulers. Ask each to multiply the starting reading by the same integer, discard full turns and mark the answer on the original circle.</p>
+<section class="layout">
+<div>
+<svg viewBox="0 0 400 400" role="img" aria-label="Two output locations and the common starting point on one circle">
+<circle cx="200" cy="200" r="156" stroke="#90a5a4" stroke-width="1" fill="#fffef9"/>
+<g id="ticks"></g>
+<g text-anchor="middle" fill="#446065"><text x="200" y="22">0</text><text x="200" y="388">½</text><text x="15" y="205">¾</text><text x="383" y="205">¼</text></g>
+<circle cx="356" cy="200" r="9" fill="#fffef9" stroke="#183d39" stroke-width="3"/>
+<g id="armA" stroke="#1459b6" fill="#1459b6"><path d="M200 200V44" stroke-width="4"/><circle cx="200" cy="44" r="10"/></g>
+<g id="armB" stroke="#ae3e16" fill="#ae3e16"><path d="M200 200V44" stroke-width="3" stroke-dasharray="7 5"/><path d="M200 36L208 44L200 52L192 44Z"/></g>
+<circle cx="200" cy="200" r="6" fill="#183d39"/>
+</svg>
+<p class="note" style="text-align:center">The open ring marks the starting point. Both answers use the original clock face.</p>
+</div>
+<div class="panel">
+<label>Choose a ruler difference</label>
+<div id="choices" aria-label="Maximum movement in turns"></div>
+<div class="row"><span>Maximum change</span><output id="max"></output></div>
+<hr>
+<div class="row"><label for="multiple">Multiply by</label><input id="multiple" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="1000000"></div>
+<input type="range" id="slide" min="0" max="1000000" step="1" value="1000000" aria-label="Explore multipliers up to the example value">
+<div class="row"><button id="zero">Try × 1</button><button id="half">Half the multiplier</button><button id="peak">Opposite answers</button></div>
+<hr>
+<div class="row blue"><b>● Original ruler</b><output class="num" id="outA"></output></div>
+<div class="row red"><b>◆ Adjusted ruler</b><output class="num" id="outB"></output></div>
+</div>
+</section>
+<section class="bottom" aria-live="polite"><div><div class="cap">Separation</div><b id="angle"></b></div><div><p id="summary"></p><details><summary>How the second ruler works</summary><p>In turns, the second reading at position x is h(x) = x + dist(2x, ℤ) / N. Here dist(2x, ℤ) is how close twice x is to the nearest whole number. The selected N is <span id="divisor"></span>.</p><p>This strictly increasing change fixes zero and the half-turn and keeps every pair of opposite points opposite. It preserves every judgment about whether a stop fits on a shortest trip. Both systems have the same abstract integers.</p><p>For the original answer we take the fractional part of n/4. For the adjusted answer we take the fractional part of n × h(¼), then undo h to put that result on the same physical clock face. Labels are rounded for display.</p></details></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:9})
+let N=1000000
+el('ticks').innerHTML=Array.from({length:60},(_,k)=>'<path transform="rotate('+k*6+' 200 200)" d="M200 44v'+(k%5?6:12)+'" stroke="#7a9392" stroke-width="'+(k%5?1:2)+'"/>').join('')
+function show(n){
+ n=Math.min(1000000,Math.max(0,Math.round(Number(n)||0)))
+ el('slide').max=Math.max(N,n);el('slide').value=n
+ const a=n%4/4,r=(n*(N+2)%(4*N))/(4*N),base=r>=.5?.5:0,x=r-base
+ const b=base+(x<=.25+.5/N?x/(1+2/N):(x-1/N)/(1-2/N))
+ const separation=Math.min(Math.abs(b-a),1-Math.abs(b-a))*360
+ el('armA').setAttribute('transform','rotate('+a*360+' 200 200)')
+ el('armB').setAttribute('transform','rotate('+b*360+' 200 200)')
+ el('outA').textContent=fmt(a)+' turns'
+ el('outB').textContent=fmt(b)+' turns'
+ el('max').textContent=fmt(.5/N)+' turns'
+ el('divisor').textContent=fmt(N)
+ el('angle').textContent=fmt(separation)+'°'
+ el('summary').textContent='The two readings start at 0.25 and '+fmt(.25+.5/N)+' turns. Multiplying by '+fmt(n)+' gives '+fmt(n/4)+' and '+fmt(n/4+n/(2*N))+' turns before we discard full turns. '+(separation>179.99999999?'The answers land exactly opposite each other.':separation<1e-9?'Both answers land at the same point.':'The hands show the two resulting positions.')
+}
+function set(n){el('multiple').value=n;show(n)}
+function choose(v){
+ N=v;el('slide').max=v
+ for(const b of el('choices').children)b.setAttribute('aria-pressed',String(+b.dataset.n===v))
+ set(v)
+}
+for(const v of [4,100,1000000]){
+ const b=document.createElement('button');b.dataset.n=v;b.textContent=['Large','Small','Microscopic'][[4,100,1000000].indexOf(v)]
+ b.onclick=()=>choose(v);el('choices').append(b)
+}
+el('zero').onclick=()=>set(1);el('half').onclick=()=>set(N/2);el('peak').onclick=()=>set(N)
+el('slide').oninput=e=>set(e.target.value)
+el('multiple').oninput=e=>show(e.target.value)
+el('multiple').onchange=e=>set(Math.min(1000000,Math.max(0,Math.round(+e.target.value||0))))
+choose(N)
+</script>
+</html>

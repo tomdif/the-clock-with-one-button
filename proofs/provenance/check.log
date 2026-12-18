@@ -1,0 +1,13 @@
+Grid cells per side, exhaustive sign patterns, longest shortest crossing
+1 1 1
+2 8 2
+3 256 3
+4 32768 4
+Torus shear and countertranslation: 1024 exact samples, 17 composite displacements
+No pointwise section of doubling on four cyclic states, 256 maps tested
+Cyclic samples of orders 3 through 100 with third point anchored
+Strict triangles: 80850 degenerate: 257495
+Two of three on even cyclic grids with an anchored start: 93100
+Two-clock grid has an opposite and three mutually incompatible stops
+Betweenness preserved: 41472 triples. Opposite outputs at 4, 100 and 1000000 turns
+Doubling discrepancy equals distance from the integer law: 2016

@@ -1,0 +1,5 @@
+'Motion.reverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.parallel_of_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.read_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.ratio_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.still_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]

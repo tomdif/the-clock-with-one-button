@@ -1,0 +1,2 @@
+'Motion.shift_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.follows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

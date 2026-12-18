@@ -1,0 +1,2 @@
+'Motion.full_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.five_point_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

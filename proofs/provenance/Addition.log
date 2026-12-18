@@ -1,0 +1,3 @@
+'Motion.addition_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.addition_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.one_operation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Motion.fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.complete_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.finite_trials' depends on axioms: [propext, Classical.choice, Quot.sound]

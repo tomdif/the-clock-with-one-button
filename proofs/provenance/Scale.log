@@ -1,0 +1,2 @@
+'Motion.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.bounded_circle' depends on axioms: [propext, Classical.choice, Quot.sound]

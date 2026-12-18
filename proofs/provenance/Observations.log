@@ -1,0 +1,6 @@
+'Motion.order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.power_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.erased_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.erase_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

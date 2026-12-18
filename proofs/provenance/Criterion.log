@@ -1,0 +1,3 @@
+'Motion.circle_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.trials_iff_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.arithmetic_trials' depends on axioms: [propext, Classical.choice, Quot.sound]

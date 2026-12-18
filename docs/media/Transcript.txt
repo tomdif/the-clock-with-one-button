@@ -1,0 +1,109 @@
+THE CLOCK WITH ONE BUTTON
+From the circle to the integers
+
+
+00:00:00   THE CLOCK WITH ONE BUTTON
+
+Picture a clock with just one hand. Take away the numbers. Take away the little marks around the edge. If I left you one button, could you get the numbers back?
+
+You can get something much more interesting. You can get the rules of arithmetic.
+
+
+00:00:21   A BUTTON THAT DOUBLES
+
+Let's put the minute marks back for a moment. The hand starts five minutes past the top. Press the button, and five becomes ten. It doubles the distance you've gone around the clock, starting from the top.
+
+What if we start at forty? Twice forty is eighty. Sixty minutes takes you all the way around. That leaves twenty. So the hand lands here.
+
+Your turn. Start at fifteen. Where will the hand be after two presses? One press takes you to thirty. Another takes you right back to the top.
+
+Now press again. Nothing happens. This is the only spot the button leaves alone. Even if I turn the whole clock sideways, you can find that spot. That's our zero.
+
+Here's a trick. Ask the question backwards. Which positions could have sent us to zero in a single press? Zero itself, and the point directly across from it. And which two positions could have sent us there? These two. We've just found the quarters.
+
+Keep asking, and you get eighths. Then sixteen equal pieces. Then thirty-two. Each round fills in the gaps. We can measure a turn as precisely as we like, just by asking where the button came from.
+
+
+00:01:45   DOES THE ORDER MATTER?
+
+Now imagine a second button. This one triples the reading. Let's start at five, and try both orders. Double, then triple. Ten, then thirty. Triple, then double. Fifteen, then thirty. The hands agree. And they'll agree wherever we start.
+
+Try a different button. Move ahead five minutes. Double first, and ten plus five gives fifteen. Add five first, and doubling ten gives twenty. That button fails.
+
+So which buttons pass? We have two rules. The order must make no difference, at every starting point. And when you move the input a tiny bit, the output can't suddenly jump. Mathematicians call that continuity.
+
+
+00:02:31   WHY WHOLE NUMBERS APPEAR
+
+Watch the left hand make one slow trip around its clock. On the right, we're tracking the answer from a mystery button. Count how many times that hand goes around. One. Two. Three.
+
+Here's the key. The input is back where it started. So the answer has to be back where it started, too. It could make two laps, one lap backwards, or even stay still. But it can't finish halfway through a lap. Those signed counts are the integers.
+
+There's a catch. A hand could speed up and slow down along the way. It would still get home. So let's compare it with a steady hand that makes the same number of laps. Call the gap between them the wobble.
+
+Imagine keeping track of the whole trip on a strip of paper. Every time the input goes around, the same wobble repeats. However wild that wiggle is, it has a biggest size. Put a pencil mark there.
+
+Now remember the test. Doubling before or after gives the same answer. The steady hand obeys that rule, too. So the gap has to double. On paper there's no hidden extra lap. The gap starts at zero and changes continuously. But doubling the biggest wobble would make a bigger one. The only wobble that works is zero.
+
+That's why the test is so powerful. Every button that passes is a steady winding, one for each integer. Zero holds the hand at home. One follows your hand exactly. Minus one turns the other way.
+
+
+00:04:12   BUILDING ARITHMETIC
+
+How do we get addition? Give the machine two input clocks, and double both hands when you run the test. Now each input gets its own whole number of windings. The same wobble argument rules out anything left over.
+
+Ask for one more thing. When one hand is at zero, copy the other hand. That forces the first hand to count once. And the second hand to count once. Put them together, and the only possible rule is clock addition. Forty-five plus twenty-five wraps around to ten.
+
+Now take our double and triple buttons. Start at five minutes. Run them side by side. Ten plus fifteen makes twenty-five. That's five times our starting number. Feed one into the other instead. Five becomes ten, then thirty. That's six times our starting number.
+
+Look what the wiring did. Adding the answers added the lap counts. Chaining the buttons multiplied them. Same two buttons. Two different ways to connect them.
+
+And you can see prime numbers here, too. Six forward laps can be built from two, followed by three. Five forward laps can't be built by chaining two buttons that each make at least two forward laps. That's what makes five prime.
+
+
+00:05:33   WHAT IF THE TEST IS IMPERFECT?
+
+How many clocks could we connect? A hundred? A million? What if the row of clocks went on forever? Continuity has a very specific meaning here.
+
+Say you want the output to stay near home. It must be enough to keep some finite set of inputs close enough to zero. All the others can move freely. If even one of those others had a whole winding, it could pull the answer halfway around. So only finitely many clocks can count in the exact rule.
+
+Real clocks aren't perfect. What if the two orders can disagree by one degree? That's one small tick on this circle. Suppose we know that limit holds for every possible setting. A handful of lucky tests won't do.
+
+Then one unique whole number rule predicts the answer to within that same one degree. Even with a million clocks, the error doesn't pile up. The machine might still feel a tiny tug from the other hands. But only a finite number are needed for the prediction.
+
+Can we promise anything better? Imagine a hand that's always one degree ahead. Double that offset, and the two orders differ by exactly one degree. At zero, every whole number rule predicts zero. This hand misses by one degree. That's as good as the guarantee can get.
+
+
+00:06:57   A DIFFERENCE YOU CANNOT SEE
+
+Now for a different experiment. Keep the clock. Change the ruler. Two people agree on zero, and on which points are opposite. They even agree on which stops lie along the shorter way between any two points. But their rulers stretch some parts a tiny bit differently.
+
+They both point to this very same spot. One calls it a quarter turn. The other reads a quarter turn, plus half a millionth of a turn. You wouldn't see the difference with your eyes.
+
+Now ask them to multiply that reading by a million. The first gets two hundred and fifty thousand complete turns. Right back to zero. The second gets all those turns, plus half a turn. The answers are as far apart as they can possibly be.
+
+What would settle it? Agree on exactly where the doubling button sends every point. Now both rulers have to find the same halves, the same quarters, the same eighths. They can disagree on which way to call forward, but every fraction of a turn has to match.
+
+
+00:08:05   WHERE DOES THE CIRCLE COME FROM?
+
+There's one last question. Why start with a circle at all? Imagine a connected world with at least two places, where you can measure distances. Two rules about taking detours will tell us its entire shape.
+
+First, every starting point needs a special destination. Call it the opposite. Pick any one stop along the way. A trip through that stop must be exactly as short as a direct trip. On a circle, you can take either side to get to the opposite point. Every stop is on one side or the other.
+
+But a globe passes that test, too. Travel on the surface from the North Pole to the South Pole. Any single place you name is on a shortest route. So let's try three stops.
+
+Put three flags at different places on the equator. Reaching any one from the North Pole takes a quarter turn. Getting to a second flag costs extra distance, whichever pair you pick. You can't visit two on a shortest trip to the South Pole.
+
+Now put three flags anywhere on our circle. At least two have to fall on the same side. We can visit both, in order, with no detour. That's the second rule. For every choice of three stops, some two must fit the trip.
+
+And here's the surprise. That second rule only needs to hold from one starting place. Together with an opposite for every start, it forces the entire connected world to be a circle. All its distances match the shorter arcs, once you choose a unit.
+
+
+00:09:43   WHAT THE PROOF ESTABLISHES
+
+So the story runs all the way back. Those two rules give us a circle. On the circle, do the same rotation twice. There's our button. And the continuous rules that work with that button give us the integers.
+
+These conclusions have mathematical proofs, checked by a computer program called Lean. They depend on the rules we chose. Other ways of describing arithmetic are still possible.
+
+Next time you look at a clock, forget the numbers painted on the face. Watch the hand. It can stop anywhere. But if it's going to come home, it has to finish a whole number of turns.

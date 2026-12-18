@@ -1,0 +1,26 @@
+name = "one_button"
+defaultTargets = ["OrbitCore"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "OrbitCore"
+srcDir = "proofs"
+leanOptions = { warningAsError = true }
+roots = [
+  "Addition", "Amplification", "Assembly", "Basis", "Betweenness", "Box",
+  "Branches", "Calibration", "Center", "Certificate", "Chains", "CircleIntegerGeometry",
+  "CircleStops", "Classification", "Collision", "CompactPath", "Compose", "Coverage",
+  "Criterion", "Cycles", "Doubling", "Emergence", "Evidence", "ExactFit",
+  "Explorer", "Extend", "Fit", "Flux", "Gauge", "Half",
+  "Integers", "Interior", "Intersection", "Lap", "Lengths", "Level",
+  "Line", "Local", "Many", "Minimum", "Motions", "Natural",
+  "NoGap", "Observations", "OpenGap", "Packing", "Principles", "Quarter",
+  "Radii", "Recalibrate", "Resolution", "Return", "Routes", "Sample",
+  "Scale", "Select", "Separation", "ShiftLaw", "Stops", "Sweep",
+  "Synthesis", "Test", "Ticks", "Trail", "Transport", "Triangle",
+  "Units", "Warp", "Winding",
+]

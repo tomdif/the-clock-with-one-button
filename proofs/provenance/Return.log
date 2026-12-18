@@ -1,0 +1,7 @@
+'Motion.circle_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.circle_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Similar.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.finite_of_no_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.reverse_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.unique_up_to_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Motion.additive_repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.repeatable_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.record_of_repetition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Motion.line_patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.axis_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.unbounded_line' depends on axioms: [propext, Classical.choice, Quot.sound]

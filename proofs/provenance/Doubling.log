@@ -1,0 +1,4 @@
+'Motion.unique_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.doubling_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.double_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.sharp_test' depends on axioms: [propext, Classical.choice, Quot.sound]

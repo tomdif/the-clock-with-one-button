@@ -1,0 +1,6 @@
+'Motion.interpolate_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Table.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Table.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.table_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.table_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.table_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]

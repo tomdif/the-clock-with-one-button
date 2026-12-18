@@ -1,0 +1,2 @@
+'Motion.Bearings.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.Bearings.distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
