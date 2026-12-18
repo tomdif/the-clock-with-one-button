@@ -21,7 +21,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the pinned simulation packages
-        run: python -m pip install --only-binary=:all: -r companion/experiments/requirements.txt
+        run: |
+          python -m pip install --only-binary=:all: -r companion/experiments/requirements.txt
       - name: Reproduce the two-step walk and detector controls
         run: python -B companion/experiments/replay.py
   lean:
