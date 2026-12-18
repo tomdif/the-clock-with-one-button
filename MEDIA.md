@@ -1,28 +1,30 @@
-# Watching and hosting the film
+# The Geometry Behind Numbers
 
-**[Watch on GitHub Pages](https://tomdif.github.io/the-clock-with-one-button/)** · [Read the transcript](docs/media/Transcript.txt) · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html)
+**[Watch on GitHub Pages](https://tomdif.github.io/the-clock-with-one-button/)** · [Read the transcript](docs/media/geometry/Transcript.txt) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html)
 
-The film runs for 19 minutes and 28 seconds. It has 16 chapters, 28,043 frames at 24 frames per second, English narration and 325 English caption cues. The illustrations, animation, music and mechanical sounds were generated programmatically. Kokoro provided synthetic narration. The repository provides the finished film and the mathematical source code.
+The film runs for 9 minutes and 35.667 seconds. Its 46 animated scenes span 13,816 frames at 24 frames per second. The ten chapters have 167 English caption cues. The script, pictures, stereo score and mechanical sounds were made for this production. Kokoro provided synthetic English narration.
 
 ## Choose a copy
 
-| Edition | Format | Captions |
+| Edition | Picture | Captions |
 |---|---|---|
-| [Browser edition](docs/media/clock.mp4) · 96.4 MB | 1920 × 1080, H.264/AAC | Turn on English in the [player](https://tomdif.github.io/the-clock-with-one-button/). The [WebVTT](docs/media/English.vtt) file is separate. |
-| [Expanded master](https://github.com/tomdif/the-clock-with-one-button/releases/download/v2.0.0/The_Clock_With_One_Button.mp4) · 534 MB | 1920 × 1080, higher bitrate | Selectable embedded English subtitles in compatible players |
-| [Captioned copy](https://github.com/tomdif/the-clock-with-one-button/releases/download/v2.0.0/The_Clock_With_One_Button_Captioned.mp4) · 127 MB | 1280 × 720 | English text always visible |
+| [Web player](https://tomdif.github.io/the-clock-with-one-button/) · [MP4](docs/media/geometry/film.mp4) · 90.6 MB | 1920 × 1080 | English [WebVTT](docs/media/geometry/English.vtt) track |
+| [Downloadable master](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers.mp4) · 216.9 MB | 1920 × 1080 | Selectable embedded subtitles and ten chapters |
+| [Captioned copy](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers_Captioned.mp4) · 66.3 MB | 1280 × 720 | Captions always in the picture |
 
-The [release page](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0) includes checksums for the master, captioned copy, [SRT](docs/media/English.srt) and transcript. Keep external captions beside the video if you use a player that expects separate tracks. The spoken narration ends before the music.
+The [release](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v3.0.0) includes [checksums](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/SHA256SUMS.txt), the poster, the [transcript](docs/media/geometry/Transcript.txt), [SRT](docs/media/geometry/English.srt) and both WebVTT files. Select a chapter beside the film or in the transcript to jump to that point. **Copy link** saves the current position. A shared link like [the missing distance](https://tomdif.github.io/the-clock-with-one-button/#t=339.542) opens paused.
 
-## Animation and sound
+## Animation, sound and mathematics
 
-The [production archive](https://github.com/tomdif/the-clock-with-one-button/releases/download/v2.0.0/Production.zip) includes the storyboard script, per-line timings, Python animation and sound source, narration and instrumental stems, plus rebuild instructions. It excludes model weights and fonts. The proof archive and the film are different artifacts. Lean checks the mathematical declarations. The on-screen drawings, narration and editing are explanatory.
+The [production archive](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/Production.zip) includes the source script, per-line timings, original vector animation, dry narration, instrumental stem, sound generator, subtitle generator, export checks and rebuild instructions. It excludes fonts and voice model weights. A recorded voice track is supplied so the model is optional.
 
-The default player presents the expanded cut. The [first cut](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0) remains available for people who saved original timestamps. New timestamps refer to the 19:28 edit.
+When two lights appear on nearby rings, a meeting means that their angles agree. The dials in the puzzle show a representative lap and the remaining steps. The reveal shows 72 steps between 73 points. The [interactive dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) cover 2, 3 and 5. Distinguishing every possible distance without a size bound uses the whole family of prime tests.
 
-## Navigation
+The final grid shows the mathematically predicted ties for first place on a small window of the infinite chain. It illustrates an [exact theorem with specified inputs](chain/research/IncidenceReadout/). The drawings are schematic. Lean checks mathematical declarations. The [verification guide](VERIFY.md) distinguishes the portable replay from the research modules with additional dependencies.
 
-Use the numbered times beside the film to jump to a chapter, or expand the transcript and select a heading. Copy link saves a link to the current moment, such as [the start of the circle recognition chapter](https://tomdif.github.io/the-clock-with-one-button/#t=486.917). The link opens at that point and waits for the viewer to press play. The [prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) and two-ruler experiment run entirely in the browser. The dials display just the 2, 3 and 5 branches. The two-ruler numbers are rounded for display. [Exact fraction tests](proofs/check.py) check the specific arithmetic examples separately.
+## Previous editions
+
+[The Clock With One Button · 19:28](https://tomdif.github.io/the-clock-with-one-button/extended.html) is still hosted with its original chapters and transcript. It gives more time to imperfect tests, the two rulers and the metric characterisation of the circle. Use the [extended page](https://tomdif.github.io/the-clock-with-one-button/extended.html#t=486.917) for saved timestamps from that version. Times beyond the new film redirect there automatically. The [extended release](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0) and [first release](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0) remain available.
 
 ## Research companion
 
@@ -38,4 +40,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Visit [localhost](http://127.0.0.1:8000/). Browsers may restrict subtitle tracks when opening an HTML file directly. For seeking before the film finishes downloading, use a server that supports HTTP byte ranges.
 
-The published site uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) from the `docs` directory on `main`. Asset paths are relative to the project site. To host a fork, update the canonical and preview URLs, project links and release links. The [chapter timings](docs/media/chapters.vtt) correspond to the master. If changing the cut, update those timings, the caption tracks, the HTML transcript and chapter links together.
+The published site uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) from the `docs` directory on `main`. Asset paths are relative to the project site. To host a fork, update the canonical and preview URLs, project links and release links. The [chapter timings](docs/media/geometry/chapters.vtt) correspond to the master. If changing the cut, update those timings, the caption tracks, the HTML transcript and chapter links together.

@@ -1,0 +1,112 @@
+THE GEOMETRY BEHIND NUMBERS
+A circle, an unlabelled chain and the primes
+
+00:00:00   A ROW OF BEADS
+
+Suppose I rub out every number on this string of beads. It goes on forever, both ways. All you know is which beads are next to each other.
+
+Can you find the prime numbers? You can even tell how far apart these two beads are, without counting the gaps. We'll come back to this pair.
+
+First, let me show you how to make this string out of a circle.
+
+00:00:30   ONE RULE ON A CIRCLE
+
+Put a little red light on a circle. Start at the top. Move it a quarter of the way round. A button doubles that journey. A quarter becomes a half. Press again. A whole turn brings it home.
+
+Now invent a second button. There are just two rules. As you turn the dial, the light must move without jumping. And pressing the buttons in either order must always give the same result.
+
+Try a button that moves the light a quarter turn forward. Start at home. Double first, then move. You land here. Move first, then double. You land over here. So that one fails.
+
+Try three turns of the light for each turn of the dial. Double, then triple. Or triple, then double. Either way, you get six times the turn. Are there any stranger buttons that pass?
+
+00:01:23   WHY WHOLE TURNS?
+
+At home, doubling changes nothing. So any button that passes must send home to a place that doubling leaves alone. There's only one. Home itself.
+
+Take the dial around once. The light has to come back. Trace its path on a strip, keeping track of every turn. It might go backwards or change speed. But when the ends line up, its net turn count has to be a whole number.
+
+Compare it with a light travelling steadily, with that same turn count. The gap between them repeats on every trip. Somewhere, that gap is as big as it gets.
+
+Now double the input. Our test says the gap has to double too. Could an extra lap sneak in? No. That extra lap count starts at zero, and a whole number can't change continuously.
+
+Twice the biggest gap would be bigger than the biggest gap. The only way out is a gap of zero. So every passing button turns steadily. One button for each integer.
+
+00:02:27   TWO WAYS TO MAKE ARITHMETIC
+
+Take the two-turn button and the three-turn button. Add their movements, tip to tail. Two laps plus three gives five. Feed one button into the other, and you get six.
+
+And here's a trick that lets us throw the clock away. Watch the two lights together. How often do they meet on a single trip of the dial?
+
+00:02:50   WHEN TWO LIGHTS MEET
+
+Try two turns against five. The faster light gains three laps. Each time it gains a full lap, the lights meet. That's three meetings. The start and the finish are the same spot.
+
+Now try two against three. One lap gained. One meeting. In general, the gap between the turn counts tells you how many times they meet.
+
+Make a bead for every passing button. Join two beads if their lights meet exactly once. Out comes our endless string. Even the button that stays still has two neighbours.
+
+00:03:27   ARITHMETIC WITHOUT A HOME
+
+Erase the labels. Which bead was zero? There's no way to tell. But look what happens when we slide the entire string.
+
+Here's a machine that takes a slide and returns another slide. It turns one step into two. We require it to respect joining moves together. So a journey of three steps has to become six.
+
+A step back must undo a step forward. Turn the whole thing round. The same machine still doubles. Its identity survives even when the direction you call forward changes.
+
+We've found a zero. It's the rule that turns every slide into no movement at all. One is the machine that leaves every move unchanged. The integers are back, as rules for transforming slides.
+
+00:04:16   WHERE THE PRIMES HIDE
+
+What about primes? Paint the beads in alternating colours. Slide them one place. The colours swap. But pick any two that matched, and they still match.
+
+Try two red beads, then a blue one. Repeat. These two match. One step later, they don't. We'll keep only groupings that preserve every match and every mismatch under any slide or reflection.
+
+Pick a bead whose colour comes round again. Suppose the first return is six steps away. Slide that pair anywhere. Six steps always brings you back to the same colour.
+
+Could eight steps work too? Then six and eight would both match our starting bead. They'd match each other. That's a return in just two steps. Impossible. The pattern has to repeat in blocks of six.
+
+Can we simplify that pattern without making every bead the same? Yes. Merge alternate groups, and six becomes two. Or fold the six into three. The shorter pattern has to fit a whole number of times.
+
+Now try five. Two leaves a spare bead. Three and four leave spares too. The only way to simplify five is to merge everyone. Those are the primes. The patterns with more than one group that can't be simplified any further.
+
+00:05:39   THE MISSING DISTANCE
+
+Your turn. Here are the two beads from the beginning. I'll hide the beads in between. You can ask which patterns put our pair in the same group.
+
+Think of a dial with two marks. Move one mark per step. If you land back at the top, the pair match. They do. Double the marks to four. Another match.
+
+Eight still works. Sixteen splits them. So the distance contains exactly three factors of two.
+
+On the other side, try three. A match. Nine. Another match. Twenty-seven splits them. That's two factors of three.
+
+Do we know the distance yet? Here's a trap. Seventy-two and three hundred and sixty both give exactly those answers. Try five. Now you can tell them apart.
+
+Our pair splits at five, and at every other prime besides two and three. That was the last clue. Eight times nine. Seventy-two steps. Let's see.
+
+00:06:50   THE EXPERIMENT IN REVERSE
+
+Here's where the story turns around. We started with a chain and found the primes. Could a collection of separate measurements give us the chain itself?
+
+Imagine I tangle the string, then cut every thread. You still know which bead is which, but you've lost their order. You're handed a different instrument for each prime.
+
+What does an instrument measure? It starts with three ways of seeing two tossed coins. You could see the first coin, the second coin, or just whether they match.
+
+Any two views tell you the whole story. For instance, if the first is heads, and they differ, the second must be tails. In the geometry we studied, the three views become three points, like the tips of these branches. They help us measure extra overlap between spaces built from two windings.
+
+Here's the surprise. You never have to turn the dials. Leave every dial at zero. Choose one bead. Compare it to every other bead. For each instrument, light up everyone tied for the highest reading.
+
+The scales can be wildly different. All that matters is who comes out on top, including every exact tie. Keep the beads that light up on every instrument.
+
+Watch what happens when we reveal the gaps. The instrument for two rules out even gaps. Three rules out all multiples of three. Each prime rules out exactly its own multiples. Every gap bigger than one has some prime factor.
+
+With all primes present, just two beads survive. One step to the left. One step to the right. There are the two missing threads. Do the same for each bead, and you recover the entire chain.
+
+One catch. Every instrument has to be looking at the same beads. Switch just two labels on the instrument for two, and a single bead can suddenly have infinitely many neighbours.
+
+00:08:49   WHAT SURVIVES
+
+So what have we actually found? The instruments are mathematical constructions. We used integers and primes to build them. The proof tells us how much information survives when we erase the labels.
+
+Whether there's only one possible deeper geometry is still open in our work. But take away the clock. Take away the ruler. Take away even the name of every number.
+
+Leave just one question for each pair. Are these two neighbours? In the pattern of those answers, the primes are still there.

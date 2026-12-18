@@ -58,7 +58,14 @@
   }
   function loadLocation() {
     const m = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/);
-    if (m) goTo(Math.min(Number(m[1]),Number.isFinite(film.duration) ? film.duration : 1168.458), false);
+    if (m) {
+      const t=Number(m[1]), runtime=Number(film.dataset.duration);
+      if (film.dataset.archive && t > runtime && t <= 1168.46) {
+        location.replace(film.dataset.archive+location.hash);
+        return;
+      }
+      goTo(Math.min(t,Number.isFinite(film.duration) ? film.duration : runtime),false);
+    }
     if (location.hash === '#transcript') text.open = true;
   }
   film.addEventListener('loadedmetadata', () => {
@@ -87,7 +94,7 @@
   share.addEventListener('click', async () => {
     const url = new URL(location.href);
     const time = pending ?? film.currentTime;
-    url.hash = time < 1 ? '' : 't='+Number(time.toFixed(2));
+    url.hash = time < 1 ? '' : 't='+Number(time.toFixed(3));
     try {
       await navigator.clipboard.writeText(url.href);
       clearTimeout(shareTimer);

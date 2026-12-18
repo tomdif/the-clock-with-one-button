@@ -121,7 +121,7 @@ def manifest():
                               "proofs/check.py", "scripts/verify.py", "scripts/check_film.py", "docs/mark.svg")]
     for ext in ("*.html", "*.css", "*.js"):
         paths += list((ROOT/"docs").glob(ext))
-    paths += list(PROOFS.glob("*.lean")) + list(STORED.glob("*.log")) + list((ROOT/"docs/media").glob("*"))
+    paths += list(PROOFS.glob("*.lean")) + list(STORED.glob("*.log")) + [p for p in (ROOT/"docs/media").rglob("*") if p.is_file()]
     for ext in ("*.lean", "experiments/*.py", "experiments/requirements.txt",
                 "sphere/*.py", "sphere/*.json", "data/*.json"):
         paths += list((ROOT/"companion").glob(ext))

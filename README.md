@@ -1,14 +1,16 @@
-# The Clock With One Button
+# The Geometry Behind Numbers
 
-**Erase every number from a clock. Keep one hand and a button that doubles its position. Can we recover the integers? And if we erase the clock as well, can we still find the primes?**
+**Someone has erased the numbers from an endless string of beads. If all you know is which beads sit next to each other, can you find the primes?**
 
-[![Watch The Clock With One Button, an illustrated film about the circle and the integers](docs/media/Poster.jpg)](https://tomdif.github.io/the-clock-with-one-button/)
+[![Play The Geometry Behind Numbers, an illustrated film about two lights on a circle and an unlabelled chain](docs/media/geometry/Poster.jpg)](https://tomdif.github.io/the-clock-with-one-button/)
 
-**[Watch the film · 19:28](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Try the companion](https://tomdif.github.io/the-clock-with-one-button/companion.html) · [Read the transcript](docs/media/Transcript.txt) · [Download the film](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0)
+**[Watch the film · 9:36](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Read the transcript](docs/media/geometry/Transcript.txt) · [Download HD](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers.mp4) · [Always-visible captions](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers_Captioned.mp4)
 
 [![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 circle modules](proofs/) · [4 companion modules](companion/) · [Chain proof](chain/) · [320 axiom reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
 
-**Already saw the original film?** [Start at 09:58](https://tomdif.github.io/the-clock-with-one-button/#t=598.583). The second half turns buttons into an unnumbered chain, finds the primes, tests a gap of 72 steps and returns to the question of what a richer geometry remembers. [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Chapters, credits and production files](MEDIA.md)
+**Two ways into the story.** [Start with a circle](https://tomdif.github.io/the-clock-with-one-button/#t=30.667) and ask when two lights meet. Or [start with the measurements](https://tomdif.github.io/the-clock-with-one-button/#t=410.208), leave every dial at zero and try to put a scrambled string back together. Both routes lead to the same kind of chain.
+
+[Film files and rebuilding](MEDIA.md) · [The Clock With One Button · 19:28 extended film](https://tomdif.github.io/the-clock-with-one-button/extended.html) · [Two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Research companion](https://tomdif.github.io/the-clock-with-one-button/companion.html)
 
 ## Try this first
 
@@ -58,32 +60,24 @@ Give each passing button a dot. Two different buttons make the same prediction a
 
 * **Arithmetic without a preferred zero.** A rule that respects the composition of slides on the chain multiplies every slide by a fixed integer. Combining the outputs of two such rules adds their multipliers. Composing the rules multiplies them.
 * **Primes from the links.** Group the dots so sliding or reversing the chain preserves which pairs match. The simplest nontrivial groupings have prime numbers of classes. Keep refining one branch. For a gap of 72 steps, the two dots match at 2, 4 and 8, then split at 16. On the next branch they match at 3 and 9, then split at 27. All other prime branches split immediately. The distance is 8 × 9.
-* **The richer comparison.** In the final chapter sequence, three reports about two fair coins provide marks in a particular arithmetic construction. The chain predicts the unique maximizing setting at each prime. With aligned observations at every prime, keeping one yes or no **per distinct pair** suffices to recover the links. Relative heights and the uniqueness of the entire ambient geometry are separate questions.
+* **Recovering the links from measurements.** The final experiment uses three reports about two fair coins to mark a particular arithmetic geometry. Leave every instrument at zero. For each prime and each starting bead, mark every other bead tied for the largest reading. This marks exactly the gaps that the prime does not divide. A pair survives all primes precisely when its distance is one. Keep that single yes or no for each pair and you have the chain.
 
-The [chain guide](chain/) explains the hypotheses, the scrambled-label counterexample and the direct Lean proof linking the original button experiment to the chain. The [research supplement](chain/research/) explains the final comparison and its additional dependencies. Integers and primes already occur in that construction. These results describe what survives erasure.
+The last step assumes all primes, a common identification of the beads and exact ties. Changing the scale of each instrument by a strictly increasing function preserves the winners. Swapping two labels on just one instrument can give a bead infinitely many neighbours. The [chain guide](chain/) and the [research supplement](chain/research/IncidenceReadout/) separate the elementary arguments from the extra geometric inputs. The instruments already use integers and primes. The result describes which information survives erasure.
 
 ## Follow the film into the proofs
 
-The chapter times open the player at the corresponding scene. The source links open the relevant definitions and proofs. The opening examples are illustrations.
-
 | Time | Question | Formal source |
 |---|---|---|
-| [00:00](https://tomdif.github.io/the-clock-with-one-button/) | What can one clock tell us? | [Overview of the implications](proofs/Synthesis.lean#L72) |
-| [00:23](https://tomdif.github.io/the-clock-with-one-button/#t=23.167) | What does doubling preserve? | [The normalized ruler](proofs/Calibration.lean#L79) |
-| [01:47](https://tomdif.github.io/the-clock-with-one-button/#t=107.167) | Does order matter? | [Exact test](proofs/Doubling.lean#L65) |
-| [02:33](https://tomdif.github.io/the-clock-with-one-button/#t=153.25) | Why whole turns? | [Lifting and periodic error](proofs/Winding.lean#L13) |
-| [04:14](https://tomdif.github.io/the-clock-with-one-button/#t=254.625) | How do we add and multiply? | [Addition](proofs/Addition.lean#L44) · [Both operations](proofs/Integers.lean#L60) |
-| [05:35](https://tomdif.github.io/the-clock-with-one-button/#t=335.292) | What if the test is imperfect? | [Many hands](proofs/Many.lean#L68) · [Sharpness](proofs/Doubling.lean#L76) |
-| [06:59](https://tomdif.github.io/the-clock-with-one-button/#t=419.542) | Can almost identical rulers disagree? | [Shared maps](proofs/Intersection.lean#L60) · [Error amplification](proofs/Amplification.lean) |
-| [08:06](https://tomdif.github.io/the-clock-with-one-button/#t=486.917) | Why a circle? | [Three stops](proofs/Minimum.lean#L44) · [Converse](proofs/Synthesis.lean#L37) |
-| [09:58](https://tomdif.github.io/the-clock-with-one-button/#t=598.583) | When are buttons neighbors? | [Meeting count](chain/Chain.lean#L1414) · [Arithmetic of the chain](chain/Chain.lean#L1443) |
-| [11:07](https://tomdif.github.io/the-clock-with-one-button/#t=667.917) | Where is zero on an unmarked chain? | [Translation group and its ring](chain/Chain.lean#L821) |
-| [12:14](https://tomdif.github.io/the-clock-with-one-button/#t=734.25) | How do primes appear? | [Invariant groupings](chain/Chain.lean#L1005) · [Prime patterns](chain/Chain.lean#L1046) |
-| [13:35](https://tomdif.github.io/the-clock-with-one-button/#t=815.167) | How can we measure 72 steps? | [Distance](chain/Chain.lean#L1174) · [Prime exponents](chain/Chain.lean#L1269) |
-| [14:52](https://tomdif.github.io/the-clock-with-one-button/#t=892.833) | When do the reports fit? | [One bad swap](chain/Chain.lean#L870) · [Recognition](chain/Chain.lean#L1363) |
-| [16:07](https://tomdif.github.io/the-clock-with-one-button/#t=967.792) | Does the order of overlap and enlargement matter? | [The interval](chain/research/IncidenceReadout/) |
-| [16:56](https://tomdif.github.io/the-clock-with-one-button/#t=1016.042) | What do two coin tosses measure? | [The marks](chain/research/ClockWitness/Coins.lean) · [Peak comparison](chain/research/IncidenceReadout/Synthesis.lean#L112) |
-| [18:25](https://tomdif.github.io/the-clock-with-one-button/#t=1105.75) | How much does the chain force? | [Graph alone](chain/Chain.lean#L1317) · [Research assumptions](chain/research/) |
+| [00:00](https://tomdif.github.io/the-clock-with-one-button/#t=0) | Which pairs are neighbours? | [The chain](chain/) |
+| [00:30](https://tomdif.github.io/the-clock-with-one-button/#t=30.667) | What passes the order test? | [Doubling](proofs/Doubling.lean#L65) · [Calibration](proofs/Calibration.lean#L79) |
+| [01:23](https://tomdif.github.io/the-clock-with-one-button/#t=83.625) | Why must the turns be steady? | [Lifting and periodic error](proofs/Winding.lean#L13) · [Argument](proofs/Proof.md) |
+| [02:27](https://tomdif.github.io/the-clock-with-one-button/#t=147.958) | How do two buttons give five or six? | [Addition](proofs/Addition.lean#L44) · [Both operations](proofs/Integers.lean#L60) |
+| [02:50](https://tomdif.github.io/the-clock-with-one-button/#t=170.917) | How many times do the lights meet? | [Meeting count](chain/Chain.lean#L1414) · [Clock to chain](chain/Chain.lean#L1443) |
+| [03:27](https://tomdif.github.io/the-clock-with-one-button/#t=207.542) | Which rule plays the part of zero? | [Slides and their endomorphisms](chain/Chain.lean#L821) |
+| [04:16](https://tomdif.github.io/the-clock-with-one-button/#t=256.833) | Why is five different from six? | [Invariant groupings](chain/Chain.lean#L1005) · [Prime tests](chain/research/IncidenceReadout/Erasure.lean) |
+| [05:39](https://tomdif.github.io/the-clock-with-one-button/#t=339.542) | Can we tell 72 from 360? | [Distance](chain/Chain.lean#L1174) · [Prime powers](chain/research/IncidenceReadout/Levels.lean) |
+| [06:50](https://tomdif.github.io/the-clock-with-one-button/#t=410.208) | Can we recover the links at one setting? | [Reports](chain/research/ClockWitness/Coins.lean) · [Exact ties](chain/research/IncidenceReadout/Ordinal.lean) · [Bad swap](chain/Chain.lean#L870) |
+| [08:49](https://tomdif.github.io/the-clock-with-one-button/#t=529.625) | Which conclusions use extra assumptions? | [Chain alone](chain/Chain.lean#L1317) · [Arithmetic inputs](chain/research/) |
 
 ## After the film
 

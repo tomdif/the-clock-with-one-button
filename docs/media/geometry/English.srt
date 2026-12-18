@@ -1,0 +1,758 @@
+1
+00:00:01,230 --> 00:00:05,177
+Suppose I rub out every number
+on this string of beads.
+
+2
+00:00:05,327 --> 00:00:07,910
+It goes on forever, both ways.
+
+3
+00:00:08,049 --> 00:00:11,190
+All you know is which beads
+are next to each other.
+
+4
+00:00:11,968 --> 00:00:14,306
+Can you find the prime numbers?
+
+5
+00:00:14,864 --> 00:00:17,004
+You can even tell how far apart these
+
+6
+00:00:17,047 --> 00:00:19,876
+two beads are, without counting the gaps.
+
+7
+00:00:19,995 --> 00:00:22,103
+We'll come back to this pair.
+
+8
+00:00:24,050 --> 00:00:28,041
+First, let me show you how
+to make this string out of a circle.
+
+9
+00:00:31,137 --> 00:00:33,662
+Put a little red light on a circle.
+
+10
+00:00:33,746 --> 00:00:37,207
+Start at the top.
+Move it a quarter of the way round.
+
+11
+00:00:37,500 --> 00:00:41,542
+A button doubles that journey.
+A quarter becomes a half.
+
+12
+00:00:41,723 --> 00:00:44,646
+Press again. A whole turn brings it home.
+
+13
+00:00:45,177 --> 00:00:48,959
+Now invent a second button.
+There are just two rules.
+
+14
+00:00:49,037 --> 00:00:52,745
+As you turn the dial,
+the light must move without jumping.
+
+15
+00:00:52,823 --> 00:00:57,502
+And pressing the buttons in either
+order must always give the same result.
+
+16
+00:00:57,968 --> 00:01:01,597
+Try a button that moves
+the light a quarter turn forward.
+
+17
+00:01:01,675 --> 00:01:05,318
+Start at home. Double first,
+then move. You land here.
+
+18
+00:01:05,396 --> 00:01:08,540
+Move first, then double.
+You land over here.
+
+19
+00:01:08,618 --> 00:01:10,446
+So that one fails.
+
+20
+00:01:10,927 --> 00:01:14,300
+Try three turns of the light
+for each turn of the dial.
+
+21
+00:01:14,378 --> 00:01:17,395
+Double, then triple.
+Or triple, then double.
+
+22
+00:01:17,473 --> 00:01:20,227
+Either way, you get six times the turn.
+
+23
+00:01:20,304 --> 00:01:23,249
+Are there any stranger buttons that pass?
+
+24
+00:01:24,095 --> 00:01:26,683
+At home, doubling changes nothing.
+
+25
+00:01:26,761 --> 00:01:29,082
+So any button that passes must send home
+
+26
+00:01:29,125 --> 00:01:31,749
+to a place that doubling leaves alone.
+
+27
+00:01:31,827 --> 00:01:34,318
+There's only one. Home itself.
+
+28
+00:01:34,802 --> 00:01:38,574
+Take the dial around once.
+The light has to come back.
+
+29
+00:01:38,714 --> 00:01:42,549
+Trace its path on a strip,
+keeping track of every turn.
+
+30
+00:01:42,719 --> 00:01:45,549
+It might go backwards or change speed.
+
+31
+00:01:45,625 --> 00:01:50,082
+But when the ends line up, its net
+turn count has to be a whole number.
+
+32
+00:01:50,593 --> 00:01:55,086
+Compare it with a light travelling
+steadily, with that same turn count.
+
+33
+00:01:55,256 --> 00:01:58,386
+The gap between
+them repeats on every trip.
+
+34
+00:01:58,464 --> 00:02:01,254
+Somewhere, that gap is as big as it gets.
+
+35
+00:02:01,802 --> 00:02:03,740
+Now double the input.
+
+36
+00:02:03,818 --> 00:02:06,791
+Our test says the gap has to double too.
+
+37
+00:02:06,869 --> 00:02:09,177
+Could an extra lap sneak in?
+
+38
+00:02:09,409 --> 00:02:11,843
+No. That extra lap count starts at zero,
+
+39
+00:02:11,886 --> 00:02:15,085
+and a whole number can't
+change continuously.
+
+40
+00:02:15,552 --> 00:02:19,229
+Twice the biggest gap would
+be bigger than the biggest gap.
+
+41
+00:02:19,685 --> 00:02:22,733
+The only way out is a gap of zero.
+
+42
+00:02:22,821 --> 00:02:27,676
+So every passing button turns steadily.
+One button for each integer.
+
+43
+00:02:28,428 --> 00:02:31,727
+Take the two-turn button
+and the three-turn button.
+
+44
+00:02:31,805 --> 00:02:34,305
+Add their movements, tip to tail.
+
+45
+00:02:34,383 --> 00:02:36,798
+Two laps plus three gives five.
+
+46
+00:02:36,876 --> 00:02:40,139
+Feed one button into the other,
+and you get six.
+
+47
+00:02:40,593 --> 00:02:43,918
+And here's a trick that lets
+us throw the clock away.
+
+48
+00:02:43,990 --> 00:02:46,135
+Watch the two lights together.
+
+49
+00:02:46,264 --> 00:02:49,801
+How often do they meet on
+a single trip of the dial?
+
+50
+00:02:51,387 --> 00:02:53,801
+Try two turns against five.
+
+51
+00:02:54,002 --> 00:02:56,675
+The faster light gains three laps.
+
+52
+00:02:56,896 --> 00:03:00,168
+Each time it gains a full lap,
+the lights meet.
+
+53
+00:03:00,440 --> 00:03:04,647
+That's three meetings. The start
+and the finish are the same spot.
+
+54
+00:03:05,260 --> 00:03:07,531
+Now try two against three.
+
+55
+00:03:07,609 --> 00:03:10,118
+One lap gained. One meeting.
+
+56
+00:03:10,196 --> 00:03:12,245
+In general, the gap between the turn
+
+57
+00:03:12,288 --> 00:03:15,137
+counts tells you how many times they meet.
+
+58
+00:03:15,593 --> 00:03:18,168
+Make a bead for every passing button.
+
+59
+00:03:18,246 --> 00:03:21,863
+Join two beads if their lights
+meet exactly once.
+
+60
+00:03:21,941 --> 00:03:24,087
+Out comes our endless string.
+
+61
+00:03:24,165 --> 00:03:27,331
+Even the button that stays
+still has two neighbours.
+
+62
+00:03:28,012 --> 00:03:31,026
+Erase the labels. Which bead was zero?
+
+63
+00:03:31,655 --> 00:03:33,480
+There's no way to tell.
+
+64
+00:03:33,670 --> 00:03:37,246
+But look what happens
+when we slide the entire string.
+
+65
+00:03:37,802 --> 00:03:41,951
+Here's a machine that takes a slide
+and returns another slide.
+
+66
+00:03:42,029 --> 00:03:44,345
+It turns one step into two.
+
+67
+00:03:44,423 --> 00:03:47,696
+We require it to respect
+joining moves together.
+
+68
+00:03:47,774 --> 00:03:51,098
+So a journey of three
+steps has to become six.
+
+69
+00:03:51,552 --> 00:03:54,354
+A step back must undo a step forward.
+
+70
+00:03:54,432 --> 00:03:58,174
+Turn the whole thing round.
+The same machine still doubles.
+
+71
+00:03:58,252 --> 00:04:03,337
+Its identity survives even when the
+direction you call forward changes.
+
+72
+00:04:03,802 --> 00:04:06,394
+We've found a zero.
+It's the rule that turns
+
+73
+00:04:06,437 --> 00:04:08,974
+every slide into no movement at all.
+
+74
+00:04:09,051 --> 00:04:12,743
+One is the machine that leaves
+every move unchanged.
+
+75
+00:04:12,821 --> 00:04:16,643
+The integers are back,
+as rules for transforming slides.
+
+76
+00:04:17,303 --> 00:04:19,057
+What about primes?
+
+77
+00:04:19,390 --> 00:04:22,313
+Paint the beads in alternating colours.
+
+78
+00:04:22,493 --> 00:04:25,409
+Slide them one place. The colours swap.
+
+79
+00:04:25,493 --> 00:04:28,621
+But pick any two that matched,
+and they still match.
+
+80
+00:04:29,177 --> 00:04:32,543
+Try two red beads,
+then a blue one. Repeat.
+
+81
+00:04:32,621 --> 00:04:34,222
+These two match.
+
+82
+00:04:34,300 --> 00:04:36,620
+One step later, they don't.
+
+83
+00:04:36,698 --> 00:04:39,639
+We'll keep only groupings
+that preserve every match
+
+84
+00:04:39,682 --> 00:04:42,958
+and every mismatch
+under any slide or reflection.
+
+85
+00:04:43,427 --> 00:04:46,241
+Pick a bead whose colour
+comes round again.
+
+86
+00:04:46,318 --> 00:04:49,657
+Suppose the first return
+is six steps away.
+
+87
+00:04:49,735 --> 00:04:51,223
+Slide that pair anywhere.
+
+88
+00:04:51,266 --> 00:04:54,861
+Six steps always brings
+you back to the same colour.
+
+89
+00:04:55,343 --> 00:04:57,429
+Could eight steps work too?
+
+90
+00:04:57,660 --> 00:05:01,271
+Then six and eight would
+both match our starting bead.
+
+91
+00:05:01,349 --> 00:05:05,054
+They'd match each other.
+That's a return in just two steps.
+
+92
+00:05:05,132 --> 00:05:08,955
+Impossible. The pattern has
+to repeat in blocks of six.
+
+93
+00:05:09,427 --> 00:05:13,591
+Can we simplify that pattern
+without making every bead the same?
+
+94
+00:05:13,822 --> 00:05:17,411
+Yes. Merge alternate groups,
+and six becomes two.
+
+95
+00:05:17,489 --> 00:05:19,823
+Or fold the six into three.
+
+96
+00:05:19,901 --> 00:05:23,500
+The shorter pattern has
+to fit a whole number of times.
+
+97
+00:05:23,968 --> 00:05:25,721
+Now try five.
+
+98
+00:05:25,799 --> 00:05:29,450
+Two leaves a spare bead.
+Three and four leave spares too.
+
+99
+00:05:29,528 --> 00:05:33,370
+The only way to simplify
+five is to merge everyone.
+
+100
+00:05:33,448 --> 00:05:35,909
+Those are the primes.
+The patterns with more
+
+101
+00:05:35,952 --> 00:05:39,318
+than one group that can't
+be simplified any further.
+
+102
+00:05:40,012 --> 00:05:43,431
+Your turn.
+Here are the two beads from the beginning.
+
+103
+00:05:43,581 --> 00:05:46,175
+I'll hide the beads in between.
+
+104
+00:05:46,294 --> 00:05:50,158
+You can ask which patterns put
+our pair in the same group.
+
+105
+00:05:50,843 --> 00:05:53,114
+Think of a dial with two marks.
+
+106
+00:05:53,191 --> 00:05:57,709
+Move one mark per step. If you land
+back at the top, the pair match.
+
+107
+00:05:58,124 --> 00:05:59,414
+They do.
+
+108
+00:05:59,594 --> 00:06:02,511
+Double the marks to four. Another match.
+
+109
+00:06:03,135 --> 00:06:04,984
+Eight still works.
+
+110
+00:06:05,328 --> 00:06:07,364
+Sixteen splits them.
+
+111
+00:06:07,687 --> 00:06:11,509
+So the distance contains
+exactly three factors of two.
+
+112
+00:06:12,135 --> 00:06:14,964
+On the other side, try three. A match.
+
+113
+00:06:15,134 --> 00:06:17,045
+Nine. Another match.
+
+114
+00:06:17,226 --> 00:06:19,313
+Twenty-seven splits them.
+
+115
+00:06:19,545 --> 00:06:21,736
+That's two factors of three.
+
+116
+00:06:22,385 --> 00:06:24,548
+Do we know the distance yet?
+
+117
+00:06:25,208 --> 00:06:26,868
+Here's a trap.
+
+118
+00:06:27,069 --> 00:06:32,075
+Seventy-two and three hundred and sixty
+both give exactly those answers.
+
+119
+00:06:32,337 --> 00:06:35,197
+Try five. Now you can tell them apart.
+
+120
+00:06:36,010 --> 00:06:40,783
+Our pair splits at five, and at every
+other prime besides two and three.
+
+121
+00:06:40,933 --> 00:06:43,002
+That was the last clue.
+
+122
+00:06:43,366 --> 00:06:46,311
+Eight times nine. Seventy-two steps.
+
+123
+00:06:46,654 --> 00:06:48,124
+Let's see.
+
+124
+00:06:50,678 --> 00:06:53,248
+Here's where the story turns around.
+
+125
+00:06:53,322 --> 00:06:56,376
+We started with a chain
+and found the primes.
+
+126
+00:06:56,598 --> 00:07:00,629
+Could a collection of separate
+measurements give us the chain itself?
+
+127
+00:07:01,302 --> 00:07:05,045
+Imagine I tangle the string,
+then cut every thread.
+
+128
+00:07:05,123 --> 00:07:08,874
+You still know which bead is which,
+but you've lost their order.
+
+129
+00:07:08,952 --> 00:07:12,096
+You're handed a different
+instrument for each prime.
+
+130
+00:07:12,552 --> 00:07:14,666
+What does an instrument measure?
+
+131
+00:07:14,898 --> 00:07:18,216
+It starts with three ways
+of seeing two tossed coins.
+
+132
+00:07:18,294 --> 00:07:22,881
+You could see the first coin, the second
+coin, or just whether they match.
+
+133
+00:07:23,343 --> 00:07:26,008
+Any two views tell you the whole story.
+
+134
+00:07:26,086 --> 00:07:28,201
+For instance, if the first is heads,
+
+135
+00:07:28,244 --> 00:07:31,141
+and they differ, the second must be tails.
+
+136
+00:07:31,219 --> 00:07:34,078
+In the geometry we studied,
+the three views become
+
+137
+00:07:34,121 --> 00:07:37,170
+three points,
+like the tips of these branches.
+
+138
+00:07:37,248 --> 00:07:42,387
+They help us measure extra overlap
+between spaces built from two windings.
+
+139
+00:07:42,843 --> 00:07:46,383
+Here's the surprise.
+You never have to turn the dials.
+
+140
+00:07:46,461 --> 00:07:48,759
+Leave every dial at zero.
+
+141
+00:07:48,837 --> 00:07:52,178
+Choose one bead.
+Compare it to every other bead.
+
+142
+00:07:52,256 --> 00:07:56,618
+For each instrument, light up
+everyone tied for the highest reading.
+
+143
+00:07:57,093 --> 00:07:59,760
+The scales can be wildly different.
+
+144
+00:07:59,838 --> 00:08:04,704
+All that matters is who comes out on top,
+including every exact tie.
+
+145
+00:08:04,782 --> 00:08:07,888
+Keep the beads that light
+up on every instrument.
+
+146
+00:08:08,343 --> 00:08:11,232
+Watch what happens
+when we reveal the gaps.
+
+147
+00:08:11,310 --> 00:08:14,476
+The instrument
+for two rules out even gaps.
+
+148
+00:08:14,554 --> 00:08:17,365
+Three rules out all multiples of three.
+
+149
+00:08:17,443 --> 00:08:21,013
+Each prime rules out
+exactly its own multiples.
+
+150
+00:08:21,091 --> 00:08:24,517
+Every gap bigger than one has
+some prime factor.
+
+151
+00:08:24,968 --> 00:08:28,385
+With all primes present,
+just two beads survive.
+
+152
+00:08:28,667 --> 00:08:31,859
+One step to the left.
+One step to the right.
+
+153
+00:08:31,978 --> 00:08:34,155
+There are the two missing threads.
+
+154
+00:08:34,235 --> 00:08:38,263
+Do the same for each bead,
+and you recover the entire chain.
+
+155
+00:08:38,677 --> 00:08:42,800
+One catch. Every instrument has
+to be looking at the same beads.
+
+156
+00:08:42,878 --> 00:08:45,524
+Switch just two labels on
+the instrument for two,
+
+157
+00:08:45,567 --> 00:08:49,429
+and a single bead can suddenly
+have infinitely many neighbours.
+
+158
+00:08:50,095 --> 00:08:52,319
+So what have we actually found?
+
+159
+00:08:52,550 --> 00:08:55,516
+The instruments are
+mathematical constructions.
+
+160
+00:08:55,559 --> 00:08:58,631
+We used integers and primes to build them.
+
+161
+00:08:58,709 --> 00:09:03,717
+The proof tells us how much information
+survives when we erase the labels.
+
+162
+00:09:04,177 --> 00:09:09,442
+Whether there's only one possible deeper
+geometry is still open in our work.
+
+163
+00:09:09,796 --> 00:09:12,512
+But take away the clock.
+Take away the ruler.
+
+164
+00:09:12,555 --> 00:09:15,419
+Take away even the name of every number.
+
+165
+00:09:16,093 --> 00:09:18,970
+Leave just one question for each pair.
+
+166
+00:09:19,548 --> 00:09:21,482
+Are these two neighbours?
+
+167
+00:09:22,264 --> 00:09:26,003
+In the pattern of those answers,
+the primes are still there.

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Clock With One Button · A circle, a chain, the primes</title>
+  <meta name="description" content="Take the numbers off a clock. Then take away the clock itself. A 19-minute film about recovering the integers and primes from a chain of dots.">
+  <link rel="canonical" href="https://tomdif.github.io/the-clock-with-one-button/extended.html">
+  <meta name="theme-color" content="#081724">
+  <meta property="og:title" content="The Clock With One Button">
+  <meta property="og:description" content="Which parts of arithmetic can we recover from a chain of dots? Watch the film, try the prime dials and explore the Lean proofs.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:url" content="https://tomdif.github.io/the-clock-with-one-button/extended.html">
+  <meta property="og:image" content="https://tomdif.github.io/the-clock-with-one-button/media/Poster.jpg?v=2">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="The Clock With One Button beside a luminous gold clock hand">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="film.js?v=3"></script>
+</head>
+<body>
+<a class="skip" href="#film">Skip to the film</a>
+<header class="wrap">
+  <a class="brand" href="extended.html"><img src="mark.svg" width="38" height="38" alt="">The Clock With One Button</a>
+  <nav aria-label="Project">
+    <a href="./">New film · 9:36</a>
+    <a href="#proofs">Proofs</a>
+    <a href="companion.html">Companion</a>
+    <a href="https://github.com/tomdif/the-clock-with-one-button">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="cinema wrap" aria-labelledby="title" id="film">
+  <h1 class="sr" id="title">The Clock With One Button</h1>
+  <div class="screen" id="screen">
+    <video aria-label="The Clock With One Button, narrated in English" aria-describedby="summary" id="movie" data-duration="1168.458" controls playsinline preload="none" poster="media/Poster.jpg?v=2" width="1920" height="1080">
+      <source src="media/clock.mp4?v=2" type="video/mp4">
+      <track kind="captions" src="media/English.vtt?v=2" srclang="en" label="English">
+      <track kind="chapters" src="media/chapters.vtt?v=2" srclang="en" label="Chapters">
+      <a href="media/clock.mp4?v=2">Download the film</a>
+    </video>
+    <button id="play" type="button" hidden aria-label="Play film, 19 minutes 28 seconds">
+      <span class="play-label"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1l12 7-12 7z"/></svg>Play film<span>19:28</span></span>
+    </button>
+  </div>
+  <aside aria-label="Film chapters">
+    <div class="chap-head"><h2>Chapters</h2><span class="numeric" id="position">01 / 16</span></div>
+    <ol id="chapters">
+      <li><a href="media/clock.mp4?v=2#t=0" data-seek="0"><span class="ts">00:00</span><span>The clock with one button</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=23.167" data-seek="23.167"><span class="ts">00:23</span><span>A button that doubles</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=107.167" data-seek="107.167"><span class="ts">01:47</span><span>Does the order matter?</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=153.25" data-seek="153.25"><span class="ts">02:33</span><span>Why whole numbers appear</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=254.625" data-seek="254.625"><span class="ts">04:14</span><span>Building arithmetic</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=335.292" data-seek="335.292"><span class="ts">05:35</span><span>What if the test is imperfect?</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=419.542" data-seek="419.542"><span class="ts">06:59</span><span>A difference you cannot see</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=486.917" data-seek="486.917"><span class="ts">08:06</span><span>Where does the circle come from?</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=598.583" data-seek="598.583"><span class="ts">09:58</span><span>Take away the clock</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=667.917" data-seek="667.917"><span class="ts">11:07</span><span>Zero without a starting point</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=734.25" data-seek="734.25"><span class="ts">12:14</span><span>Where the primes are hiding</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=815.167" data-seek="815.167"><span class="ts">13:35</span><span>A number with its labels erased</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=892.833" data-seek="892.833"><span class="ts">14:52</span><span>Can we run it backwards?</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=967.792" data-seek="967.792"><span class="ts">16:07</span><span>A geometry with more room</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=1016.042" data-seek="1016.042"><span class="ts">16:56</span><span>Three views of two coins</span></a></li>
+      <li><a href="media/clock.mp4?v=2#t=1105.75" data-seek="1105.75"><span class="ts">18:25</span><span>What we can claim</span></a></li>
+    </ol>
+  </aside>
+  <div class="tools">
+    <a href="#transcript" id="open-text"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h10"/></svg>Transcript</a>
+    <a href="https://github.com/tomdif/the-clock-with-one-button/releases/download/v2.0.0/The_Clock_With_One_Button.mp4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4"/></svg>Download HD</a>
+    <button type="button" id="share" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l2-2a5 5 0 0 1 7 7l-2 2M5 8l-2 2a5 5 0 0 0 7 7l2-2M7 13l6-6"/></svg><span aria-live="polite">Copy link</span></button>
+  </div>
+  <p id="error" role="alert" hidden>Playback unavailable. <a href="media/clock.mp4?v=2">Open the MP4 directly</a> or <a href="https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0">choose another download</a>.</p>
+</section>
+<div class="paper">
+  <div class="wrap">
+    <section class="intro" aria-labelledby="question">
+      <div>
+        <div class="kicker">Expanded edition · 16 chapters</div>
+        <h2 id="question">Can we find the primes after we erase the clock?</h2>
+      </div>
+      <div>
+        <p id="summary">One hand and a button that doubles its reading. Now invent a second button. If it moves continuously and the order of the two presses never matters, it has to make a whole number of turns for every lap of the input.</p>
+        <p>Now make a dot for each button that passes. Join two dots if their buttons agree at just one position. Erase the clock and every number. Watch how the links let you recover the primes, and try the puzzle with two dots 72 steps apart.</p>
+        <a href="prime-dials.html" class="arrow">Try the prime dials <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <details id="transcript">
+      <summary>Read the transcript</summary>
+      <div class="speech">
+        <p class="files"><a href="media/Transcript.txt?v=2" download>Download text</a> · <a href="media/English.srt?v=2" download>English subtitles</a></p>
+        <h3><a href="media/clock.mp4?v=2#t=0" data-seek="0"><span class="ts">00:00</span> The clock with one button</a></h3>
+        <p>Picture a clock with just one hand. Take away the numbers. Take away the little marks around the edge. If I left you one button, could you get the numbers back?</p>
+        <p>We can get the rules of arithmetic. Then we'll take away the clock itself, and go looking for the primes.</p>
+        <h3><a href="media/clock.mp4?v=2#t=23.167" data-seek="23.167"><span class="ts">00:23</span> A button that doubles</a></h3>
+        <p>Let's put the minute marks back for a moment. The hand starts five minutes past the top. Press the button, and five becomes ten. It doubles the distance you've gone around the clock, starting from the top.</p>
+        <p>What if we start at forty? Twice forty is eighty. Sixty minutes takes you all the way around. That leaves twenty. So the hand lands here.</p>
+        <p>Your turn. Start at fifteen. Where will the hand be after two presses? One press takes you to thirty. Another takes you right back to the top.</p>
+        <p>Now press again. Nothing happens. This is the only spot the button leaves alone. Even if I turn the whole clock sideways, you can find that spot. That's our zero.</p>
+        <p>Here's a trick. Ask the question backwards. Which positions could have sent us to zero in a single press? Zero itself, and the point directly across from it. And which two positions could have sent us there? These two. We've just found the quarters.</p>
+        <p>Keep asking, and you get eighths. Then sixteen equal pieces. Then thirty-two. Each round fills in the gaps. We can measure a turn as precisely as we like, just by asking where the button came from.</p>
+        <h3><a href="media/clock.mp4?v=2#t=107.167" data-seek="107.167"><span class="ts">01:47</span> Does the order matter?</a></h3>
+        <p>Now imagine a second button. This one triples the reading. Let's start at five, and try both orders. Double, then triple. Ten, then thirty. Triple, then double. Fifteen, then thirty. The hands agree. And they'll agree wherever we start.</p>
+        <p>Try a different button. Move ahead five minutes. Double first, and ten plus five gives fifteen. Add five first, and doubling ten gives twenty. That button fails.</p>
+        <p>So which buttons pass? We have two rules. The order must make no difference, at every starting point. And when you move the input a tiny bit, the output can't suddenly jump. Mathematicians call that continuity.</p>
+        <h3><a href="media/clock.mp4?v=2#t=153.25" data-seek="153.25"><span class="ts">02:33</span> Why whole numbers appear</a></h3>
+        <p>Watch the left hand make one slow trip around its clock. On the right, we're tracking the answer from a mystery button. Count how many times that hand goes around. One. Two. Three.</p>
+        <p>Here's the key. The input is back where it started. So the answer has to be back where it started, too. It could make two laps, one lap backwards, or even stay still. But it can't finish halfway through a lap. Those signed counts are the integers.</p>
+        <p>There's a catch. A hand could speed up and slow down along the way. It would still get home. So let's compare it with a steady hand that makes the same number of laps. Call the gap between them the wobble.</p>
+        <p>Imagine keeping track of the whole trip on a strip of paper. Every time the input goes around, the same wobble repeats. However wild that wiggle is, it has a biggest size. Put a pencil mark there.</p>
+        <p>Now remember the test. Doubling before or after gives the same answer. The steady hand obeys that rule, too. So the gap has to double. On paper there's no hidden extra lap. The gap starts at zero and changes continuously. But doubling the biggest wobble would make a bigger one. The only wobble that works is zero.</p>
+        <p>That's why the test is so powerful. Every button that passes is a steady winding, one for each integer. Zero holds the hand at home. One follows your hand exactly. Minus one turns the other way.</p>
+        <h3><a href="media/clock.mp4?v=2#t=254.625" data-seek="254.625"><span class="ts">04:14</span> Building arithmetic</a></h3>
+        <p>How do we get addition? Give the machine two input clocks, and double both hands when you run the test. Now each input gets its own whole number of windings. The same wobble argument rules out anything left over.</p>
+        <p>Ask for one more thing. When one hand is at zero, copy the other hand. That forces the first hand to count once. And the second hand to count once. Put them together, and the only possible rule is clock addition. Forty-five plus twenty-five wraps around to ten.</p>
+        <p>Now take our double and triple buttons. Start at five minutes. Run them side by side. Ten plus fifteen makes twenty-five. That's five times our starting number. Feed one into the other instead. Five becomes ten, then thirty. That's six times our starting number.</p>
+        <p>Look what the wiring did. Adding the answers added the lap counts. Chaining the buttons multiplied them. Same two buttons. Two different ways to connect them.</p>
+        <p>And you can see prime numbers here, too. Six forward laps can be built from two, followed by three. Five forward laps can't be built by chaining two buttons that each make at least two forward laps. That's what makes five prime.</p>
+        <h3><a href="media/clock.mp4?v=2#t=335.292" data-seek="335.292"><span class="ts">05:35</span> What if the test is imperfect?</a></h3>
+        <p>How many clocks could we connect? A hundred? A million? What if the row of clocks went on forever? Continuity has a very specific meaning here.</p>
+        <p>Say you want the output to stay near home. It must be enough to keep some finite set of inputs close enough to zero. All the others can move freely. If even one of those others had a whole winding, it could pull the answer halfway around. So only finitely many clocks can count in the exact rule.</p>
+        <p>Real clocks aren't perfect. What if the two orders can disagree by one degree? That's one small tick on this circle. Suppose we know that limit holds for every possible setting. A handful of lucky tests won't do.</p>
+        <p>Then one unique whole number rule predicts the answer to within that same one degree. Even with a million clocks, the error doesn't pile up. The machine might still feel a tiny tug from the other hands. But only a finite number are needed for the prediction.</p>
+        <p>Can we promise anything better? Imagine a hand that's always one degree ahead. Double that offset, and the two orders differ by exactly one degree. At zero, every whole number rule predicts zero. This hand misses by one degree. That's as good as the guarantee can get.</p>
+        <h3><a href="media/clock.mp4?v=2#t=419.542" data-seek="419.542"><span class="ts">06:59</span> A difference you cannot see</a></h3>
+        <p>Now for a different experiment. Keep the clock. Change the ruler. Two people agree on zero, and on which points are opposite. They even agree on which stops lie along the shorter way between any two points. But their rulers stretch some parts a tiny bit differently.</p>
+        <p>They both point to this very same spot. One calls it a quarter turn. The other reads a quarter turn, plus half a millionth of a turn. You wouldn't see the difference with your eyes.</p>
+        <p>Now ask them to multiply that reading by a million. The first gets two hundred and fifty thousand complete turns. Right back to zero. The second gets all those turns, plus half a turn. The answers are as far apart as they can possibly be.</p>
+        <p>What would settle it? Agree on exactly where the doubling button sends every point. Now both rulers have to find the same halves, the same quarters, the same eighths. They can disagree on which way to call forward, but every fraction of a turn has to match.</p>
+        <h3><a href="media/clock.mp4?v=2#t=486.917" data-seek="486.917"><span class="ts">08:06</span> Where does the circle come from?</a></h3>
+        <p>But why start with a circle at all? Imagine a connected world with at least two places, where you can measure distances. Two rules about taking detours will tell us its entire shape.</p>
+        <p>First, every starting point needs a special destination. Call it the opposite. Pick any one stop along the way. A trip through that stop must be exactly as short as a direct trip. On a circle, you can take either side to get to the opposite point. Every stop is on one side or the other.</p>
+        <p>But a globe passes that test, too. Travel on the surface from the North Pole to the South Pole. Any single place you name is on a shortest route. So let's try three stops.</p>
+        <p>Put three flags at different places on the equator. Reaching any one from the North Pole takes a quarter turn. Getting to a second flag costs extra distance, whichever pair you pick. You can't visit two on a shortest trip to the South Pole.</p>
+        <p>Now put three flags anywhere on our circle. At least two have to fall on the same side. We can visit both, in order, with no detour. That's the second rule. For every choice of three stops, some two must fit the trip.</p>
+        <p>And here's the surprise. That second rule only needs to hold from one starting place. Together with an opposite for every start, it forces the entire connected world to be a circle. All its distances match the shorter arcs, once you choose a unit.</p>
+        <p>Now we can put these pieces together. Those two rules give us a circle. On the circle, do the same rotation twice. There's our button. And the continuous rules that work with that button give us the integers.</p>
+        <h3><a href="media/clock.mp4?v=2#t=598.583" data-seek="598.583"><span class="ts">09:58</span> Take away the clock</a></h3>
+        <p>Now let's do what we promised at the start. Take away the clock itself. Keep one dot for each button that passed our test. Which of those dots should be neighbors?</p>
+        <p>Put two buttons on the same input. Try two laps and five laps. How many starting positions make their answers agree? They start together. Five gains three whole laps on two. Each time it gains a lap, they meet. That's three meetings, counting the start and finish just once.</p>
+        <p>Change five to three. Now the faster hand gains just one lap. The answers agree only at home. That's our test for neighbors. Their lap counts differ by one. It works for backwards buttons and the stop button, too.</p>
+        <p>Join every neighboring pair. Then rub out every label. Each dot has two neighbors. The chain goes on forever in both directions. You can get from any dot to any other in finitely many steps. There's no first dot. No preferred direction. How could we possibly pick out zero?</p>
+        <h3><a href="media/clock.mp4?v=2#t=667.917" data-seek="667.917"><span class="ts">11:07</span> Zero without a starting point</a></h3>
+        <p>We don't have to. Watch what the whole chain can do. Slide it along by one place. Or two. Or back by three. A slide is the same move everywhere along the chain. Now imagine a machine that takes a slide and gives you a slide.</p>
+        <p>It has to respect one rule. Put two slides together, then run the machine. Or run them separately, then put the answers together. Those two results must always agree.</p>
+        <p>Suppose it turns a one step slide into a two step slide. Then three steps must turn into six. And a step back has to undo a step forward. So one example determines the entire machine. Reverse the way you count. It's still the doubling machine.</p>
+        <p>Zero is the rule that cancels every slide. One leaves every slide alone. Combine two outputs, and you add their multipliers. Feed one output into the next machine, and you multiply them. The numbers belong to what you can do with the chain. No dot has to be zero.</p>
+        <h3><a href="media/clock.mp4?v=2#t=734.25" data-seek="734.25"><span class="ts">12:14</span> Where the primes are hiding</a></h3>
+        <p>Can that bare chain tell us which numbers are prime? Try painting alternate dots in two colors. Slide the pattern over one place. The colors swap. But any two dots that matched before still match.</p>
+        <p>Here's a pattern that fails. Two gold dots, then a blue one. These two match. Slide them both one step. Now they don't. We'll keep only groupings where every slide and every reflection preserves who matches whom.</p>
+        <p>Pick a dot and find the very next one in its group. Say it's six steps away. Slide that pair anywhere. Six steps must always land you in the same group. No shorter gap can ever work. We could slide it back and beat our first return. So the six groups repeat, forever.</p>
+        <p>Can we simplify six groups without lumping everyone together? Yes. Keep every second color together. Or every third. Both patterns fit neatly into six. A simpler repeating pattern has to divide the old one exactly.</p>
+        <p>Try that with five. Two doesn't fit. Neither does three or four. You have to keep all five groups or merge them into one. These simplest groupings, the ones we can't simplify any further, are the primes.</p>
+        <h3><a href="media/clock.mp4?v=2#t=815.167" data-seek="815.167"><span class="ts">13:35</span> A number with its labels erased</a></h3>
+        <p>Here's a puzzle. I've picked two dots far apart. No counting the little gaps. Can you find their distance just by asking which patterns put them together?</p>
+        <p>Start with the two groups. Our dots match. Split each group in two. Now there are four. Still a match. Split again. Eight. Still together. Sixteen. They've split. That's three matches on the branch that starts with two.</p>
+        <p>Try the branch that starts with three. Three groups. They match. Nine groups. They match again. Twenty-seven. Now they're apart. None of the other prime patterns gives even one match.</p>
+        <p>We kept eight on the first branch, and nine on the second. Eight and nine have no prime in common, so all their factors count. Multiply them. Seventy-two. Now count the steps. Eight rows of nine. Exactly seventy-two.</p>
+        <p>Why did we need that last clue, about every other prime? Move the second dot five times as far away. Two and three give exactly the same match counts. The five group pattern spots the difference. A few good tests can fool you.</p>
+        <h3><a href="media/clock.mp4?v=2#t=892.833" data-seek="892.833"><span class="ts">14:52</span> Can we run it backwards?</a></h3>
+        <p>Let's turn the puzzle inside out. Suppose somebody sends you only the prime patterns, one at a time. Every dot has a name, but the names tell you nothing about the order. Can you rebuild the chain?</p>
+        <p>Keep a pair connected only if every prime puts them in different groups. Any gap bigger than one has a prime factor. That prime groups the two dots together, so their connection disappears. Only neighbors survive.</p>
+        <p>There's a catch. The reports have to agree about which dot is which. Swap the names zero and one in just the two group report. That report still looks perfect on its own. But now zero connects to two. And four. And eight. And sixteen. One dot suddenly has infinitely many neighbors.</p>
+        <p>Here's how to tell if a whole collection fits. The surviving connections must form one endless chain, with two neighbors at each dot. Work out its simplest groupings. They must give back exactly the reports you started with. If both checks pass, a common numbering exists. Choose a zero and a first step, and there's only one way to finish it.</p>
+        <h3><a href="media/clock.mp4?v=2#t=967.792" data-seek="967.792"><span class="ts">16:07</span> A geometry with more room</a></h3>
+        <p>So far, a clock and a chain have told us the same story. We found the same pattern in a much richer mathematical setting. There, you can measure how much two collections of possibilities have in common. Here's a small picture of why the order of operations matters.</p>
+        <p>Put two straight lines through the same point on a sheet of paper. Their only common part is the center. Now give each line the freedom to slide straight up and down. Each one sweeps out the entire sheet.</p>
+        <p>Take the shared point first, then slide it. You get a single vertical line. Slide the two original lines first, then take what they share. You get the whole sheet. That extra direction is something we can measure.</p>
+        <h3><a href="media/clock.mp4?v=2#t=1016.042" data-seek="1016.042"><span class="ts">16:56</span> Three views of two coins</a></h3>
+        <p>In the actual proof, the inputs come from two fair coin tosses. One observer sees the first coin. Another sees the second. A third knows only whether they match. Ask any two observers, and you can reconstruct the entire result.</p>
+        <p>In this geometry each report has a position. The same point lies exactly halfway between every pair of reports. Try that on a straight line. You run out of directions. On three branches, it works perfectly.</p>
+        <p>Give the calculation two directions, one for each winding, and those three reports. For each prime, it measures the extra overlap, like the extra direction on the sheet. It can do this at a series of settings, starting at zero. The proof tells us exactly where the biggest reading must occur.</p>
+        <p>For our seventy-two step gap, the biggest reading for two is at setting three. For three, it's at setting two. For every other prime, it's at zero. Those are precisely the match counts we found on the chain.</p>
+        <p>Here is how much we can throw away. For each pair, keep one answer. Did every prime peak at zero? A yes means neighbors. A no means leave them apart. Erase the readings. Even the prime names can go. From those connections alone, we can recover every prime pattern and every peak position.</p>
+        <h3><a href="media/clock.mp4?v=2#t=1105.75" data-seek="1105.75"><span class="ts">18:25</span> What we can claim</a></h3>
+        <p>There's an important difference between locating a peak and knowing its height. A record of who lives next door doesn't tell us everything about the world they live in. Whether the full underlying geometry is unique is still an open question in this work.</p>
+        <p>We used ordinary mathematics, including integers and primes, to build the richer experiment. What we proved is how much survives when the labels disappear. A proof checker called Lean verified the mathematical steps. The pictures are here to help us see why they work.</p>
+        <p>So the next time you see a clock, try taking away the numbers. Then take away the clock. Leave just a row of dots, and which ones belong next to each other. How much is left? Enough to find the primes again.</p>
+      </div>
+    </details>
+    <section id="proofs" aria-labelledby="research">
+      <div class="kicker">Behind the film</div>
+      <h2 id="research">From the clock to the proof</h2>
+      <p>The arguments start with a continuous circle and its standard doubling rule. A separate theorem explains when distances alone force the circle. The second half asks how much of arithmetic survives if we keep just one yes or no for every pair of dots. It leaves the uniqueness of the richer geometry open.</p>
+      <div class="paths">
+        <article><h3>Why integers?</h3><p>Unroll the clock onto a line. A repeating error has a maximum. If doubling must double the error, that maximum can only be zero.</p><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/Proof.md" class="arrow">Read the argument <span aria-hidden="true">↗</span></a></article>
+        <article><h3>What if we miss by 1°?</h3><p>If the two orders agree within one degree at every setting, one integer rule stays within that same degree. A constant offset shows the limit.</p><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/Doubling.lean#L76" class="arrow">Inspect the sharp bound <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Why a circle?</h3><p>Give every starting point an opposite. A test involving three stops at one start distinguishes the circle from a globe.</p><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/Geometry.md" class="arrow">See the distance test <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Which dots belong together?</h3><p>Two windings meet as many times as the difference in their lap counts. Keep just the pairs that meet once and you get a chain stretching both ways.</p><a href="https://github.com/tomdif/the-clock-with-one-button/tree/main/chain" class="arrow">Follow the chain proof <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Why 72?</h3><p>Keep splitting groups until the two dots separate. Three matches for two and two matches for three give eight times nine. What changes at 360?</p><a href="prime-dials.html" class="arrow">Try both gaps <span aria-hidden="true">→</span></a></article>
+        <article><h3>Why two coins?</h3><p>Any two of three reports recover the whole result. We use the three reports to compare directions in a richer geometry. The chain predicts where each reading peaks.</p><a href="https://github.com/tomdif/the-clock-with-one-button/tree/main/chain/research/IncidenceReadout" class="arrow">See the comparison <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <a class="all" href="https://github.com/tomdif/the-clock-with-one-button/blob/main/proofs/INDEX.md">Explore the Lean theorem index <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="companion-callout">
+      <div class="kicker">Research companion</div>
+      <h2>Can two readings make a clock?</h2>
+      <p>Recover an angle from two probabilities, then try to fit two marks on a sphere. One experiment shows where the film’s test works. The other shows its limits.</p>
+      <a class="arrow" href="companion.html">Try both experiments <span aria-hidden="true">→</span></a> &nbsp; <a class="arrow" href="two-rulers.html">Compare two rulers <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="wrap">
+  <div><strong>The Clock With One Button</strong><p>Original animation and music · Synthetic English narration</p></div>
+  <nav aria-label="Resources"><a href="https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0">Downloads</a><a href="https://github.com/tomdif/the-clock-with-one-button/blob/main/VERIFY.md">Verification</a><a href="#film">Back to film ↑</a></nav>
+</footer>
+</body>
+</html>

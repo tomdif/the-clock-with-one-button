@@ -2,7 +2,7 @@
 
 [Try the experiments](https://tomdif.github.io/the-clock-with-one-button/companion.html) · [Watch the film](https://tomdif.github.io/the-clock-with-one-button/) · [49 Lean reports](../proofs/INDEX.md#research-companion) · [Recorded data](data/walk.json)
 
-The film begins with a clock. **What if all we can read are two probabilities?** In a particular model of a particle taking two steps, those readings determine a hand on a circle. We can use the film’s doubling test on that hand. We can also exhibit a different kind of dial on which the same error guarantee fails.
+The [extended film](https://tomdif.github.io/the-clock-with-one-button/extended.html) begins with a clock. **What if all we can read are two probabilities?** In a particular model of a particle taking two steps, those readings determine a hand on a circle. We can use the film’s doubling test on that hand. We can also exhibit a different kind of dial on which the same error guarantee fails.
 
 This is a selection from the UnifiedTheory clock calculations. All observations here are generated in mathematical models. A phase measures a position on a circle. Identifying it with elapsed physical time would require additional evidence.
 

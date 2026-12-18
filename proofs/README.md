@@ -2,7 +2,7 @@
 
 [Film](https://tomdif.github.io/the-clock-with-one-button/) · [Project](../README.md) · [Theorem index](INDEX.md) · [Run the checks](../VERIFY.md)
 
-The source files in this directory constitute the OrbitCore development for *The Clock With One Button*. Work through the three questions below in any order. The two starting points are independent. In the first, a topological circle and its standard doubling action are given. In the second, distance comparisons identify the space. The third explains how their answers fit together.
+The source files in this directory constitute the OrbitCore development for the original film, *The Clock With One Button*. The new film, [The Geometry Behind Numbers](https://tomdif.github.io/the-clock-with-one-button/), draws on the same results and the [chain proofs](../chain/). Work through the three questions below in any order. The two starting points are independent. In the first, a topological circle and its standard doubling action are given. In the second, distance comparisons identify the space. The third explains how their answers fit together.
 
 ## 1. What does the doubling experiment identify?
 

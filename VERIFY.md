@@ -43,7 +43,7 @@ The Python audit also checks the exact results of [the finite interval and cycle
 
 ## Checking the film
 
-The audit includes [check_film.py](scripts/check_film.py). It compares the complete transcript against both subtitle formats and the HTML, checks caption order and line length, verifies each chapter link and checks that the browser copy has its playback metadata at the beginning. It does not judge the narration or the drawings.
+The audit includes [check_film.py](scripts/check_film.py). It checks both the new film (10 chapters and 167 caption cues) and the archived film (16 chapters and 325 cues). For each edition, it compares the complete transcript against both subtitle formats and the HTML, checks caption order and line length, verifies each chapter link and checks that the browser copy has its playback metadata at the beginning. It does not judge the narration or the drawings.
 
 ## Companion experiments
 

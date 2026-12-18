@@ -1,6 +1,6 @@
 # What is left after we erase the clock?
 
-[Watch from 09:58](https://tomdif.github.io/the-clock-with-one-button/#t=598.583) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Lean file](Chain.lean) · [48 axiom reports](replay.txt) · [Additional research](research/)
+[Watch from 02:50](https://tomdif.github.io/the-clock-with-one-button/#t=170.917) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Lean file](Chain.lean) · [48 axiom reports](replay.txt) · [Additional research](research/)
 
 Start with one dot for every button that works continuously in either order with doubling. **Keep a link between two distinct dots when their buttons give the same answer at exactly one input.** Throw away the buttons, the clockwise arrow and every label. How much can you still tell?
 
@@ -58,7 +58,9 @@ The [recognition theorem](Chain.lean#L1363) gives two necessary and sufficient t
 
 Ask three people to report the first coin, the second coin and whether the two coins agree. If the first person says heads and the third says the coins differ, the second coin must be tails. Any two reports determine the whole record. In the arithmetic construction the three reports sit at the tips of equal branches with a common midpoint.
 
-The sheet in the film illustrates why taking an overlap before enlarging two spaces can give a smaller result than enlarging first. In the arithmetic construction, compare two marked directions at each prime and vary a whole-number setting. A theorem about that extra overlap places the unique maximum at the number of matches on that prime's branch. For 72 the peak positions are 3 for two, 2 for three and 0 elsewhere.
+The [new film](https://tomdif.github.io/the-clock-with-one-button/#t=410.208) leaves each instrument at zero. Pick one bead and compare it with every other bead. Mark all the ties for the highest reading on each instrument. At prime $p$, a distinct bead is marked exactly when $p$ does not divide the gap. Keeping the marks shared by every instrument leaves the two neighbours. Changing the numerical scale by a strictly increasing function keeps every tie. Independent errors can break ties.
+
+The sheet in the [extended film](https://tomdif.github.io/the-clock-with-one-button/extended.html#t=967.792) illustrates how taking the overlap before enlarging two spaces can give a smaller result than enlarging first. There we compare two marked directions at each prime and vary a whole-number setting. A theorem about that extra overlap places the unique maximum at the number of matches on that prime's branch. For 72 the peak positions are 3 for two, 2 for three and 0 elsewhere.
 
 Keep one answer for **each distinct pair** of directions. Did all primes peak at zero? That recovers precisely the neighbor graph. The graph determines the prime patterns, the integer distances and the peak locations. It discards the numerical scales of the readings. This is an infinite mathematical test using all primes and aligned inputs. A finite experiment can illustrate it.
 

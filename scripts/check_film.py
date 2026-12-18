@@ -21,15 +21,20 @@ def words(lines):
     return " ".join(" ".join(lines).split())
 
 
-def main():
-    page = (SITE / "index.html").read_text()
-    movie = MEDIA / "clock.mp4"
+def check_cut(page_name, folder, mp4, frames, chapter_count, cue_count):
+    page = (SITE / page_name).read_text()
+    movie = folder / mp4
+    for name in (mp4, "chapters.vtt", "Poster.jpg", "English.vtt", "English.srt", "Transcript.txt"):
+        path = folder / name
+        check(path.is_file() and path.relative_to(SITE).as_posix() in page,
+              f"{page_name} is missing {name}.")
+    check(f'data-duration="{frames / 24:.3f}"' in page, "Player duration is out of date.")
     check(0 < movie.stat().st_size < 100 * 1024**2, "Unexpected web edition size.")
     with movie.open("rb") as stream:
         lead = stream.read(2048)
         check(lead[4:8] == b"ftyp" and b"moov" in lead, "The player needs a fast-start MP4.")
-    chapters = (MEDIA / "chapters.vtt").read_text().strip().split("\n\n")
-    check(chapters.pop(0) == "WEBVTT" and len(chapters) == 16, "Check chapter count.")
+    chapters = (folder / "chapters.vtt").read_text().strip().split("\n\n")
+    check(chapters.pop(0) == "WEBVTT" and len(chapters) == chapter_count, "Check chapter count.")
     links = re.findall(r'data-seek="([\d.]+)"><span class="ts">([^<]+)</span>(.*?)</a>', page)
     check(len(links) == 2 * len(chapters), "Each chapter needs two links.")
     previous = 0
@@ -42,9 +47,9 @@ def main():
             check(round(float(t)*1000) == start, "Seek mismatch for " + title)
             check(stamp == timing[3:8], "Displayed timestamp mismatch for " + title)
         previous = stop
-    check(previous == round(28043 * 1000 / 24), "Wrong final frame.")
-    captions = (MEDIA / "English.srt").read_text().strip()
-    web = (MEDIA / "English.vtt").read_text().strip()
+    check(previous == round(frames * 1000 / 24), "Wrong final frame.")
+    captions = (folder / "English.srt").read_text().strip()
+    web = (folder / "English.vtt").read_text().strip()
     check("WEBVTT\n\n" + re.sub(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", captions) == web,
           "SRT and VTT content differ.")
     lines, last = [], 0
@@ -57,11 +62,17 @@ def main():
         lines.extend(body)
         last = end
     speech = page.split('<div class="speech">')[1].split("</details>")[0]
-    text = (MEDIA / "Transcript.txt").read_text().splitlines()[2:]
+    text = (folder / "Transcript.txt").read_text().splitlines()[2:]
     displayed = words(unescape(p) for p in re.findall(r"<p>(.*?)</p>", speech))
     download = words(p for p in text if p and not p.startswith("00:"))
-    check(len(cues) == 325 and words(lines) == displayed == download, "Transcript mismatch.")
-    print("Film check passed. 16 chapter pairs, 325 caption cues, both transcripts and the web header.")
+    check(len(cues) == cue_count and words(lines) == displayed == download, "Transcript mismatch.")
+    print(f"Film check passed for {page_name} with {chapter_count} chapter pairs, "
+          f"{cue_count} caption cues, matching transcripts and a fast-start header.")
+
+
+def main():
+    check_cut("index.html", MEDIA / "geometry", "film.mp4", 13816, 10, 167)
+    check_cut("extended.html", MEDIA, "clock.mp4", 28043, 16, 325)
 
 
 if __name__ == "__main__":
