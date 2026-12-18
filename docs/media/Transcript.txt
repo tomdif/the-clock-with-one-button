@@ -1,15 +1,15 @@
 THE CLOCK WITH ONE BUTTON
-From the circle to the integers
+From the circle to the integers and primes
 
 
 00:00:00   THE CLOCK WITH ONE BUTTON
 
 Picture a clock with just one hand. Take away the numbers. Take away the little marks around the edge. If I left you one button, could you get the numbers back?
 
-You can get something much more interesting. You can get the rules of arithmetic.
+We can get the rules of arithmetic. Then we'll take away the clock itself, and go looking for the primes.
 
 
-00:00:21   A BUTTON THAT DOUBLES
+00:00:23   A BUTTON THAT DOUBLES
 
 Let's put the minute marks back for a moment. The hand starts five minutes past the top. Press the button, and five becomes ten. It doubles the distance you've gone around the clock, starting from the top.
 
@@ -24,7 +24,7 @@ Here's a trick. Ask the question backwards. Which positions could have sent us t
 Keep asking, and you get eighths. Then sixteen equal pieces. Then thirty-two. Each round fills in the gaps. We can measure a turn as precisely as we like, just by asking where the button came from.
 
 
-00:01:45   DOES THE ORDER MATTER?
+00:01:47   DOES THE ORDER MATTER?
 
 Now imagine a second button. This one triples the reading. Let's start at five, and try both orders. Double, then triple. Ten, then thirty. Triple, then double. Fifteen, then thirty. The hands agree. And they'll agree wherever we start.
 
@@ -33,7 +33,7 @@ Try a different button. Move ahead five minutes. Double first, and ten plus five
 So which buttons pass? We have two rules. The order must make no difference, at every starting point. And when you move the input a tiny bit, the output can't suddenly jump. Mathematicians call that continuity.
 
 
-00:02:31   WHY WHOLE NUMBERS APPEAR
+00:02:33   WHY WHOLE NUMBERS APPEAR
 
 Watch the left hand make one slow trip around its clock. On the right, we're tracking the answer from a mystery button. Count how many times that hand goes around. One. Two. Three.
 
@@ -48,7 +48,7 @@ Now remember the test. Doubling before or after gives the same answer. The stead
 That's why the test is so powerful. Every button that passes is a steady winding, one for each integer. Zero holds the hand at home. One follows your hand exactly. Minus one turns the other way.
 
 
-00:04:12   BUILDING ARITHMETIC
+00:04:14   BUILDING ARITHMETIC
 
 How do we get addition? Give the machine two input clocks, and double both hands when you run the test. Now each input gets its own whole number of windings. The same wobble argument rules out anything left over.
 
@@ -61,7 +61,7 @@ Look what the wiring did. Adding the answers added the lap counts. Chaining the 
 And you can see prime numbers here, too. Six forward laps can be built from two, followed by three. Five forward laps can't be built by chaining two buttons that each make at least two forward laps. That's what makes five prime.
 
 
-00:05:33   WHAT IF THE TEST IS IMPERFECT?
+00:05:35   WHAT IF THE TEST IS IMPERFECT?
 
 How many clocks could we connect? A hundred? A million? What if the row of clocks went on forever? Continuity has a very specific meaning here.
 
@@ -74,7 +74,7 @@ Then one unique whole number rule predicts the answer to within that same one de
 Can we promise anything better? Imagine a hand that's always one degree ahead. Double that offset, and the two orders differ by exactly one degree. At zero, every whole number rule predicts zero. This hand misses by one degree. That's as good as the guarantee can get.
 
 
-00:06:57   A DIFFERENCE YOU CANNOT SEE
+00:06:59   A DIFFERENCE YOU CANNOT SEE
 
 Now for a different experiment. Keep the clock. Change the ruler. Two people agree on zero, and on which points are opposite. They even agree on which stops lie along the shorter way between any two points. But their rulers stretch some parts a tiny bit differently.
 
@@ -85,9 +85,9 @@ Now ask them to multiply that reading by a million. The first gets two hundred a
 What would settle it? Agree on exactly where the doubling button sends every point. Now both rulers have to find the same halves, the same quarters, the same eighths. They can disagree on which way to call forward, but every fraction of a turn has to match.
 
 
-00:08:05   WHERE DOES THE CIRCLE COME FROM?
+00:08:06   WHERE DOES THE CIRCLE COME FROM?
 
-There's one last question. Why start with a circle at all? Imagine a connected world with at least two places, where you can measure distances. Two rules about taking detours will tell us its entire shape.
+But why start with a circle at all? Imagine a connected world with at least two places, where you can measure distances. Two rules about taking detours will tell us its entire shape.
 
 First, every starting point needs a special destination. Call it the opposite. Pick any one stop along the way. A trip through that stop must be exactly as short as a direct trip. On a circle, you can take either side to get to the opposite point. Every stop is on one side or the other.
 
@@ -99,11 +99,94 @@ Now put three flags anywhere on our circle. At least two have to fall on the sam
 
 And here's the surprise. That second rule only needs to hold from one starting place. Together with an opposite for every start, it forces the entire connected world to be a circle. All its distances match the shorter arcs, once you choose a unit.
 
+Now we can put these pieces together. Those two rules give us a circle. On the circle, do the same rotation twice. There's our button. And the continuous rules that work with that button give us the integers.
 
-00:09:43   WHAT THE PROOF ESTABLISHES
 
-So the story runs all the way back. Those two rules give us a circle. On the circle, do the same rotation twice. There's our button. And the continuous rules that work with that button give us the integers.
+00:09:58   TAKE AWAY THE CLOCK
 
-These conclusions have mathematical proofs, checked by a computer program called Lean. They depend on the rules we chose. Other ways of describing arithmetic are still possible.
+Now let's do what we promised at the start. Take away the clock itself. Keep one dot for each button that passed our test. Which of those dots should be neighbors?
 
-Next time you look at a clock, forget the numbers painted on the face. Watch the hand. It can stop anywhere. But if it's going to come home, it has to finish a whole number of turns.
+Put two buttons on the same input. Try two laps and five laps. How many starting positions make their answers agree? They start together. Five gains three whole laps on two. Each time it gains a lap, they meet. That's three meetings, counting the start and finish just once.
+
+Change five to three. Now the faster hand gains just one lap. The answers agree only at home. That's our test for neighbors. Their lap counts differ by one. It works for backwards buttons and the stop button, too.
+
+Join every neighboring pair. Then rub out every label. Each dot has two neighbors. The chain goes on forever in both directions. You can get from any dot to any other in finitely many steps. There's no first dot. No preferred direction. How could we possibly pick out zero?
+
+
+00:11:07   ZERO WITHOUT A STARTING POINT
+
+We don't have to. Watch what the whole chain can do. Slide it along by one place. Or two. Or back by three. A slide is the same move everywhere along the chain. Now imagine a machine that takes a slide and gives you a slide.
+
+It has to respect one rule. Put two slides together, then run the machine. Or run them separately, then put the answers together. Those two results must always agree.
+
+Suppose it turns a one step slide into a two step slide. Then three steps must turn into six. And a step back has to undo a step forward. So one example determines the entire machine. Reverse the way you count. It's still the doubling machine.
+
+Zero is the rule that cancels every slide. One leaves every slide alone. Combine two outputs, and you add their multipliers. Feed one output into the next machine, and you multiply them. The numbers belong to what you can do with the chain. No dot has to be zero.
+
+
+00:12:14   WHERE THE PRIMES ARE HIDING
+
+Can that bare chain tell us which numbers are prime? Try painting alternate dots in two colors. Slide the pattern over one place. The colors swap. But any two dots that matched before still match.
+
+Here's a pattern that fails. Two gold dots, then a blue one. These two match. Slide them both one step. Now they don't. We'll keep only groupings where every slide and every reflection preserves who matches whom.
+
+Pick a dot and find the very next one in its group. Say it's six steps away. Slide that pair anywhere. Six steps must always land you in the same group. No shorter gap can ever work. We could slide it back and beat our first return. So the six groups repeat, forever.
+
+Can we simplify six groups without lumping everyone together? Yes. Keep every second color together. Or every third. Both patterns fit neatly into six. A simpler repeating pattern has to divide the old one exactly.
+
+Try that with five. Two doesn't fit. Neither does three or four. You have to keep all five groups or merge them into one. These simplest groupings, the ones we can't simplify any further, are the primes.
+
+
+00:13:35   A NUMBER WITH ITS LABELS ERASED
+
+Here's a puzzle. I've picked two dots far apart. No counting the little gaps. Can you find their distance just by asking which patterns put them together?
+
+Start with the two groups. Our dots match. Split each group in two. Now there are four. Still a match. Split again. Eight. Still together. Sixteen. They've split. That's three matches on the branch that starts with two.
+
+Try the branch that starts with three. Three groups. They match. Nine groups. They match again. Twenty-seven. Now they're apart. None of the other prime patterns gives even one match.
+
+We kept eight on the first branch, and nine on the second. Eight and nine have no prime in common, so all their factors count. Multiply them. Seventy-two. Now count the steps. Eight rows of nine. Exactly seventy-two.
+
+Why did we need that last clue, about every other prime? Move the second dot five times as far away. Two and three give exactly the same match counts. The five group pattern spots the difference. A few good tests can fool you.
+
+
+00:14:52   CAN WE RUN IT BACKWARDS?
+
+Let's turn the puzzle inside out. Suppose somebody sends you only the prime patterns, one at a time. Every dot has a name, but the names tell you nothing about the order. Can you rebuild the chain?
+
+Keep a pair connected only if every prime puts them in different groups. Any gap bigger than one has a prime factor. That prime groups the two dots together, so their connection disappears. Only neighbors survive.
+
+There's a catch. The reports have to agree about which dot is which. Swap the names zero and one in just the two group report. That report still looks perfect on its own. But now zero connects to two. And four. And eight. And sixteen. One dot suddenly has infinitely many neighbors.
+
+Here's how to tell if a whole collection fits. The surviving connections must form one endless chain, with two neighbors at each dot. Work out its simplest groupings. They must give back exactly the reports you started with. If both checks pass, a common numbering exists. Choose a zero and a first step, and there's only one way to finish it.
+
+
+00:16:07   A GEOMETRY WITH MORE ROOM
+
+So far, a clock and a chain have told us the same story. We found the same pattern in a much richer mathematical setting. There, you can measure how much two collections of possibilities have in common. Here's a small picture of why the order of operations matters.
+
+Put two straight lines through the same point on a sheet of paper. Their only common part is the center. Now give each line the freedom to slide straight up and down. Each one sweeps out the entire sheet.
+
+Take the shared point first, then slide it. You get a single vertical line. Slide the two original lines first, then take what they share. You get the whole sheet. That extra direction is something we can measure.
+
+
+00:16:56   THREE VIEWS OF TWO COINS
+
+In the actual proof, the inputs come from two fair coin tosses. One observer sees the first coin. Another sees the second. A third knows only whether they match. Ask any two observers, and you can reconstruct the entire result.
+
+In this geometry each report has a position. The same point lies exactly halfway between every pair of reports. Try that on a straight line. You run out of directions. On three branches, it works perfectly.
+
+Give the calculation two directions, one for each winding, and those three reports. For each prime, it measures the extra overlap, like the extra direction on the sheet. It can do this at a series of settings, starting at zero. The proof tells us exactly where the biggest reading must occur.
+
+For our seventy-two step gap, the biggest reading for two is at setting three. For three, it's at setting two. For every other prime, it's at zero. Those are precisely the match counts we found on the chain.
+
+Here is how much we can throw away. For each pair, keep one answer. Did every prime peak at zero? A yes means neighbors. A no means leave them apart. Erase the readings. Even the prime names can go. From those connections alone, we can recover every prime pattern and every peak position.
+
+
+00:18:25   WHAT WE CAN CLAIM
+
+There's an important difference between locating a peak and knowing its height. A record of who lives next door doesn't tell us everything about the world they live in. Whether the full underlying geometry is unique is still an open question in this work.
+
+We used ordinary mathematics, including integers and primes, to build the richer experiment. What we proved is how much survives when the labels disappear. A proof checker called Lean verified the mathematical steps. The pictures are here to help us see why they work.
+
+So the next time you see a clock, try taking away the numbers. Then take away the clock. Leave just a row of dots, and which ones belong next to each other. How much is left? Enough to find the primes again.

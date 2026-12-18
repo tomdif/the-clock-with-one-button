@@ -31,7 +31,7 @@ def inventory():
     """Topologically sort all local imports. Never load a prior project olean."""
     sources = {}
     config = (ROOT/"lakefile.toml").read_text()
-    for directory in [PROOFS, ROOT/"companion"]:
+    for directory in [PROOFS, ROOT/"companion", ROOT/"chain"]:
         files = sorted(directory.glob("*.lean"))
         roots = re.search(r'srcDir = "' + directory.name + r'".*?roots = \[(.*?)\]', config, re.S)
         check(roots and sorted(re.findall(r'"(\w+)"', roots[1])) == [p.stem for p in files],
@@ -39,7 +39,7 @@ def inventory():
         for path in files:
             check(path.stem not in sources, "Duplicate module "+path.stem)
             sources[path.stem] = path.read_text(encoding="utf-8")
-    check(set(sources) | {"check"} == {p.stem for p in STORED.glob("*.log")},
+    check(set(sources) - {"Chain"} | {"check"} == {p.stem for p in STORED.glob("*.log")},
           "The set of modules and logs disagree")
     order, visiting, external = [], set(), set()
     def visit(name):
@@ -60,6 +60,10 @@ def inventory():
     return [(name, sources[name]) for name in order], sorted(external)
 
 
+def report(name):
+    return ROOT/"chain/replay.txt" if name == "Chain" else STORED/(name+".log")
+
+
 def validate(modules):
     catalog = ["# Theorem index", "",
                "Each link opens a Lean declaration at its source line. The report for that "
@@ -73,17 +77,34 @@ def validate(modules):
                 if (m := re.match(r"^theorem ([\w.]+)", line))]
         ns = re.search(r"^namespace ([\w.]+)", src, re.M)[1]
         printed = re.findall(r"^#print axioms ([\w.]+)$", src, re.M)
-        check(decl and [d for _,d in decl] == [n.removeprefix(ns+".") for n in printed],
-              f"Missing or mismatched theorem audit in {name}")
-        log = (STORED / (name+".log")).read_text().splitlines()
+        if name == "Chain":
+            # This module groups several namespaces. Its public audit is selective.
+            decl += [(i,m[1]) for i, line in enumerate(src.splitlines(), 1)
+                     if (m := re.match(r"^def ([\w.]+)", line))]
+            audited = []
+            for full in printed:
+                short = full.split(".")[-1]
+                hits = [line for line, d in decl if d == short]
+                check(len(hits) == 1, f"Ambiguous theorem link for {full}")
+                audited.append((hits[0], full))
+            check(len(audited) == 48, "Missing chain reports")
+            decl = audited
+        else:
+            check(decl and [d for _,d in decl] == [n.removeprefix(ns+".") for n in printed],
+                  f"Missing or mismatched theorem audit in {name}")
+        log = report(name).read_text().splitlines()
         check(len(log) == len(decl), name+" report length")
         path = name+".lean" if (PROOFS/(name+".lean")).exists() else "../companion/"+name+".lean"
-        if path.startswith("../") and not any(x.startswith("## Research companion") for x in catalog):
+        if name == "Chain":
+            path = "../chain/Chain.lean"
+            catalog += ["## Chain and prime patterns", "", "[Guide and research supplement](../chain/)", ""]
+        elif path.startswith("../") and not any(x.startswith("## Research companion") for x in catalog):
             catalog += ["## Research companion", "", "[Applications and limits](../companion/README.md)", ""]
         level = "###" if path.startswith("../") else "##"
-        catalog += [f"{level} [{name}]({path})", "", f"[Axiom report](provenance/{name}.log)", ""]
+        evidence = "../chain/replay.txt" if name == "Chain" else f"provenance/{name}.log"
+        catalog += [f"{level} [{name}]({path})", "", f"[Axiom report]({evidence})", ""]
         for (num, d), line in zip(decl, log):
-            full = ns+"."+d
+            full = d if name == "Chain" else ns+"."+d
             check(full not in seen, f"Duplicate declaration {full}")
             seen.add(full)
             if line != f"'{full}' does not depend on any axioms":
@@ -91,19 +112,21 @@ def validate(modules):
                 check(m and set(m[1].split(", ")) <= ALLOWED, line)
             catalog.append(f"- [`{full}`]({path}#L{num})")
         catalog.append("")
-    print(f"{len(modules)} modules, {len(seen)} stored theorem reports checked.", flush=True)
+    print(f"{len(modules)} modules, {len(seen)} stored axiom reports checked.", flush=True)
     return "\n".join(catalog)
 
 
 def manifest():
     paths = [ROOT/p for p in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-                              "proofs/check.py", "scripts/verify.py", "docs/mark.svg")]
+                              "proofs/check.py", "scripts/verify.py", "scripts/check_film.py", "docs/mark.svg")]
     for ext in ("*.html", "*.css", "*.js"):
         paths += list((ROOT/"docs").glob(ext))
     paths += list(PROOFS.glob("*.lean")) + list(STORED.glob("*.log")) + list((ROOT/"docs/media").glob("*"))
     for ext in ("*.lean", "experiments/*.py", "experiments/requirements.txt",
                 "sphere/*.py", "sphere/*.json", "data/*.json"):
         paths += list((ROOT/"companion").glob(ext))
+    for ext in ("*.lean", "*.py", "*.sh", "replay.txt"):
+        paths += list((ROOT/"chain").rglob(ext))
     rows = []
     for p in sorted(paths):
         with p.open("rb") as stream:
@@ -140,14 +163,17 @@ def replay(modules, imports, separate):
         parts = ["import "+n for n in imports]
         logs = []
         for name, src in modules:
-            log = (STORED/(name+".log")).read_text()
+            log = report(name).read_text()
             if separate:
                 print(f"Checking {name}", flush=True)
                 run(name+".lean", src, log)
             else:
                 body = [line for line in src.splitlines() if not line.startswith("import ")]
-                check(body.count("noncomputable section")==1, "Section mismatch in "+name)
-                parts.extend(["", "-- "+name+".lean", "section", *body, "end", "end"])
+                if name == "Chain":
+                    parts.extend(["", "-- Chain.lean", "section", *body, "end"])
+                else:
+                    check(body.count("noncomputable section")==1, "Section mismatch in "+name)
+                    parts.extend(["", "-- "+name+".lean", "section", *body, "end", "end"])
                 logs.append(log)
         if not separate:
             run("Replay.lean", "\n".join(parts)+"\n", "".join(logs))
@@ -177,6 +203,13 @@ if __name__ == "__main__":
         sys.exit(0)
     match(subprocess.check_output([sys.executable, "-B", str(PROOFS/"check.py")], text=True),
           (STORED/"check.log").read_text(), "check.log")
+    for folder in ("IncidenceReadout", "BranchContact"):
+        base = ROOT/"chain"/"research"/folder
+        checks = subprocess.check_output([sys.executable, "-B", str(base/"check.py")], text=True)
+        check(bool(checks.strip()) and (base/"replay.txt").read_text().endswith(checks),
+              "Unexpected output for "+folder)
+    print("Finite incidence, alignment, prime profiles and error controls matched.", flush=True)
+    subprocess.run([sys.executable, "-B", str(ROOT/"scripts/check_film.py")], check=True)
     sphere = ROOT/"companion"/"sphere"
     match(subprocess.check_output([sys.executable, "-B", str(sphere/"certify.py")], text=True),
           (sphere/"certificate.json").read_text(), "certificate.json")

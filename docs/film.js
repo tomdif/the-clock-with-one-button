@@ -20,6 +20,12 @@
     chapters.forEach((link, index) => {
       if (Number(link.dataset.seek) <= time + 0.001) current = index;
     });
+    const active = chapters[current];
+    const list = get('chapters');
+    if (!active.hasAttribute('aria-current') && list.scrollHeight > list.clientHeight + 2) {
+      const a=active.getBoundingClientRect(), b=list.getBoundingClientRect();
+      if (a.top < b.top || a.bottom > b.bottom) list.scrollTop += (a.top+a.bottom-b.top-b.bottom)/2;
+    }
     chapters.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -52,7 +58,7 @@
   }
   function loadLocation() {
     const m = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/);
-    if (m) goTo(Math.min(Number(m[1]),633.91), false);
+    if (m) goTo(Math.min(Number(m[1]),Number.isFinite(film.duration) ? film.duration : 1168.458), false);
     if (location.hash === '#transcript') text.open = true;
   }
   film.addEventListener('loadedmetadata', () => {

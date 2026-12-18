@@ -1,5 +1,5 @@
 name = "one_button"
-defaultTargets = ["OrbitCore", "ClockApplications"]
+defaultTargets = ["OrbitCore", "ClockApplications", "ChainProof"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,9 @@ name = "ClockApplications"
 srcDir = "companion"
 leanOptions = { warningAsError = true }
 roots = ["PhaseTransport", "FilmWalkLoop", "SphereClockMinimax", "WeylChannelMinimax"]
+
+[[lean_lib]]
+name = "ChainProof"
+srcDir = "chain"
+leanOptions = { warningAsError = true }
+roots = ["Chain"]

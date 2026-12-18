@@ -35,7 +35,7 @@ aside {grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:c
 .chap-head h2 {font-size:clamp(23px,2vw,29px)}
 .numeric,.ts {font:500 .82rem/1.25 "SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums;color:var(--muted)}
 .numeric {letter-spacing:.04em}
-ol {list-style:none;padding:0;display:grid;grid-template-rows:repeat(9,1fr);flex:1}
+ol {list-style:none;padding:0;display:grid;grid-auto-rows:minmax(46px,auto);flex:1}
 li {display:flex;align-items:stretch;border-top:1px solid var(--border)}
 li:last-child {border-bottom:1px solid var(--border)}
 li a {display:flex;align-items:center;width:100%;gap:clamp(10px,1.2vw,18px);min-height:40px;padding:7px 6px;font-size:clamp(14px,1.08vw,16px);line-height:1.35;color:#e0e9eb}
@@ -72,7 +72,7 @@ details[open] summary::after {content:'−'}
 .speech p {max-width:none}
 #proofs {padding-top:clamp(46px,5vw,80px)}
 #proofs>p {margin-top:22px}
-.paths {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:45px 0}
+.paths {display:grid;grid-template-columns:repeat(3,1fr);column-gap:4%;row-gap:45px;margin:45px 0}
 article {border-top:2px solid #387165;padding-top:20px;display:flex;align-items:flex-start;flex-direction:column}
 article h3 {font-size:clamp(24px,2.1vw,30px);margin-bottom:12px}
 article p {flex:1}
@@ -120,3 +120,11 @@ footer p {margin-top:8px;color:var(--muted);font-size:.85rem}
 .companion-callout {margin-top:56px;border-top:1px solid var(--line);padding-top:56px}
 .companion-callout p {margin-top:20px}
 @media(max-width:405px){header nav{font-size:.81rem;gap:13px;flex-wrap:wrap}}
+
+@media (min-width:1021px) {
+  .cinema {grid-template-rows:auto auto}
+  aside {height:0; min-height:100%; overflow:hidden}
+  #chapters {display:block;overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#65838d #0c2231;padding-right:8px}
+  #chapters a {min-height:clamp(45px,3.8vw,55px)}
+  #chapters a:focus-visible {outline-offset:-3px}
+}

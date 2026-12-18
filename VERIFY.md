@@ -12,7 +12,7 @@ python3 scripts/verify.py
 lake build
 ~~~
 
-The [toolchain](lean-toolchain) selects Lean 4.34.1. The [Lake configuration](lakefile.toml) pins [Mathlib at d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) and the [manifest](lake-manifest.json) records the other dependencies. All 73 project modules are build targets. Use `lake build OrbitCore` for the 69 original film modules alone. No private packages or research archives are required.
+The [toolchain](lean-toolchain) selects Lean 4.34.1. The [Lake configuration](lakefile.toml) pins [Mathlib at d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) and the [manifest](lake-manifest.json) records the other dependencies. The 74 portable project modules are build targets. Use `lake build ChainProof` for the chain and its imports. Use `lake build OrbitCore` for the 69 original film modules alone. No private packages or research archives are required.
 
 ## Four checks and their scope
 
@@ -31,9 +31,19 @@ To use an existing installation, set `DEPS` to the complete absolute Lean depend
 
 Open [Synthesis.lean](proofs/Synthesis.lean#L72) and its [report](proofs/provenance/Synthesis.log). In Lean, the text before `:= by` states the claim, including its hypotheses. The text after it supplies the proof. The final `#print axioms` commands ask Lean which axioms the named declarations depend on, including indirect dependencies.
 
-The release includes 272 named theorem reports across 9,499 lines of Lean. The film contributes 223 and the [research companion](proofs/INDEX.md#research-companion) adds 49. Each stored report uses at most `propext`, `Classical.choice` and `Quot.sound`. Supporting lemmas are elaborated as part of the source. The report count includes intermediate theorems. A scanner also rejects several placeholder and trust-extension tokens in the current sources. The actual proof check comes from running Lean.
+The release includes 320 named axiom reports across 10,954 lines of Lean in the portable build. The original circle modules contribute 223, the [chain](chain/) contributes 48 and the [research companion](proofs/INDEX.md#research-companion) adds 49. The count includes the coordinate equivalence definition in the chain proof. Each stored report uses at most `propext`, `Classical.choice` and `Quot.sound`. Supporting lemmas are elaborated as part of the source. The report count includes intermediate theorems. A scanner also rejects several placeholder and trust-extension tokens in the current sources. The actual proof check comes from running Lean.
 
 The [finite checks](proofs/check.py) include 93,100 three-stop requests on even grids, 41,472 tests of betweenness, 2,016 translated winding tests, and the million-fold example with exact fractions. The [expected output](proofs/provenance/check.log) is committed. These examples help detect transcription errors. They cannot establish a statement about every continuous map or every point of a space.
+
+## The chain and the geometric supplement
+
+[Chain.lean](chain/Chain.lean) imports the original doubling theorem and Mathlib. Its sections reconstruct the chain, translations, prime comparisons, levels and the clock-to-graph map. Its [48 reports](chain/replay.txt) are compared as part of the ordinary replay.
+
+The Python audit also checks the exact results of [the finite interval and cycle controls](chain/research/IncidenceReadout/check.py) and [the prime profile and threshold controls](chain/research/BranchContact/check.py). The more extensive arithmetic proof uses external modules. Its [replay instructions](chain/research/) explain what else is required. The standard job hashes those sources and archived reports but does not compile that separate proof.
+
+## Checking the film
+
+The audit includes [check_film.py](scripts/check_film.py). It compares the complete transcript against both subtitle formats and the HTML, checks caption order and line length, verifies each chapter link and checks that the browser copy has its playback metadata at the beginning. It does not judge the narration or the drawings.
 
 ## Companion experiments
 

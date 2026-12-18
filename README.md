@@ -1,12 +1,14 @@
 # The Clock With One Button
 
-**Erase every number from a clock. Keep one hand and a button that doubles its position. How much arithmetic can we get back?**
+**Erase every number from a clock. Keep one hand and a button that doubles its position. Can we recover the integers? And if we erase the clock as well, can we still find the primes?**
 
 [![Watch The Clock With One Button, an illustrated film about the circle and the integers](docs/media/Poster.jpg)](https://tomdif.github.io/the-clock-with-one-button/)
 
-**[Watch the film · 10:34](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Try the companion](https://tomdif.github.io/the-clock-with-one-button/companion.html) · [Read the transcript](docs/media/Transcript.txt) · [Download the film](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0)
+**[Watch the film · 19:28](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Try the companion](https://tomdif.github.io/the-clock-with-one-button/companion.html) · [Read the transcript](docs/media/Transcript.txt) · [Download the film](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v2.0.0)
 
-[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 film modules](proofs/) · [4 companion modules](companion/) · [272 theorem reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
+[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 circle modules](proofs/) · [4 companion modules](companion/) · [Chain proof](chain/) · [320 axiom reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
+
+**Already saw the original film?** [Start at 09:58](https://tomdif.github.io/the-clock-with-one-button/#t=598.583). The second half turns buttons into an unnumbered chain, finds the primes, tests a gap of 72 steps and returns to the question of what a richer geometry remembers. [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Chapters, credits and production files](MEDIA.md)
 
 ## Try this first
 
@@ -50,6 +52,16 @@ The family of coefficients is unique. This holds for arbitrary index sets with t
 
 **What the ruler matters for.** Two rulers can agree on opposites and on every judgment of which point is between two others. A shift of half a millionth of a turn at one quarter can still put the answers to a million-fold winding at opposite ends. By contrast, a homeomorphism preserving the exact doubling action preserves normalized arc distance. [Interactive example](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Limits of reconstruction](proofs/Limits.md)
 
+## Take away the clock
+
+Give each passing button a dot. Two different buttons make the same prediction at exactly as many inputs as the gap between their lap counts. Join just the pairs that agree at one input. Erase all the labels. The result is a two-sided chain.
+
+* **Arithmetic without a preferred zero.** A rule that respects the composition of slides on the chain multiplies every slide by a fixed integer. Combining the outputs of two such rules adds their multipliers. Composing the rules multiplies them.
+* **Primes from the links.** Group the dots so sliding or reversing the chain preserves which pairs match. The simplest nontrivial groupings have prime numbers of classes. Keep refining one branch. For a gap of 72 steps, the two dots match at 2, 4 and 8, then split at 16. On the next branch they match at 3 and 9, then split at 27. All other prime branches split immediately. The distance is 8 × 9.
+* **The richer comparison.** In the final chapter sequence, three reports about two fair coins provide marks in a particular arithmetic construction. The chain predicts the unique maximizing setting at each prime. With aligned observations at every prime, keeping one yes or no **per distinct pair** suffices to recover the links. Relative heights and the uniqueness of the entire ambient geometry are separate questions.
+
+The [chain guide](chain/) explains the hypotheses, the scrambled-label counterexample and the direct Lean proof linking the original button experiment to the chain. The [research supplement](chain/research/) explains the final comparison and its additional dependencies. Integers and primes already occur in that construction. These results describe what survives erasure.
+
 ## Follow the film into the proofs
 
 The chapter times open the player at the corresponding scene. The source links open the relevant definitions and proofs. The opening examples are illustrations.
@@ -57,14 +69,21 @@ The chapter times open the player at the corresponding scene. The source links o
 | Time | Question | Formal source |
 |---|---|---|
 | [00:00](https://tomdif.github.io/the-clock-with-one-button/) | What can one clock tell us? | [Overview of the implications](proofs/Synthesis.lean#L72) |
-| [00:21](https://tomdif.github.io/the-clock-with-one-button/#t=21.375) | What does doubling preserve? | [The normalized ruler](proofs/Calibration.lean#L79) |
-| [01:45](https://tomdif.github.io/the-clock-with-one-button/#t=105.375) | Does order matter? | [Exact test](proofs/Doubling.lean#L65) |
-| [02:31](https://tomdif.github.io/the-clock-with-one-button/#t=151.458) | Why whole turns? | [Lifting and periodic error](proofs/Winding.lean#L13) |
-| [04:12](https://tomdif.github.io/the-clock-with-one-button/#t=252.833) | How do we add and multiply? | [Addition](proofs/Addition.lean#L44) · [Both operations](proofs/Integers.lean#L60) |
-| [05:33](https://tomdif.github.io/the-clock-with-one-button/#t=333.5) | What if the test is imperfect? | [Many hands](proofs/Many.lean#L68) · [Sharpness](proofs/Doubling.lean#L76) |
-| [06:57](https://tomdif.github.io/the-clock-with-one-button/#t=417.75) | Can almost identical rulers disagree? | [Shared maps](proofs/Intersection.lean#L60) · [Error amplification](proofs/Amplification.lean) |
-| [08:05](https://tomdif.github.io/the-clock-with-one-button/#t=485.125) | Why a circle? | [Three stops](proofs/Minimum.lean#L44) · [Converse](proofs/Synthesis.lean#L37) |
-| [09:43](https://tomdif.github.io/the-clock-with-one-button/#t=583.375) | What follows from the assumptions? | [Arithmetic from geometry](proofs/Synthesis.lean#L72) · [One operation](proofs/Addition.lean#L54) |
+| [00:23](https://tomdif.github.io/the-clock-with-one-button/#t=23.167) | What does doubling preserve? | [The normalized ruler](proofs/Calibration.lean#L79) |
+| [01:47](https://tomdif.github.io/the-clock-with-one-button/#t=107.167) | Does order matter? | [Exact test](proofs/Doubling.lean#L65) |
+| [02:33](https://tomdif.github.io/the-clock-with-one-button/#t=153.25) | Why whole turns? | [Lifting and periodic error](proofs/Winding.lean#L13) |
+| [04:14](https://tomdif.github.io/the-clock-with-one-button/#t=254.625) | How do we add and multiply? | [Addition](proofs/Addition.lean#L44) · [Both operations](proofs/Integers.lean#L60) |
+| [05:35](https://tomdif.github.io/the-clock-with-one-button/#t=335.292) | What if the test is imperfect? | [Many hands](proofs/Many.lean#L68) · [Sharpness](proofs/Doubling.lean#L76) |
+| [06:59](https://tomdif.github.io/the-clock-with-one-button/#t=419.542) | Can almost identical rulers disagree? | [Shared maps](proofs/Intersection.lean#L60) · [Error amplification](proofs/Amplification.lean) |
+| [08:06](https://tomdif.github.io/the-clock-with-one-button/#t=486.917) | Why a circle? | [Three stops](proofs/Minimum.lean#L44) · [Converse](proofs/Synthesis.lean#L37) |
+| [09:58](https://tomdif.github.io/the-clock-with-one-button/#t=598.583) | When are buttons neighbors? | [Meeting count](chain/Chain.lean#L1414) · [Arithmetic of the chain](chain/Chain.lean#L1443) |
+| [11:07](https://tomdif.github.io/the-clock-with-one-button/#t=667.917) | Where is zero on an unmarked chain? | [Translation group and its ring](chain/Chain.lean#L821) |
+| [12:14](https://tomdif.github.io/the-clock-with-one-button/#t=734.25) | How do primes appear? | [Invariant groupings](chain/Chain.lean#L1005) · [Prime patterns](chain/Chain.lean#L1046) |
+| [13:35](https://tomdif.github.io/the-clock-with-one-button/#t=815.167) | How can we measure 72 steps? | [Distance](chain/Chain.lean#L1174) · [Prime exponents](chain/Chain.lean#L1269) |
+| [14:52](https://tomdif.github.io/the-clock-with-one-button/#t=892.833) | When do the reports fit? | [One bad swap](chain/Chain.lean#L870) · [Recognition](chain/Chain.lean#L1363) |
+| [16:07](https://tomdif.github.io/the-clock-with-one-button/#t=967.792) | Does the order of overlap and enlargement matter? | [The interval](chain/research/IncidenceReadout/) |
+| [16:56](https://tomdif.github.io/the-clock-with-one-button/#t=1016.042) | What do two coin tosses measure? | [The marks](chain/research/ClockWitness/Coins.lean) · [Peak comparison](chain/research/IncidenceReadout/Synthesis.lean#L112) |
+| [18:25](https://tomdif.github.io/the-clock-with-one-button/#t=1105.75) | How much does the chain force? | [Graph alone](chain/Chain.lean#L1317) · [Research assumptions](chain/research/) |
 
 ## After the film
 
@@ -90,14 +109,14 @@ python3 scripts/verify.py
 lake build
 ~~~
 
-The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 272 stored axiom reports, including 223 from the film and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
+The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 320 stored axiom reports in the self-contained build, including 223 from the original film, 48 from the chain and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
 
 ## Read further
 
 - [Proof guide](proofs/README.md) connects the main results and the parts of the formalization beyond the film.
 - [Other routes to the circle](proofs/RoutesToCircle.md) studies dense trajectories and finer and finer round trips.
 - [Classification by motions](proofs/Base.md) explains the line and circle alternatives.
-- [All formal declarations with explicit axiom reports](proofs/INDEX.md) links each theorem to its source line.
+- [Portable declarations with explicit axiom reports](proofs/INDEX.md) links each theorem to its source line.
 - [Media and site guide](MEDIA.md) explains downloads, captions, the player and how to run the site locally.
 
 The film has original animation, music and sound effects, with synthetic English narration. The public edition is maintained by [tomdif](https://github.com/tomdif).

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do the hands separate? · The Clock With One Button</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;background:#081724;color:#fcf7e6;--foreground:#fcf7e6;--background:#081724;--viz-series-1:#80dfd2;--viz-series-2:#ffcb78;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at 30% 0,#0e2b3c,transparent 56%)}
+main{margin:auto;width:min(94%,1140px);padding:28px 1.4% 48px}
+h1{font:normal clamp(2.3rem,5vw,4.25rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:28px 0 15px}
+a{color:#80dfd2;text-decoration:underline;text-underline-offset:.22em}
+nav{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.94rem}
+p{max-width:73ch;color:#cddde1;line-height:1.65}
+.layout{display:grid;grid-template-columns:minmax(250px,.75fr) 2fr;gap:4vw;margin-top:34px}
+.control{border-block:1px solid #3c565f;align-self:start;padding:22px 0 28px}
+label{color:#cddde1;display:block;font-size:1rem}
+output{display:block;font:normal 2.85rem Georgia;margin:9px 0}
+button{color:inherit;font:inherit;font-weight:550;padding:7px 13px;border-radius:30px;border:1px solid #68808b;background:none;cursor:pointer}
+button[aria-pressed=true]{color:#081724;background:#80dfd2;border-color:#80dfd2}
+button:hover,a:hover{color:#ffcb78}
+button[aria-pressed=true]:hover{color:#081724}
+:focus-visible{outline:3px solid #ffcb78;outline-offset:4px}
+input{width:100%;accent-color:#80dfd2;display:block;min-height:40px;cursor:pointer;margin:5px 0 8px}
+.buttons,.legend{display:flex;gap:9px;flex-wrap:wrap}
+.legend{font-size:.87rem;gap:17px;justify-content:center;margin:10px 0 12px}
+.control .caption{font-size:.94rem;margin:16px 0 0}
+#factor{font:normal 1.67rem/1.34 Georgia;margin:27px 0 12px;color:#ffda92}
+#answer{margin:0 0 24px;font-size:.97rem}
+#incid-prime-dials{min-width:0}
+.stage{min-width:0;overflow:hidden}
+.sr-only{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:780px){.layout{display:block;margin-top:19px}.control{padding:15px 0}output{font-size:2.05rem}#factor{margin:16px 0 6px}#answer{margin:0 0 12px}.control .caption{margin-top:9px}.legend{margin-top:23px}nav{font-size:.83rem;gap:7px}}
+#factor::before{content:'Visible product';font:500 .8rem system-ui;text-transform:uppercase;color:#cddde1;letter-spacing:.09em;display:block}
+@media(max-width:780px){
+ .control{display:contents}.layout{display:flex;flex-direction:column;gap:3px}
+ .stage{order:4}#factor{order:5}.control .caption{order:3}.control a{order:7}
+ #answer{order:6}main{padding-top:15px}h1{font-size:2rem;margin:18px 0 10px}
+ main>p{font-size:.95rem;margin:.5em 0}output{font-size:1.65rem;margin:0}
+ .legend{margin:12px 0 5px}button{padding:6px 12px}.buttons{margin-top:4px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./#t=815.167">← Watch the puzzle at 13:35</a><a href="https://github.com/tomdif/the-clock-with-one-button/tree/main/chain">Read the proof ↗</a></nav>
+<h1>Where do the hands separate?</h1>
+<p>Start at the top. Move one mark per step. A match means the hand comes back to the top. Double, triple or quintuple the number of marks until the hand misses.</p>
+<div id="incid-prime-dials" class="layout">
+<section class="control">
+<label for="incid-dial-gap">Distance on the chain</label>
+<output for="incid-dial-gap">72 steps</output>
+<input id="incid-dial-gap" type="range" min="1" max="360" value="72">
+<div class="buttons"><button type="button">1</button><button type="button">72</button><button type="button">77</button><button type="button">360</button></div>
+<p class="caption">Compare 72 and 360. Watch which row changes. Then try 77.</p>
+<div id="factor"></div>
+<p id="answer"></p>
+<a href="./#t=892.833">How can we reverse the test? →</a>
+</section>
+<section class="stage" aria-label="First split on three branches">
+<div class="legend"><span>▼ Start</span><span style="color:#80dfd2">● Match</span><span style="color:#ffcb78">◆ Split</span></div>
+<svg width="100%" style="display:block" role="img" aria-label="Dials grouped by prime"></svg>
+<span class="sr-only" aria-live="polite"></span>
+</section>
+</div>
+<p style="font-size:.88rem;color:#a6bac5">The dials show powers of 2, 3 and 5. Above 90 marks the ticks are hidden so you can still see the hand.</p>
+</main>
+<script>
+
+(() => {
+  const root = document.getElementById("incid-prime-dials")
+  const input = root.querySelector("input")
+  const out = root.querySelector("output")
+  const voice = root.querySelector(".sr-only")
+  const svg = root.querySelector("svg")
+  const ns = "http://www.w3.org/2000/svg"
+  const ink = "var(--foreground)"
+  const subtle = "color-mix(in srgb, var(--foreground) 32%, var(--background))"
+  const blue = "var(--viz-series-1)"
+  const amber = "var(--viz-series-2)"
+  let width = -1
+  function draw(tag,attrs,value) {
+    const node = document.createElementNS(ns,tag)
+    for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,String(val))
+    if (value !== undefined) node.textContent = value
+    svg.appendChild(node)
+    return node
+  }
+  function label(x,y,value,anchor="middle",sz=12,weight=400) {
+    draw("text",{x,y,fill:ink,"text-anchor":anchor,"font-size":sz,"font-weight":weight},value)
+  }
+  function dial(cx,cy,r,ticks,n) {
+    const rem = n % ticks
+    const hue = rem === 0 ? blue : amber
+    const rad = 2*Math.PI/ticks
+    const point = (j,s) => [cx+Math.sin(j*rad)*s,cy-Math.cos(j*rad)*s]
+    draw("circle",{cx,cy,r,fill:"color-mix(in srgb, "+hue+" 6%, var(--background))"})
+    draw("circle",{cx,cy,r,fill:"none",stroke:subtle,"stroke-width":1})
+    for (let j=0; ticks<=90 && j<ticks; j++) {
+      const [x1,y1]=point(j,r)
+      const [x2,y2]=point(j,r-(ticks>40?2.7:4.2))
+      draw("line",{x1,y1,x2,y2,stroke:subtle,"stroke-width":Math.min(1.4,Math.PI*r/ticks)})
+    }
+    const top=cy-r
+    draw("path",{d:"M"+(cx-4)+" "+(top-10)+"h8l-4 6Z",fill:ink})
+    draw("line",{x1:cx,y1:cy,x2:cx,y2:top+3,stroke:ink,"stroke-width":1.4,"stroke-dasharray":"2 3"})
+    const [x,y] = point(rem,r-5)
+    draw("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:hue,"stroke-width":2.6,"stroke-linecap":"round"})
+    draw("circle",{cx,cy,r:2.7,fill:ink})
+    if (rem === 0) draw("circle",{cx:x,cy:y,r:4.1,fill:hue})
+    else draw("path",{d:"M"+x+" "+(y-5)+"l5 5-5 5-5-5Z",fill:hue})
+    label(cx,cy+r+18,ticks+" marks")
+    label(cx,cy+r+34,rem===0?"Match":"Split","middle",12,500)
+  }
+  function update() {
+    const n = input.valueAsNumber
+    width = svg.parentElement.clientWidth
+    out.textContent = n + (n===1?" step":" steps")
+    for (const b of root.querySelectorAll('button')) b.setAttribute('aria-pressed',String(+b.textContent===n))
+    let rest=n
+    const parts=[]
+    for(const p of [2,3,5]) {
+      let r=1
+      while(rest%p===0) { r*=p; rest/=p }
+      if(r>1)parts.push(r)
+    }
+    const visible=n/rest
+    root.querySelector('#factor').textContent = (parts.length>1 ? parts.join(' × ')+' = ' : '')+visible
+    root.querySelector('#answer').textContent = rest>1 ? 'These three rows miss a factor of '+rest+'. Other primes matter.' : (n===1 ? 'One step. The dots are neighbors. No prime divides their gap.' : 'The last matching dials account for the whole gap here. Other gaps can share these three rows.')
+    if (width<1) return
+    svg.replaceChildren()
+    const descriptions = []
+    let y = 23
+    const perRow = Math.max(1,Math.floor(width / 85))
+    for (const p of [2,3,5]) {
+      let d=p
+      const sizes=[d]
+      while (n % d === 0) {
+        d*=p
+        sizes.push(d)
+      }
+      const count=sizes.length-1
+      const summary=count+(count===1?" match":" matches")
+      label(1,y,"Powers of "+p,"start",14,500)
+      label(width-1,y,summary,"end",13,500)
+      descriptions.push("Powers of "+p+", "+summary+", first split on the "+d+"-mark dial.")
+      const cols=Math.min(perRow,sizes.length)
+      const pitch=Math.min(width/cols,142)
+      const radius=Math.min(40,pitch*0.345)
+      const block=2*radius+62
+      const left=(width-pitch*cols)/2
+      sizes.forEach((v,j) => {
+        const cx=left+(j%cols+0.5)*pitch
+        const cy=y+25+radius+Math.floor(j/cols)*block
+        dial(cx,cy,radius,v,n)
+      })
+      y+=block*Math.ceil(sizes.length/cols)+24
+    }
+    svg.setAttribute("height",y-17)
+    svg.setAttribute("viewBox","0 0 "+width+" "+(y-17))
+    svg.setAttribute("aria-label",descriptions.join(" "))
+    voice.textContent=out.textContent+". "+descriptions.join(" ")
+  }
+  input.addEventListener("input",update)
+  root.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+    input.value=button.textContent
+    update()
+  }))
+  update()
+  new ResizeObserver(()=>{if(width!==svg.parentElement.clientWidth)update()}).observe(svg.parentElement)
+})()
+</script>
+</body>
+</html>
