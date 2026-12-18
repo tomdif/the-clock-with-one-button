@@ -4,9 +4,9 @@
 
 [![Watch The Clock With One Button, an illustrated film about the circle and the integers](docs/media/Poster.jpg)](https://tomdif.github.io/the-clock-with-one-button/)
 
-**[Watch the film · 10:34](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Read the transcript](docs/media/Transcript.txt) · [Download the film](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0)
+**[Watch the film · 10:34](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html) · [Try the companion](https://tomdif.github.io/the-clock-with-one-button/companion.html) · [Read the transcript](docs/media/Transcript.txt) · [Download the film](https://github.com/tomdif/the-clock-with-one-button/releases/tag/v1.0.0)
 
-[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 Lean modules](proofs/) · [223 theorem reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
+[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 film modules](proofs/) · [4 companion modules](companion/) · [272 theorem reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
 
 ## Try this first
 
@@ -66,6 +66,14 @@ The chapter times open the player at the corresponding scene. The source links o
 | [08:05](https://tomdif.github.io/the-clock-with-one-button/#t=485.125) | Why a circle? | [Three stops](proofs/Minimum.lean#L44) · [Converse](proofs/Synthesis.lean#L37) |
 | [09:43](https://tomdif.github.io/the-clock-with-one-button/#t=583.375) | What follows from the assumptions? | [Arithmetic from geometry](proofs/Synthesis.lean#L72) · [One operation](proofs/Addition.lean#L54) |
 
+## After the film
+
+**[Try two readings, one angle](https://tomdif.github.io/the-clock-with-one-button/companion.html)**. In a simulated walk, two different paths to one destination interfere. One probability reading cannot tell 90° from 270°. Take the second reading and you can tell which way the hand points.
+
+The [research companion](companion/README.md) follows that hand through a network. It shows how imperfect angle tests can force exact integer balance. It also gives a test for a device that starts by copying an input hand and changes continuously with time and the settings. If the output later departs from that input by 17° at one setting, the doubling comparison must fail by at least 17° somewhere at that time.
+
+Finally, [try fitting two marks on a three-sphere](https://tomdif.github.io/the-clock-with-one-button/companion.html#sphere). A smooth deformation passes every spherical doubling comparison within 0.253°, yet every rigid fit misses by at least 3.323° somewhere. [The calculation](companion/sphere/Proof.md) explains why the space matters.
+
 ## How far does the conclusion go?
 
 The proofs reconstruct arithmetic **within specified systems**. They use ordinary mathematics, including real distances, topology and a pre-existing definition of the integers to identify the resulting ring. The choices of assumptions remain visible. A globe passes the opposite test but fails the three-stop test. Other spaces can give the same integer operations. No conclusion about a unique physical origin of numbers follows.
@@ -82,7 +90,7 @@ python3 scripts/verify.py
 lake build
 ~~~
 
-The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 223 stored axiom reports, including intermediate results. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for the exact examples, the offline inventory check, and what each command certifies.
+The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 272 stored axiom reports, including 223 from the film and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
 
 ## Read further
 

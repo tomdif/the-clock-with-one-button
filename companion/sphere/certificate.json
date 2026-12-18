@@ -1,0 +1,23 @@
+{
+  "case": "S^3, stretch amplitude and width both 1/8",
+  "open_interval_doubling_error_degrees": [
+    "0.252505299942",
+    "0.252505299943"
+  ],
+  "open_interval_best_rigid_error_degrees": [
+    "3.323357673986",
+    "3.323357673987"
+  ],
+  "open_interval_ratio": [
+    "13.16153",
+    "13.16154"
+  ],
+  "witness_r_squared": "4703651/200000000",
+  "uniform_certificate": {
+    "type": "rational Bernstein subdivision",
+    "degree": 10,
+    "leaves": 27,
+    "maximum_depth": 22,
+    "endpoint_strip_width": "1/500000"
+  }
+}

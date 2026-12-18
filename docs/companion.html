@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Find an angle from two probability readings, then see where the circle's calibration guarantee breaks down. Interactive companion to The Clock With One Button.">
+  <meta name="theme-color" content="#081724">
+  <title>Two readings, one angle · The Clock With One Button</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="companion.css">
+  <script src="companion.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">The Clock With One Button</a>
+  <nav aria-label="Research companion">
+    <a href="./">Film</a>
+    <a href="#sphere">Sphere test</a>
+    <a href="https://github.com/tomdif/the-clock-with-one-button/tree/main/companion">Research note ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="heading wrap">
+    <div class="kicker">Research companion &nbsp; / &nbsp; 01</div>
+    <h1>Two readings, one angle</h1>
+    <p>A single reading can confuse a quarter turn with three quarters. Try reversing the angle below. The first reading stays the same. The second reveals which way the hand points.</p>
+  </div>
+  <div class="paper">
+    <div class="wrap">
+      <section class="phase experiment" aria-label="Reconstruct an orientation from two probability readings">
+        <div class="art">
+          <svg viewBox="0 0 400 392" role="img" id="dial" aria-label="Phase, measured counterclockwise from the right">
+            <circle cx="200" cy="196" r="154" fill="none" stroke="var(--teal)" stroke-width="1.4"/>
+            <g id="ticks"></g>
+            <path d="M46 196H354M200 42V350" stroke="var(--line)" stroke-width="1.5"/>
+            <g fill="currentColor" text-anchor="middle" font-size="16">
+              <text x="376" y="202">0°</text><text x="200" y="24">90°</text>
+              <text x="22" y="202">180°</text><text x="200" y="378">270°</text>
+            </g>
+            <g fill="none" stroke-width="3.5">
+              <path id="arm-x" stroke="var(--viz-series-1)"/>
+              <path id="arm-y" stroke="var(--viz-series-2)" stroke-dasharray="6 4"/>
+              <path id="arm" stroke="var(--ink)" stroke-width="2.4"/>
+            </g>
+            <circle cx="200" cy="196" r="5" fill="currentColor"/>
+            <circle id="point" r="8" fill="var(--teal)" stroke="var(--paper)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="spread"><label for="phase">Relative phase</label><output id="degrees" for="phase">90°</output></div>
+          <input type="range" id="phase" min="0" max="359" value="90" step="1" aria-describedby="phase-tip">
+          <div class="buttons"><button id="reverse">Reverse</button><button id="double">Double</button><button id="quarter">Quarter turn</button></div>
+          <div class="reads" aria-live="polite">
+            <div class="spread"><span class="first">First reading (+Z)</span><output id="pz">3.125%</output></div>
+            <div class="spread"><span class="second">Second reading (−Y)</span><output id="py">6.250%</output></div>
+            <p id="phase-tip"></p>
+          </div>
+        </div>
+      </section>
+      <section class="explain">
+        <h2>Where do the readings come from?</h2>
+        <div>
+          <p>In a simulated walk, a particle can reach the same destination by two different routes. How those routes interfere depends on an angle called their relative phase. Preparing the particle’s spin in two different ways gives two chances of arriving at the destination.</p>
+          <p>Multiply each probability by 32 and subtract one. The two answers are the horizontal and vertical coordinates of a point on a circle. The diagram uses the exact probabilities of this model. A real estimate would require repeated trials.</p>
+          <a class="arrow" href="https://github.com/tomdif/the-clock-with-one-button/tree/main/companion#1-two-paths-give-a-clock">Check the model and data ↗</a>
+        </div>
+      </section>
+      <section class="explain">
+        <h2>How far can a phase move?</h2>
+        <div>
+          <p>Suppose a device starts by copying one input dial. Let its rule change continuously in time and in every input setting. At a later time, the largest departure from that dial can be no greater than the largest disagreement in the film’s doubling test.</p>
+          <p>If the hand has moved 17° away from its starting rule at one setting, the two orders of pressing the buttons must disagree by at least 17° somewhere. It might happen at another setting. A few favorable measurements cannot certify the entire test.</p>
+          <a class="arrow" href="https://github.com/tomdif/the-clock-with-one-button/blob/main/companion/PhaseTransport.lean#L166">Read the theorem in Lean ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="heading wrap" id="sphere">
+    <div class="kicker">Research companion &nbsp; / &nbsp; 02</div>
+    <h2>When the circle’s guarantee fails</h2>
+    <p>On a three-sphere, a direction can follow different circles through a pole. A smooth distortion can nearly pass every doubling comparison while changing the distance between two marks. Here is an equatorial slice.</p>
+  </div>
+  <div class="paper">
+    <section class="experiment wrap">
+      <div class="art" id="sphere-pair">
+        <h3>Two marks on the equator</h3>
+        <div class="marks-key">
+          <span><i class="fixed-dot" aria-hidden="true"></i>Rigid · 93.32° apart</span>
+          <span><i aria-hidden="true"></i>Distorted · 86.68° apart</span>
+        </div>
+        <svg class="fan" role="img" aria-label="Separation between two pairs of marks"></svg>
+        <div class="fit-options buttons" role="group" aria-label="Rotation of the rigid pair">
+          <button type="button" data-choice="1" aria-pressed="false">Fit left</button>
+          <button type="button" data-choice="0" aria-pressed="true">Best fit</button>
+          <button type="button" data-choice="-1" aria-pressed="false">Fit right</button>
+        </div>
+        <div class="fit-result" aria-live="polite">Larger miss <strong>3.32336°</strong></div>
+      </div>
+      <div>
+        <h2>Try lining up the marks</h2>
+        <p>Fit the left mark exactly. The right one misses by about 6.65°. Fit the right one instead, and the entire error moves to the left. Splitting the difference is the best possible compromise.</p>
+        <p>The worst disagreement in this sphere’s doubling test is only <strong>0.25251°</strong>. Yet any rigid calibration misses by at least <strong>3.32336°</strong> somewhere. The two marks prove the lower bound. A separate argument shows the identity map achieves it globally.</p>
+        <a class="arrow" href="https://github.com/tomdif/the-clock-with-one-button/blob/main/companion/sphere/Proof.md">See the calculation and certificate ↗</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <div><strong>Experiments in mathematical models</strong><p>Interference and phase calibration leave the physical origin of time open.</p></div>
+  <nav aria-label="More"><a href="./">Back to film</a><a href="https://github.com/tomdif/the-clock-with-one-button/tree/main/companion">Proofs and code ↗</a></nav>
+</footer>
+</body>
+</html>

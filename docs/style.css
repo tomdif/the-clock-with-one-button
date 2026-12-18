@@ -117,3 +117,6 @@ footer p {margin-top:8px;color:var(--muted);font-size:.85rem}
   .play-label {font-size:11px;bottom:4%}
 }
 @media (prefers-reduced-motion:reduce) {.play-label{transition:none}}
+.companion-callout {margin-top:56px;border-top:1px solid var(--line);padding-top:56px}
+.companion-callout p {margin-top:20px}
+@media(max-width:405px){header nav{font-size:.81rem;gap:13px;flex-wrap:wrap}}

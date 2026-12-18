@@ -571,3 +571,76 @@ Each link opens a Lean declaration at its source line. The report for that modul
 [Axiom report](provenance/Sample.log)
 
 - [`Motion.sample_converse`](Sample.lean#L16)
+
+## Research companion
+
+[Applications and limits](../companion/README.md)
+
+### [FilmWalkLoop](../companion/FilmWalkLoop.lean)
+
+[Axiom report](provenance/FilmWalkLoop.log)
+
+- [`UnifiedTheory.Audit.FilmWalkLoop.path_plus`](../companion/FilmWalkLoop.lean#L30)
+- [`UnifiedTheory.Audit.FilmWalkLoop.path_minus`](../companion/FilmWalkLoop.lean#L35)
+- [`UnifiedTheory.Audit.FilmWalkLoop.cosine_port`](../companion/FilmWalkLoop.lean#L44)
+- [`UnifiedTheory.Audit.FilmWalkLoop.sine_port`](../companion/FilmWalkLoop.lean#L50)
+- [`UnifiedTheory.Audit.FilmWalkLoop.full_visibility`](../companion/FilmWalkLoop.lean#L60)
+- [`UnifiedTheory.Audit.FilmWalkLoop.squared_links`](../companion/FilmWalkLoop.lean#L66)
+- [`UnifiedTheory.Audit.FilmWalkLoop.dark_port`](../companion/FilmWalkLoop.lean#L71)
+- [`UnifiedTheory.Audit.FilmWalkLoop.gauge_rephase`](../companion/FilmWalkLoop.lean#L76)
+- [`UnifiedTheory.Audit.FilmWalkLoop.color_defect`](../companion/FilmWalkLoop.lean#L83)
+- [`UnifiedTheory.Audit.FilmWalkLoop.color_order`](../companion/FilmWalkLoop.lean#L88)
+- [`UnifiedTheory.Audit.FilmWalkLoop.example_order`](../companion/FilmWalkLoop.lean#L92)
+- [`UnifiedTheory.Audit.FilmWalkLoop.rotor_even_odd`](../companion/FilmWalkLoop.lean#L95)
+
+### [PhaseTransport](../companion/PhaseTransport.lean)
+
+[Axiom report](provenance/PhaseTransport.log)
+
+- [`UnifiedTheory.OrbitClock.blend_line`](../companion/PhaseTransport.lean#L17)
+- [`UnifiedTheory.OrbitClock.transport`](../companion/PhaseTransport.lean#L23)
+- [`UnifiedTheory.OrbitClock.neutral`](../companion/PhaseTransport.lean#L39)
+- [`UnifiedTheory.OrbitClock.missing_input`](../companion/PhaseTransport.lean#L49)
+- [`UnifiedTheory.OrbitClock.equal_paths`](../companion/PhaseTransport.lean#L67)
+- [`UnifiedTheory.OrbitClock.cut_witness`](../companion/PhaseTransport.lean#L103)
+- [`UnifiedTheory.OrbitClock.charge_one_forbids_symmetric_pair`](../companion/PhaseTransport.lean#L115)
+- [`UnifiedTheory.OrbitClock.winding_along_time`](../companion/PhaseTransport.lean#L127)
+- [`UnifiedTheory.OrbitClock.phase_time`](../companion/PhaseTransport.lean#L166)
+- [`UnifiedTheory.OrbitClock.phase_time_exact`](../companion/PhaseTransport.lean#L205)
+- [`UnifiedTheory.OrbitClock.global_unwrap`](../companion/PhaseTransport.lean#L216)
+- [`UnifiedTheory.OrbitClock.circulation`](../companion/PhaseTransport.lean#L226)
+- [`UnifiedTheory.OrbitClock.half_turn_sweep`](../companion/PhaseTransport.lean#L234)
+
+### [SphereClockMinimax](../companion/SphereClockMinimax.lean)
+
+[Axiom report](provenance/SphereClockMinimax.log)
+
+- [`UnifiedTheory.Audit.SphereClockMinimax.dot_abs`](../companion/SphereClockMinimax.lean#L27)
+- [`UnifiedTheory.Audit.SphereClockMinimax.rigid_dot`](../companion/SphereClockMinimax.lean#L35)
+- [`UnifiedTheory.Audit.SphereClockMinimax.spatial_bounds`](../companion/SphereClockMinimax.lean#L47)
+- [`UnifiedTheory.Audit.SphereClockMinimax.scale_range`](../companion/SphereClockMinimax.lean#L53)
+- [`UnifiedTheory.Audit.SphereClockMinimax.denominator`](../companion/SphereClockMinimax.lean#L63)
+- [`UnifiedTheory.Audit.SphereClockMinimax.cosine_identity`](../companion/SphereClockMinimax.lean#L99)
+- [`UnifiedTheory.Audit.SphereClockMinimax.worst_cosine`](../companion/SphereClockMinimax.lean#L110)
+- [`UnifiedTheory.Audit.SphereClockMinimax.upper`](../companion/SphereClockMinimax.lean#L121)
+- [`UnifiedTheory.Audit.SphereClockMinimax.swap_coordinates`](../companion/SphereClockMinimax.lean#L137)
+- [`UnifiedTheory.Audit.SphereClockMinimax.sum_projection`](../companion/SphereClockMinimax.lean#L161)
+- [`UnifiedTheory.Audit.SphereClockMinimax.force_miss`](../companion/SphereClockMinimax.lean#L173)
+- [`UnifiedTheory.Audit.SphereClockMinimax.sharp_error`](../companion/SphereClockMinimax.lean#L206)
+- [`UnifiedTheory.Audit.SphereClockMinimax.film_value`](../companion/SphereClockMinimax.lean#L239)
+
+### [WeylChannelMinimax](../companion/WeylChannelMinimax.lean)
+
+[Axiom report](provenance/WeylChannelMinimax.log)
+
+- [`UnifiedTheory.Audit.WeylChannelMinimax.affine_witness`](../companion/WeylChannelMinimax.lean#L46)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.slope_bound`](../companion/WeylChannelMinimax.lean#L49)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.dephase_mixture`](../companion/WeylChannelMinimax.lean#L52)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.norm_bounds`](../companion/WeylChannelMinimax.lean#L61)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.factor`](../companion/WeylChannelMinimax.lean#L77)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.achieved`](../companion/WeylChannelMinimax.lean#L86)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.lower_four`](../companion/WeylChannelMinimax.lean#L102)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.four_rays`](../companion/WeylChannelMinimax.lean#L123)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.minimax`](../companion/WeylChannelMinimax.lean#L161)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.retention`](../companion/WeylChannelMinimax.lean#L171)
+- [`UnifiedTheory.Audit.WeylChannelMinimax.film_retention`](../companion/WeylChannelMinimax.lean#L174)

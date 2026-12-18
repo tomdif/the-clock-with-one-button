@@ -1,0 +1,356 @@
+{
+  "paths": {
+    "size": 3,
+    "spacetime_steps": 2,
+    "matrix_dimension": 108,
+    "colors": 2,
+    "periodic": {
+      "2": {
+        "paths": 64,
+        "zero_field_probabilities": [
+          "1",
+          "1"
+        ]
+      },
+      "3": {
+        "paths": 2,
+        "zero_field_probabilities": [
+          "1/16",
+          "1/32"
+        ]
+      },
+      "4": {
+        "paths": 8,
+        "zero_field_probabilities": [
+          "1/4",
+          "1/4"
+        ]
+      },
+      "5": {
+        "paths": 2,
+        "zero_field_probabilities": [
+          "1/16",
+          "1/32"
+        ]
+      },
+      "6": {
+        "paths": 2,
+        "zero_field_probabilities": [
+          "1/16",
+          "1/32"
+        ]
+      },
+      "7": {
+        "paths": 2,
+        "zero_field_probabilities": [
+          "1/16",
+          "1/32"
+        ]
+      },
+      "8": {
+        "paths": 2,
+        "zero_field_probabilities": [
+          "1/16",
+          "1/32"
+        ]
+      },
+      "9": {
+        "paths": 2,
+        "zero_field_probabilities": [
+          "1/16",
+          "1/32"
+        ]
+      }
+    },
+    "exact_link": "3/5 + 4*I/5",
+    "destination": [
+      0,
+      2,
+      2
+    ],
+    "path_blocks_times_eight": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  "phase": {
+    "sites": 125,
+    "independent_fields": 48,
+    "paired_runs": 1152,
+    "probe_preparations": 2304,
+    "errors": {
+      "loop": 1.404333387431e-15,
+      "power": 5.561098153692e-15,
+      "gauge": 1.112884370093e-14,
+      "doubling": 1.142195052033e-14,
+      "primitive": 3.871579467243e-15
+    },
+    "examples": [
+      {
+        "turns": 0.0,
+        "p_z": 0.0625,
+        "p_minus_y": 0.03125,
+        "doubled_z": 0.0625
+      },
+      {
+        "turns": 0.125,
+        "p_z": 0.05334708691208,
+        "p_minus_y": 0.05334708691208,
+        "doubled_z": 0.03125
+      },
+      {
+        "turns": 0.25,
+        "p_z": 0.03125,
+        "p_minus_y": 0.0625,
+        "doubled_z": 0.0
+      },
+      {
+        "turns": 0.5,
+        "p_z": 0.0,
+        "p_minus_y": 0.03125,
+        "doubled_z": 0.0625
+      },
+      {
+        "turns": 0.75,
+        "p_z": 0.03125,
+        "p_minus_y": 0.0,
+        "doubled_z": 0.0
+      }
+    ],
+    "flux": {
+      "order": [
+        "xy",
+        "xz",
+        "xt"
+      ],
+      "constant": [
+        0.17,
+        -0.255,
+        0.135
+      ],
+      "target": [
+        0.17,
+        -0.255,
+        0.135
+      ],
+      "varying": [
+        {
+          "spacing": 0.25,
+          "components": [
+            0.1575,
+            -0.225,
+            0.1525
+          ],
+          "mixed": 0.02,
+          "max_error": 0.03
+        },
+        {
+          "spacing": 0.125,
+          "components": [
+            0.16375,
+            -0.24,
+            0.14375
+          ],
+          "mixed": 0.01,
+          "max_error": 0.015
+        },
+        {
+          "spacing": 0.0625,
+          "components": [
+            0.166875,
+            -0.2475,
+            0.139375
+          ],
+          "mixed": 0.005,
+          "max_error": 0.007499999999995
+        },
+        {
+          "spacing": 0.03125,
+          "components": [
+            0.1684375,
+            -0.25125,
+            0.1371875
+          ],
+          "mixed": 0.002500000000009,
+          "max_error": 0.003749999999978
+        },
+        {
+          "spacing": 0.015625,
+          "components": [
+            0.16921875,
+            -0.2531249999999,
+            0.13609375
+          ],
+          "mixed": 0.001249999999976,
+          "max_error": 0.001875000000062
+        }
+      ],
+      "unseen_yz": 0.7,
+      "blind_max": 2.827159716856e-16,
+      "extra_spin_preparations": 14
+    }
+  },
+  "color": {
+    "matrix_dimension": 108,
+    "probes": [
+      "+X",
+      "+Y",
+      "+Z"
+    ],
+    "X": [
+      "3/5 - 4*I/5",
+      "3/5",
+      "3/5"
+    ],
+    "Y": [
+      "3/5",
+      "3/5 - 4*I/5",
+      "3/5"
+    ],
+    "X_visibility_squared": [
+      "1",
+      "9/25",
+      "9/25"
+    ],
+    "XY": [
+      "9/25 - 12*I/25",
+      "9/25 - 12*I/25",
+      "9/25 - 16*I/25"
+    ],
+    "YX": [
+      "9/25 - 12*I/25",
+      "9/25 - 12*I/25",
+      "9/25 + 16*I/25"
+    ],
+    "order_gap": "32/25",
+    "half_trace_commutator": "113/625",
+    "pure_gauge_half_trace_before": 1,
+    "after_link_squaring": "113/625"
+  },
+  "winding": {
+    "diamond_cases": 169,
+    "dyadic_alias": [
+      1,
+      65
+    ],
+    "first_disagreement_turns": 0.0078125,
+    "reversible_pair": "Matrix([[(z + (z - 1)**2)/z, z - 1], [(z - 1)/z, 1]])",
+    "nyquist_nilpotent": "Matrix([[-2, -2], [2, 2]])"
+  },
+  "detours": {
+    "triples": 7770,
+    "chord_one_stop_excess": 0.8284271247462,
+    "sphere_three_stop_excess_turns": 0.3333333333333,
+    "original_rotor_polynomial_check": true,
+    "continuous_time_examples": [
+      {
+        "amplitude": 0.0,
+        "grid_deviation": 0.03125,
+        "grid_defect": 0.03125
+      },
+      {
+        "amplitude": 0.01,
+        "grid_deviation": 0.04124098966205,
+        "grid_defect": 0.05714848846666
+      },
+      {
+        "amplitude": 0.04,
+        "grid_deviation": 0.07121395864819,
+        "grid_defect": 0.1348439538666
+      }
+    ]
+  },
+  "stretch": {
+    "stretch": 1.123076923077,
+    "rigid_error_deg": 3.323357673986,
+    "before_deg": 93.32335767399,
+    "after_deg": 86.67664232601,
+    "mimicking_transverse": 0.8904109589041,
+    "min_purity": 0.8964158378683,
+    "trace_minimax": 0.02232139710053,
+    "optimal_transverse": 0.9620482017996,
+    "random_channels": 128,
+    "four_probe_sample_min": 0.4234103477019,
+    "worst_direction_only_mismatch": 3.330669073875e-16,
+    "band_speeds": [
+      1.123076923077,
+      1.0,
+      1.0
+    ],
+    "unperturbed_speeds": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "tilted": [
+      {
+        "a": 0.08,
+        "coframe": 0.3398380327108,
+        "detector": 0.3026008997539
+      },
+      {
+        "a": 0.04,
+        "coframe": 0.3399594862664,
+        "detector": 0.3027050024233
+      },
+      {
+        "a": 0.02,
+        "coframe": 0.3399898701958,
+        "detector": 0.3027310440607
+      },
+      {
+        "a": 0.01,
+        "coframe": 0.3399974674632,
+        "detector": 0.3027375554691
+      },
+      {
+        "a": 0.005,
+        "coframe": 0.3399993668605,
+        "detector": 0.3027391833836
+      }
+    ],
+    "aligned_energy_per_site": -1.385558334732e-16,
+    "relative_energy_per_site": 0.000604054105173
+  },
+  "circulation": {
+    "model": "standard S^3 x interval",
+    "min_norm": "1/(2*pi*sqrt(2))",
+    "fiber_mean": "1/(2*pi)",
+    "contracting_family_reversed": [
+      {
+        "turns": "0",
+        "signal": "1"
+      },
+      {
+        "turns": "1/4",
+        "signal": "I"
+      },
+      {
+        "turns": "1/2",
+        "signal": "-1"
+      },
+      {
+        "turns": "1",
+        "signal": "1"
+      }
+    ]
+  }
+}

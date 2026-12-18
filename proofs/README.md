@@ -24,6 +24,10 @@ A **shift** is a continuous self-map that moves each point the same distance. On
 
 A different test permits an arbitrary function on shifts but requires it to commute with *every* algebraic endomorphism, even discontinuous ones. [Center](Center.lean) and [Natural](Natural.lean) prove that this selects the same rules. [Synthesis](Synthesis.lean#L72) starts from the distance assumptions and concludes that the arithmetic labeling is unique. [one_operation](Addition.lean#L54) links the all-endomorphisms test on the circle to continuity and the single doubling test.
 
+## From clocks to phase measurements
+
+The [companion](../companion/README.md) adds four modules. [PhaseTransport](../companion/PhaseTransport.lean#L23) imports the film’s many-clock theorem to obtain integer balance and [a bound for a continuously evolving phase](../companion/PhaseTransport.lean#L166). The other modules check a [two-route signal](../companion/FilmWalkLoop.lean), a [sharp rigid fit on a sphere](../companion/SphereClockMinimax.lean#L206) and the [error of an affine detector model](../companion/WeylChannelMinimax.lean#L161). The original 69 film modules have no dependency on these extensions.
+
 ## More than the film covers
 
 | Topic | Where to look |

@@ -1,6 +1,6 @@
 # Watching and hosting the film
 
-**[Watch on GitHub Pages](https://tomdif.github.io/the-clock-with-one-button/)** · [Read the transcript](docs/media/Transcript.txt) · [Try the experiment](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html)
+**[Watch on GitHub Pages](https://tomdif.github.io/the-clock-with-one-button/)** · [Read the transcript](docs/media/Transcript.txt) · [Try the two rulers](https://tomdif.github.io/the-clock-with-one-button/two-rulers.html)
 
 The film runs for 10 minutes and 34 seconds. It has nine chapters, 15,214 frames at 24 frames per second, English narration and 180 English caption cues. The illustrations, animation, music and mechanical sounds were generated programmatically. Kokoro provided synthetic narration. The repository provides the finished film and the mathematical source code.
 
@@ -17,6 +17,10 @@ The [release page](https://github.com/tomdif/the-clock-with-one-button/releases/
 ## Navigation
 
 Use the numbered times beside the film to jump to a chapter, or expand the transcript and select a heading. Copy link saves a link to the current moment, such as [the start of the three-stop test](https://tomdif.github.io/the-clock-with-one-button/#t=485.125). The link opens at that point and waits for the viewer to press play. The two-ruler experiment runs entirely in the browser. Its numbers are rounded for display. [Exact fraction tests](proofs/check.py) check the specific arithmetic examples separately.
+
+## Research companion
+
+The [companion page](https://tomdif.github.io/the-clock-with-one-button/companion.html) has two more experiments. Reverse a hand to see which probability detects the change, then try fitting a pair of marks on the three-sphere. Drag the angle slider or use its arrow keys. The Fit left, Best fit and Fit right buttons change the alignment of the two marks. The [research note](companion/README.md) explains the models, assumptions and reproducible checks. These experiments are separate from the original cut of the film.
 
 ## Run locally
 

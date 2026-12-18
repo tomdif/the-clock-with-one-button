@@ -1,5 +1,5 @@
 name = "one_button"
-defaultTargets = ["OrbitCore"]
+defaultTargets = ["OrbitCore", "ClockApplications"]
 
 [[require]]
 name = "mathlib"
@@ -24,3 +24,9 @@ roots = [
   "Synthesis", "Test", "Ticks", "Trail", "Transport", "Triangle",
   "Units", "Warp", "Winding",
 ]
+
+[[lean_lib]]
+name = "ClockApplications"
+srcDir = "companion"
+leanOptions = { warningAsError = true }
+roots = ["PhaseTransport", "FilmWalkLoop", "SphereClockMinimax", "WeylChannelMinimax"]

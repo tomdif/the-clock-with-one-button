@@ -29,10 +29,16 @@ def match(actual, expected, label):
 
 def inventory():
     """Topologically sort all local imports. Never load a prior project olean."""
-    sources = {p.stem: p.read_text(encoding="utf-8") for p in sorted(PROOFS.glob("*.lean"))}
-    roots = re.search(r"roots = \[(.*?)\]", (ROOT/"lakefile.toml").read_text(), re.S)
-    check(roots and sorted(re.findall(r'"(\w+)"', roots[1])) == sorted(sources),
-          "Lake roots and proof inventory disagree")
+    sources = {}
+    config = (ROOT/"lakefile.toml").read_text()
+    for directory in [PROOFS, ROOT/"companion"]:
+        files = sorted(directory.glob("*.lean"))
+        roots = re.search(r'srcDir = "' + directory.name + r'".*?roots = \[(.*?)\]', config, re.S)
+        check(roots and sorted(re.findall(r'"(\w+)"', roots[1])) == [p.stem for p in files],
+              directory.name + " Lake roots and proof inventory disagree")
+        for path in files:
+            check(path.stem not in sources, "Duplicate module "+path.stem)
+            sources[path.stem] = path.read_text(encoding="utf-8")
     check(set(sources) | {"check"} == {p.stem for p in STORED.glob("*.log")},
           "The set of modules and logs disagree")
     order, visiting, external = [], set(), set()
@@ -65,12 +71,17 @@ def validate(modules):
               f"Review proof placeholder or trust extension in {name}")
         decl = [(i, m[1]) for i, line in enumerate(src.splitlines(), 1)
                 if (m := re.match(r"^theorem ([\w.]+)", line))]
-        check(decl and [d for _,d in decl] == re.findall(r"^#print axioms ([\w.]+)$", src, re.M),
+        ns = re.search(r"^namespace ([\w.]+)", src, re.M)[1]
+        printed = re.findall(r"^#print axioms ([\w.]+)$", src, re.M)
+        check(decl and [d for _,d in decl] == [n.removeprefix(ns+".") for n in printed],
               f"Missing or mismatched theorem audit in {name}")
         log = (STORED / (name+".log")).read_text().splitlines()
         check(len(log) == len(decl), name+" report length")
-        ns = re.search(r"^namespace (\w+)", src, re.M)[1]
-        catalog += [f"## [{name}]({name}.lean)", "", f"[Axiom report](provenance/{name}.log)", ""]
+        path = name+".lean" if (PROOFS/(name+".lean")).exists() else "../companion/"+name+".lean"
+        if path.startswith("../") and not any(x.startswith("## Research companion") for x in catalog):
+            catalog += ["## Research companion", "", "[Applications and limits](../companion/README.md)", ""]
+        level = "###" if path.startswith("../") else "##"
+        catalog += [f"{level} [{name}]({path})", "", f"[Axiom report](provenance/{name}.log)", ""]
         for (num, d), line in zip(decl, log):
             full = ns+"."+d
             check(full not in seen, f"Duplicate declaration {full}")
@@ -78,7 +89,7 @@ def validate(modules):
             if line != f"'{full}' does not depend on any axioms":
                 m = re.fullmatch(r"'"+re.escape(full)+r"' depends on axioms: \[([^]]*)\]", line)
                 check(m and set(m[1].split(", ")) <= ALLOWED, line)
-            catalog.append(f"- [`{full}`]({name}.lean#L{num})")
+            catalog.append(f"- [`{full}`]({path}#L{num})")
         catalog.append("")
     print(f"{len(modules)} modules, {len(seen)} stored theorem reports checked.", flush=True)
     return "\n".join(catalog)
@@ -86,8 +97,13 @@ def validate(modules):
 
 def manifest():
     paths = [ROOT/p for p in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-                              "proofs/check.py", "docs/two-rulers.html")]
+                              "proofs/check.py", "scripts/verify.py", "docs/mark.svg")]
+    for ext in ("*.html", "*.css", "*.js"):
+        paths += list((ROOT/"docs").glob(ext))
     paths += list(PROOFS.glob("*.lean")) + list(STORED.glob("*.log")) + list((ROOT/"docs/media").glob("*"))
+    for ext in ("*.lean", "experiments/*.py", "experiments/requirements.txt",
+                "sphere/*.py", "sphere/*.json", "data/*.json"):
+        paths += list((ROOT/"companion").glob(ext))
     rows = []
     for p in sorted(paths):
         with p.open("rb") as stream:
@@ -161,6 +177,9 @@ if __name__ == "__main__":
         sys.exit(0)
     match(subprocess.check_output([sys.executable, "-B", str(PROOFS/"check.py")], text=True),
           (STORED/"check.log").read_text(), "check.log")
-    print("File hashes and exact examples matched.", flush=True)
+    sphere = ROOT/"companion"/"sphere"
+    match(subprocess.check_output([sys.executable, "-B", str(sphere/"certify.py")], text=True),
+          (sphere/"certificate.json").read_text(), "certificate.json")
+    print("File hashes, exact examples and sphere certificate matched.", flush=True)
     if not opts.audit_only:
         replay(modules, imports, opts.separate)
