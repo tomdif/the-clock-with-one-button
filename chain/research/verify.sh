@@ -12,6 +12,7 @@ cd "$here"
 compile() (
   m="$1"
   case "$m" in
+    ContactTower|Profile|ButtonProfile|ButtonDepth|ButtonOrder) cd "$here/../Depth" ;;
     Witness|Normal|Bridge|Coins) cd "$here/../ClockWitness" ;;
     Transport|Cutoff|Readings|Scale|Center|Change|Edges|Recovery|IntegerLine|Recursion|Neighbors|Release) cd "$here/../BranchContact" ;;
   esac
@@ -42,6 +43,18 @@ batch() {
   test "$failed" = 0
   for m in "$@"; do cat "$tmp/$m.log"; done
 }
+depth() {
+  batch ContactTower
+  batch Profile
+  batch ButtonProfile
+  batch ButtonDepth
+  batch ButtonOrder
+  python3 -B "$here/../Depth/check.py"
+}
+if [ "${1:-}" = "--depth-only" ]; then
+  depth
+  exit 0
+fi
 batch Witness Normal IntegerLine
 batch Bridge Cutoff Recursion
 batch Coins
@@ -59,3 +72,4 @@ batch Ordinal Erasure Levels
 batch Misalignment
 batch Synthesis
 python3 -B check.py
+depth

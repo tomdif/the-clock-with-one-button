@@ -1,0 +1,33 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'PartitionTransport.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.layer_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.profile_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.extrapolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.coin_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.probe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionTransport.Button.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 2870 ordered pairs of windings on dials of sizes 1 through 20 agree.
+Table entries give the quotient size and the count of common points.
+Gap   1    8 marks 1    27 marks 1    125 marks 1
+Gap   8    8 marks 8    27 marks 1    125 marks 1
+Gap   9    8 marks 1    27 marks 9    125 marks 1
+Gap  72    8 marks 8    27 marks 9    125 marks 1
+Gap 360    8 marks 8    27 marks 9    125 marks 5
+Sorting gives the clipped exponents through depth 3 on all three dials.

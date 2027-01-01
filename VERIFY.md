@@ -12,7 +12,7 @@ python3 scripts/verify.py
 lake build
 ~~~
 
-The [toolchain](lean-toolchain) selects Lean 4.34.1. The [Lake configuration](lakefile.toml) pins [Mathlib at d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) and the [manifest](lake-manifest.json) records the other dependencies. The 74 portable project modules are build targets. Use `lake build ChainProof` for the chain and its imports. Use `lake build OrbitCore` for the 69 original film modules alone. No private packages or research archives are required.
+The [toolchain](lean-toolchain) selects Lean 4.34.1. The [Lake configuration](lakefile.toml) pins [Mathlib at d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) and the [manifest](lake-manifest.json) records the other dependencies. The 75 portable project modules are build targets. Use `lake build ChainProof` for the chain and its imports. Use `lake build OrbitCore` for the 69 original film modules alone. No private packages or research archives are required.
 
 ## Four checks and their scope
 
@@ -31,7 +31,7 @@ To use an existing installation, set `DEPS` to the complete absolute Lean depend
 
 Open [Synthesis.lean](proofs/Synthesis.lean#L72) and its [report](proofs/provenance/Synthesis.log). In Lean, the text before `:= by` states the claim, including its hypotheses. The text after it supplies the proof. The final `#print axioms` commands ask Lean which axioms the named declarations depend on, including indirect dependencies.
 
-The release includes 329 named axiom reports across 11,212 lines of Lean in the portable build. The original circle modules contribute 223, the [chain](chain/) contributes 57 and the [research companion](proofs/INDEX.md#research-companion) adds 49. The count includes the coordinate equivalence definition in the chain proof. Each stored report uses at most `propext`, `Classical.choice` and `Quot.sound`. Supporting lemmas are elaborated as part of the source. The report count includes intermediate theorems. A scanner also rejects several placeholder and trust-extension tokens in the current sources. The actual proof check comes from running Lean.
+The release includes 332 named axiom reports across 11,267 lines of Lean in the portable build. The original circle modules contribute 223, the [chain](chain/) and [finite dials](chain/Dial.lean) contribute 60 and the [research companion](proofs/INDEX.md#research-companion) adds 49. The count includes the coordinate equivalence definition in the chain proof. Each stored report uses at most `propext`, `Classical.choice` and `Quot.sound`. Supporting lemmas are elaborated as part of the source. The report count includes intermediate theorems. A scanner also rejects several placeholder and trust-extension tokens in the current sources. The actual proof check comes from running Lean.
 
 The [finite checks](proofs/check.py) include 93,100 three-stop requests on even grids, 41,472 tests of betweenness, 2,016 translated winding tests, and the million-fold example with exact fractions. The [expected output](proofs/provenance/check.log) is committed. These examples help detect transcription errors. They cannot establish a statement about every continuous map or every point of a space.
 
@@ -39,7 +39,7 @@ The [finite checks](proofs/check.py) include 93,100 three-stop requests on even 
 
 [Chain.lean](chain/Chain.lean) imports the original doubling theorem and Mathlib. Its sections reconstruct the chain, translations, prime comparisons, levels and the clock-to-graph map. Its [57 reports](chain/replay.txt) are compared as part of the ordinary replay. Nine of these cover the [marking experiment](chain/README.md#one-mark-or-two). The [statement with one mark](chain/Chain.lean#L1649) quantifies over the operations compatible with a consistent direction and the [four successor rules](chain/Chain.lean#L259). The interactive picture uses a finite window. The Lean statement assumes an infinite set.
 
-The Python audit also checks the exact results of [the finite interval and cycle controls](chain/research/IncidenceReadout/check.py) and [the prime profile and threshold controls](chain/research/BranchContact/check.py). The more extensive arithmetic proof uses external modules. Its [replay instructions](chain/research/) explain what else is required. The standard job hashes those sources and archived reports but does not compile that separate proof.
+The Python audit also checks the exact results of [the finite interval and cycle controls](chain/research/IncidenceReadout/check.py), [the dial counts](chain/research/Depth/check.py) and [the prime profile and threshold controls](chain/research/BranchContact/check.py). The more extensive arithmetic proof uses external modules. Its [replay instructions](chain/research/) explain what else is required. The standard job hashes those sources and archived reports but does not compile that separate proof.
 
 ## Checking the film
 

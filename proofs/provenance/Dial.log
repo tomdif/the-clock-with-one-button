@@ -1,0 +1,3 @@
+'FiniteDial.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteDial.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteDial.count' depends on axioms: [propext, Classical.choice, Quot.sound]

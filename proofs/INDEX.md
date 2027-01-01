@@ -710,3 +710,11 @@ Each link opens a Lean declaration at its source line. The report for that modul
 - [`BeadChain.oneMark`](../chain/Chain.lean#L1649)
 - [`BeadChain.noPreferredOrigin`](../chain/Chain.lean#L1677)
 - [`BeadChain.noPreferredUnit`](../chain/Chain.lean#L1688)
+
+### [Dial](../chain/Dial.lean)
+
+[Axiom report](provenance/Dial.log)
+
+- [`FiniteDial.onto`](../chain/Dial.lean#L20)
+- [`FiniteDial.membership`](../chain/Dial.lean#L25)
+- [`FiniteDial.count`](../chain/Dial.lean#L37)

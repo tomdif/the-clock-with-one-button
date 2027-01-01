@@ -6,7 +6,7 @@
 
 **[Watch the film · 9:36](https://tomdif.github.io/the-clock-with-one-button/)** · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Read the transcript](docs/media/geometry/Transcript.txt) · [Download HD](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers.mp4) · [Always-visible captions](https://github.com/tomdif/the-clock-with-one-button/releases/download/v3.0.0/The_Geometry_Behind_Numbers_Captioned.mp4)
 
-[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 circle modules](proofs/) · [4 companion modules](companion/) · [Chain proof](chain/) · [329 axiom reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
+[![Verify proofs](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml/badge.svg)](https://github.com/tomdif/the-clock-with-one-button/actions/workflows/verify.yml) · [69 circle modules](proofs/) · [4 companion modules](companion/) · [Chain proof](chain/) · [332 axiom reports](proofs/INDEX.md) · [Verification guide](VERIFY.md)
 
 **Two ways into the story.** [Start with a circle](https://tomdif.github.io/the-clock-with-one-button/#t=30.667) and ask when two lights meet. Or [start with the measurements](https://tomdif.github.io/the-clock-with-one-button/#t=410.208), leave every dial at zero and try to put a scrambled string back together. Both routes lead to the same kind of chain.
 
@@ -76,7 +76,7 @@ Give each passing button a dot. Two different buttons make the same prediction a
 * **Primes from the links.** Group the dots so sliding or reversing the chain preserves which pairs match. The simplest nontrivial groupings have prime numbers of classes. Keep refining one branch. For a gap of 72 steps, the two dots match at 2, 4 and 8, then split at 16. On the next branch they match at 3 and 9, then split at 27. All other prime branches split immediately. The distance is 8 × 9.
 * **Recovering the links from measurements.** The final experiment uses three reports about two fair coins to mark a particular arithmetic geometry. Leave every instrument at zero. For each prime and each starting bead, mark every other bead tied for the largest reading. This marks exactly the gaps that the prime does not divide. A pair survives all primes precisely when its distance is one. Keep that single yes or no for each pair and you have the chain.
 
-The last step assumes all primes, a common identification of the beads and exact ties. Changing the scale of each instrument by a strictly increasing function preserves the winners. Swapping two labels on just one instrument can give a bead infinitely many neighbours. The [chain guide](chain/) and the [research supplement](chain/research/IncidenceReadout/) separate the elementary arguments from the extra geometric inputs. The instruments already use integers and primes. The result describes which information survives erasure.
+The last step assumes all primes, a common identification of the beads and exact ties. Changing the scale of each instrument by a strictly increasing function preserves the winners. Swapping two labels on just one instrument can give a bead infinitely many neighbours. The [chain guide](chain/) and the [research supplement](chain/research/IncidenceReadout/) separate the elementary arguments from the extra geometric inputs. A [fixed setting](chain/research/Depth/) also detects adjacency by equality of subspaces and separates prime powers through a chosen depth. The result describes which information survives erasure.
 
 ## Follow the film into the proofs
 
@@ -117,7 +117,7 @@ python3 scripts/verify.py
 lake build
 ~~~
 
-The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 329 stored axiom reports in the self-contained build, including 223 from the original film, 57 from the chain and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
+The repository pins Lean 4.34.1 and a specific Mathlib revision. The replay checks all 332 stored axiom reports in the self-contained build, including 223 from the original film, 60 from the chain and finite dials and 49 from the companion. The separate Lake build checks imports at the individual file boundaries. See [VERIFY.md](VERIFY.md) for exact examples and the offline inventory check. The [simulation guide](companion/README.md#reproduce-the-results) covers the separate numerical experiments.
 
 ## Read further
 

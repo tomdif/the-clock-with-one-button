@@ -35,4 +35,4 @@ roots = ["PhaseTransport", "FilmWalkLoop", "SphereClockMinimax", "WeylChannelMin
 name = "ChainProof"
 srcDir = "chain"
 leanOptions = { warningAsError = true }
-roots = ["Chain"]
+roots = ["Chain", "Dial"]

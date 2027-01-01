@@ -95,9 +95,10 @@ def validate(modules):
         log = report(name).read_text().splitlines()
         check(len(log) == len(decl), name+" report length")
         path = name+".lean" if (PROOFS/(name+".lean")).exists() else "../companion/"+name+".lean"
-        if name == "Chain":
-            path = "../chain/Chain.lean"
-            catalog += ["## Chain and prime patterns", "", "[Guide and research supplement](../chain/)", ""]
+        if (ROOT/"chain"/(name+".lean")).is_file():
+            path = "../chain/"+name+".lean"
+            if name == "Chain":
+                catalog += ["## Chain and prime patterns", "", "[Guide and research supplement](../chain/)", ""]
         elif path.startswith("../") and not any(x.startswith("## Research companion") for x in catalog):
             catalog += ["## Research companion", "", "[Applications and limits](../companion/README.md)", ""]
         level = "###" if path.startswith("../") else "##"
@@ -203,12 +204,12 @@ if __name__ == "__main__":
         sys.exit(0)
     match(subprocess.check_output([sys.executable, "-B", str(PROOFS/"check.py")], text=True),
           (STORED/"check.log").read_text(), "check.log")
-    for folder in ("IncidenceReadout", "BranchContact"):
+    for folder in ("IncidenceReadout", "BranchContact", "Depth"):
         base = ROOT/"chain"/"research"/folder
         checks = subprocess.check_output([sys.executable, "-B", str(base/"check.py")], text=True)
         check(bool(checks.strip()) and (base/"replay.txt").read_text().endswith(checks),
               "Unexpected output for "+folder)
-    print("Finite incidence, alignment, prime profiles and error controls matched.", flush=True)
+    print("Finite incidence, alignment, prime profiles, dial counts and error controls matched.", flush=True)
     subprocess.run([sys.executable, "-B", str(ROOT/"scripts/check_film.py")], check=True)
     sphere = ROOT/"companion"/"sphere"
     match(subprocess.check_output([sys.executable, "-B", str(sphere/"certify.py")], text=True),

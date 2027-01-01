@@ -1,6 +1,6 @@
 # What is left after we erase the clock?
 
-[Watch from 02:50](https://tomdif.github.io/the-clock-with-one-button/#t=170.917) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Lean file](Chain.lean) · [57 axiom reports](replay.txt) · [Additional research](research/)
+[Watch from 02:50](https://tomdif.github.io/the-clock-with-one-button/#t=170.917) · [Try the prime dials](https://tomdif.github.io/the-clock-with-one-button/prime-dials.html) · [Lean file](Chain.lean) · [57 axiom reports](replay.txt) · [Finite dial](Dial.lean) · [Testing adjacency by equality](research/Depth/) · [Additional research](research/)
 
 Start with one dot for every button that works continuously in either order with doubling. **Keep a link between two distinct dots when their buttons give the same answer at exactly one input.** Throw away the buttons, the clockwise arrow and every label. How much can you still tell?
 
